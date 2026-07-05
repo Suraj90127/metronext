@@ -1,0 +1,21 @@
+{
+  "name": "Delhi Metro Guide",
+  "short_name": "Metro Guide",
+  "description": "Delhi Metro route planner with stations, fare, lines and tourist guide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#2A3752",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
