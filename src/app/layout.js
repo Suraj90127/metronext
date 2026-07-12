@@ -6,9 +6,98 @@ import { AuthProvider } from '../contexts/AuthContext';
 import './globals.css';
 
 export const metadata = {
-  title: 'Delhi Metro Route Planner | DMRC Stations, Fares, Routes & Metro Map | Official Guide',
-  description: 'Complete Delhi Metro guide with route planner, station finder, fare calculator, and metro map. Find routes between any DMRC stations, check fares, metro timings, smart card info, and tourist places accessible via Delhi Metro. Plan your journey with our AI-powered route finder.',
-  keywords: 'Delhi Metro, DMRC, Metro route planner, Delhi Metro stations, Metro fare calculator, Delhi Metro map, Metro network, Smart card, Tourist places Delhi, Metro lines, Delhi travel guide, Public transport Delhi, Metro timings, Route finder, Delhi Metro app',
+  metadataBase: new URL('https://metronext.in'),
+  title: {
+    default: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations | DMRC',
+    template: '%s | Delhi Metro Guide - MetroNext',
+  },
+  description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 289+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. DMRC official lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
+  keywords: [
+    // Primary high-volume keywords
+    'Delhi Metro', 'delhi metro', 'DMRC', 'Delhi Metro Rail Corporation',
+    'Delhi Metro route planner', 'Delhi Metro fare calculator', 'Delhi Metro map',
+    'Delhi Metro stations', 'Delhi Metro timings', 'Delhi Metro route',
+    'Delhi Metro route map', 'Delhi Metro map 2026',
+    // Fare & ticket related
+    'Delhi Metro fare', 'Delhi Metro fare chart', 'Delhi Metro ticket price',
+    'Delhi Metro fare list', 'Metro fare Delhi', 'DMRC fare calculator',
+    'Delhi Metro token price', 'Delhi Metro smart card',
+    // Map related
+    'Delhi Metro map PDF', 'Delhi Metro map with distance',
+    'Delhi Metro network map', 'Delhi Metro interactive map',
+    'Delhi Metro map HD', 'DMRC metro map',
+    // Station related
+    'Delhi Metro stations list', 'Delhi Metro nearby stations',
+    'nearest metro station', 'Delhi Metro station finder',
+    'metro station near me Delhi', 'DMRC stations',
+    // Line related
+    'Delhi Metro lines', 'Delhi Metro Red Line', 'Delhi Metro Yellow Line',
+    'Delhi Metro Blue Line', 'Delhi Metro Green Line', 'Delhi Metro Violet Line',
+    'Delhi Metro Pink Line', 'Delhi Metro Magenta Line', 'Delhi Metro Orange Line',
+    'Airport Express Line Delhi', 'Delhi Metro Grey Line',
+    // Route & travel
+    'Delhi Metro route finder', 'metro route Delhi NCR',
+    'Delhi Metro shortest route', 'Delhi Metro interchange stations',
+    'Delhi Metro travel guide', 'Delhi public transport',
+    // Tourism & places
+    'tourist places near Delhi Metro', 'Delhi tourist guide metro',
+    'Delhi sightseeing by metro', 'places to visit in Delhi by metro',
+    'India Gate metro station', 'Red Fort metro', 'Qutub Minar metro',
+    // Timing & schedule
+    'Delhi Metro timing today', 'Delhi Metro first train', 'Delhi Metro last train',
+    'DMRC train schedule', 'Delhi Metro Sunday timing',
+    // Smart card & recharge
+    'Delhi Metro smart card recharge', 'DMRC smart card balance',
+    'Delhi Metro card online recharge',
+    // Expansion & new
+    'Delhi Metro expansion 2026', 'Delhi Metro Phase 4',
+    'Delhi Metro new stations', 'Delhi Metro upcoming lines',
+  ],
+  authors: [{ name: 'MetroNext' }],
+  creator: 'MetroNext',
+  publisher: 'MetroNext',
+  formatDetection: {
+    telephone: true,
+    email: false,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://metronext.in',
+    siteName: 'MetroNext - Delhi Metro Guide',
+    title: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations',
+    description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 289+ stations, timings, smart card info & tourist places. Plan your DMRC journey now!',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Delhi Metro Route Planner & Map - MetroNext',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Delhi Metro Guide 2026 | Route Planner, Fare & Map',
+    description: 'Plan Delhi Metro routes, check fares, explore stations & metro map. Your complete DMRC travel companion.',
+    images: ['/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  alternates: {
+    canonical: 'https://metronext.in',
+  },
+  category: 'travel',
+  classification: 'Public Transport Guide',
 };
 
 export const viewport = {
