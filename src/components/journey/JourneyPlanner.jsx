@@ -36,7 +36,7 @@ function NowBar({ parts }) {
     ? 'Metro is closed now — first trains from about 5:30 AM'
     : isPeak(parts) ? 'Peak hours — trains every 2–5 min' : 'Off-peak — trains every 4–8 min';
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 sm:text-sm">
       <span className="font-semibold text-slate-800">{period.greeting}</span>
       <span>{formatClock(parts.minutes)} IST</span>
       <span className="hidden sm:inline">·</span>
@@ -111,17 +111,17 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
 
   return (
     <div className="space-y-5">
-      <form onSubmit={onSubmit} className="rounded-3xl border border-slate-200 bg-white/95 p-4 shadow-xl shadow-slate-900/5 backdrop-blur md:p-6" aria-label="Metro route finder">
+      <form onSubmit={onSubmit} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl md:rounded-3xl shadow-slate-900/5 backdrop-blur md:p-6" aria-label="Metro route finder">
         {heading && <h2 className="mb-1 text-xl font-bold text-slate-900 md:text-2xl">{heading}</h2>}
         <NowBar parts={nowParts} />
-        <div className="mt-4 grid items-end gap-3 md:grid-cols-[1fr_auto_1fr]">
-          <StationPicker label="From" value={from} onChange={setFrom} placeholder="Pickup station, e.g. Rajiv Chowk" icon={<CircleDot className="h-5 w-5 shrink-0 text-emerald-500" aria-hidden="true" />} />
-          <button type="button" onClick={swap} className="mx-auto mb-1.5 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50 md:mb-2" aria-label="Swap stations">
+        <div className="relative mt-3 grid items-end gap-2 md:mt-4 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+          <StationPicker label="From" value={from} onChange={setFrom} placeholder="Enter pickup station" overlayAction icon={<CircleDot className="h-5 w-5 shrink-0 text-emerald-500" aria-hidden="true" />} />
+          <button type="button" onClick={swap} className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md hover:bg-slate-50 md:static md:mx-auto md:mb-2 md:translate-y-0 md:shadow-sm" aria-label="Swap stations">
             <ArrowUpDown className="h-4 w-4 md:rotate-90" />
           </button>
-          <StationPicker label="To" value={to} onChange={setTo} placeholder="Drop station, e.g. Hauz Khas" icon={<MapPin className="h-5 w-5 shrink-0 text-red-500" aria-hidden="true" />} />
+          <StationPicker label="To" value={to} onChange={setTo} placeholder="Enter drop station" overlayAction icon={<MapPin className="h-5 w-5 shrink-0 text-red-500" aria-hidden="true" />} />
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-3 flex flex-wrap items-center gap-3 md:mt-4">
           <fieldset className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm">
             <legend className="sr-only">Departure time</legend>
             {['now', 'later'].map(v => (
@@ -138,7 +138,7 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
               <input type="time" value={customTime} onChange={e => setCustomTime(e.target.value)} className="rounded-lg border border-slate-200 px-2 py-1.5" />
             </label>
           )}
-          <button type="submit" className="ml-auto inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+          <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base sm:ml-auto sm:w-auto sm:py-3 font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
             <Search className="h-5 w-5" aria-hidden="true" /> Find route
           </button>
         </div>

@@ -15,7 +15,7 @@ function LineDots({ lines }) {
 /**
  * Accessible station combobox. Matches English names, old names (e.g. "Pitampura", "HUDA City Centre") and Hindi.
  */
-export default function StationPicker({ label, value, onChange, placeholder, icon, autoFocus = false }) {
+export default function StationPicker({ label, value, onChange, placeholder, icon, autoFocus = false, overlayAction = false }) {
   const [query, setQuery] = useState(value ? value.name : '');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -49,10 +49,10 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
 
   return (
     <div ref={boxRef} className="relative">
-      <label htmlFor={`${listId}-input`} className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <label htmlFor={`${listId}-input`} className={`text-xs font-semibold uppercase tracking-wide text-slate-500 ${overlayAction ? 'sr-only md:not-sr-only md:mb-1 md:block' : 'mb-1 block'}`}>
         {label}
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
+      <div className={`flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-3 shadow-sm ${overlayAction ? 'pr-14 md:pr-3' : ''} focus-within:border-blue-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/20`}>
         {icon}
         <input
           id={`${listId}-input`}

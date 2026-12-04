@@ -6,8 +6,7 @@ import {
   Map, CreditCard, 
   Train, Navigation, Smartphone, 
   MapPin, Globe,
-  ChevronRight, Play, Route, Ticket,
-  TicketCheck,
+  ChevronRight, Route, Ticket,
   ArrowRight
 } from 'lucide-react'
 import { metroLinesData, metroStations } from '../utils/metroDataConfig'
@@ -19,7 +18,8 @@ const SEORichContent = lazy(() => import('../components/SEORichContent'));
 const HomeClient = () => {
   const [showSEO, setShowSEO] = useState(false);
   const [loadMap, setLoadMap] = useState(false);
-  const [counters, setCounters] = useState([0, 0, 0, 0]);
+  const [counters, setCounters] = useState([303, 12, 416, 4.9]);
+  const [showFab, setShowFab] = useState(false);
   // Network size as of Dec 2026 (DMRC incl. Aqua Line and Rapid Metro): 303 stations, 12 lines, 416.5 km, ~4,921 train trips a day.
   const targetValues = [303, 12, 416, 4.9];
   const duration = 2000;
@@ -37,15 +37,14 @@ const HomeClient = () => {
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => setShowSEO(true), 6000);
-    return () => clearTimeout(t);
+    const onScroll = () => setShowFab(window.scrollY > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      startCounters();
-    }, 3000);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setShowSEO(true), 6000);
+    return () => clearTimeout(t);
   }, []);
 
   const startCounters = () => {
@@ -76,8 +75,8 @@ const HomeClient = () => {
   const stats = [
     { number: counters[0], label: 'Stations', color: 'text-blue-600', suffix: '' },
     { number: counters[1], label: 'Lines', color: 'text-emerald-600', suffix: '' },
-    { number: counters[2], label: 'KM Network', color: 'text-violet-600', suffix: '+' },
-    { number: counters[3], label: 'Train trips / day', color: 'text-amber-600', suffix: 'K' }
+    { number: counters[2], label: 'km network', color: 'text-violet-600', suffix: '+' },
+    { number: counters[3], label: 'Trips / day', color: 'text-amber-600', suffix: 'K' }
   ];
 
   const popularStations = [
@@ -175,72 +174,42 @@ const HomeClient = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Modern Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900">
-        <div className="absolute inset-0 bg-grid-white/[0.02] bg-grid"></div>
-        <div className="container relative mx-auto px-4 py-5 md:py-20">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
-            {/* Left Content */}
-            <div className="lg:w-1/2">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                  <span className="relative h-2 w-2 rounded-full bg-red-500"></span>
-                </span>
-                <span className="text-sm text-gray-300">Updated for the December 2026 network</span>
-              </div>
-              <h1 className="mb-3">
-                <span className="block text-4xl md:text-5xl lg:text-6xl font-black text-white mb-1 leading-tight tracking-tight">
-                  Delhi Metro Route Finder
-                </span>
-                <span className="block text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 mb-0">
-                  Line, platform, interchange &amp; fare
-                </span>
-              </h1>
-              <p className="text-gray-300 text-[16px] mb-8 max-w-lg">
-                Enter your pickup and drop station to get the shortest Delhi Metro route: which line to board, the platform and direction, where to change trains, every stop and the 2026 fare. Covers the new Pink Line ring, the Magenta Line extension, Aqua Line and Rapid Metro.
+      {/* Hero: route finder first */}
+      <section id="find-route" className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white">
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-cyan-100/60 blur-3xl" aria-hidden="true" />
+        <div className="container relative mx-auto px-4 pb-8 pt-5 md:pb-14 md:pt-12 lg:pt-16">
+          <div className="grid items-center gap-5 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+            <div className="text-center lg:text-left">
+              <p className="mb-3 hidden items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm sm:inline-flex">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                Updated for the December 2026 network
               </p>
-              
-              <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {stats.map((stat, index) => (
-                  <div key={index} className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                    <div className={`text-2xl font-bold ${stat.color}`}>
-                      {stat.number}
-                      {stat.suffix}
-                    </div>
-                    <div className="text-sm text-gray-400 mt-1">
-                      {stat.label}
-                    </div>
-                  </div>
+              <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Delhi Metro <span className="text-blue-600">Route Finder</span>
+              </h1>
+              <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+                Enter pickup &amp; drop station — get the line, platform, interchanges and fare.
+              </p>
+              <ul className="mt-6 hidden gap-2 text-sm text-slate-700 lg:flex lg:flex-wrap">
+                {['Exact platform & direction', 'Clear interchanges', '2026 fares', 'Pink Line ring included'].map(t => (
+                  <li key={t} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 shadow-sm">{t}</li>
                 ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 mt-10 md:mt-16">
-                <Link
-                  href="/route-planner"
-                  className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-4 rounded-xl font-semibold hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center gap-3"
-                >
-                  <Play className="h-5 w-5" />
-                  Plan Your Route
-                  <ChevronRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-
-                <a
-                  href="https://wa.me/919650855800?text=Hi%2C%20I%20want%20to%20book%20Delhi%20Metro%20tickets.%20Can%20you%20help%20me%3F"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group bg-white/10 backdrop-blur-sm border border-white/20 text-white px-6 py-4 rounded-xl font-semibold hover:bg-white/15 transition-all duration-300 flex items-center justify-center gap-3"
-                >
-                  <TicketCheck className="h-5 w-5" />
-                  Book Tickets
-                </a>
-              </div>
+              </ul>
             </div>
 
-            {/* Route finder */}
-            <div className="w-full lg:w-1/2">
-              <JourneyPlanner heading="Find your metro route" compact />
+            <div className="w-full">
+              <JourneyPlanner heading={null} compact />
             </div>
+          </div>
+
+          <div ref={statsRef} className="mx-auto mt-6 grid max-w-3xl grid-cols-4 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white/80 py-3 text-center shadow-sm lg:mt-10">
+            {stats.map((stat, index) => (
+              <div key={index} className="px-1">
+                <div className={`text-lg font-bold sm:text-2xl ${stat.color}`}>{stat.number}{stat.suffix}</div>
+                <div className="text-[11px] leading-tight text-slate-500 sm:text-sm">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -514,14 +483,16 @@ const HomeClient = () => {
         </div>
       </section>
 
-      {/* Floating Action Button */}
-      <Link href="/route-planner">
-        <div className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-3 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center gap-2 group">
-          <Route className="h-5 w-5" />
-          <span className="font-semibold">Plan Route</span>
-          <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </div>
-      </Link>
+      {/* Back to the route finder, shown once the hero is scrolled away */}
+      <a
+        href="#find-route"
+        aria-hidden={!showFab}
+        tabIndex={showFab ? 0 : -1}
+        className={`fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 font-semibold text-white shadow-lg shadow-blue-600/30 transition-all duration-300 hover:bg-blue-700 ${showFab ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+      >
+        <Route className="h-5 w-5" aria-hidden="true" />
+        Find route
+      </a>
 
       <Suspense fallback={null}>
         {showSEO && <SEORichContent />}
