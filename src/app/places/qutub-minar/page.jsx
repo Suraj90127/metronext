@@ -9,11 +9,11 @@ export const metadata = {
   openGraph: {
     title: 'Qutub Minar Delhi - Complete Travel Guide | UNESCO World Heritage Site',
     description: 'Plan your visit to Qutub Minar with nearest metro station Qutub Minar (Yellow Line), entry fee ₹40, timings 7:00 AM - 5:00 PM, history and UNESCO World Heritage information.',
-    url: 'https://mydelhimetro.in/places/qutub-minar',
+    url: 'https://metronext.in/places/qutub-minar',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://mydelhimetro.in/qutub-minar-og-image.jpg',
+        url: 'https://metronext.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Qutub Minar Delhi - UNESCO World Heritage Site',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Qutub Minar Delhi - Timings, Entry Fee & Metro Guide',
     description: 'Complete guide to Qutub Minar with nearest metro station, entry fee ₹40, timings 7 AM - 5 PM, history, UNESCO World Heritage status, and nearby attractions.',
-    images: ['https://mydelhimetro.in/qutub-minar-twitter-image.jpg'],
+    images: ['https://metronext.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/places/qutub-minar',
+    canonical: 'https://metronext.in/places/qutub-minar',
   },
   robots: {
     index: true,

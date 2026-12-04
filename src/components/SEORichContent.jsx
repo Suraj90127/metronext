@@ -147,7 +147,7 @@ function SEORichContent() {
               
               <div className="border-b pb-4">
                 <h3 className="font-bold text-gray-800 mb-2">How much does Delhi Metro cost?</h3>
-                <p className="text-gray-700">Fares range from ₹10 to ₹60 depending on distance traveled. Use our fare calculator for exact pricing.</p>
+                <p className="text-gray-700">Fares range from ₹11 to ₹64 depending on distance traveled. Use our fare calculator for exact pricing.</p>
               </div>
               
               <div className="border-b pb-4">

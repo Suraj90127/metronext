@@ -10,7 +10,7 @@ export const metadata = {
     title: 'Delhi Metro Blog | Routes, Lines, Stations, Timings & Tourist Guide',
     description: 'Explore Delhi Metro blog for all metro lines, routes, interchange guides, metro timings, fare & smart card tips, and tourist places accessible by Delhi Metro.',
     type: 'website',
-    url: 'https://delhimetroguide.com/blogs',
+    url: 'https://metronext.in/blogs',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -19,7 +19,7 @@ export const metadata = {
     description: 'Explore Delhi Metro blog for all metro lines, routes, interchange guides, metro timings, fare & smart card tips, and tourist places accessible by Delhi Metro.',
   },
   alternates: {
-    canonical: 'https://delhimetroguide.com/blogs',
+    canonical: 'https://metronext.in/blogs',
   },
 };
 

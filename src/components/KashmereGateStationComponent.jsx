@@ -315,7 +315,7 @@ const KashmereGateStationComponent = () => {
       id: 7,
       question: "How to calculate fare from Kashmere Gate to other stations?",
       answer:
-        "Base fare ₹10, up to ₹60 max. Smart card gives 10% discount. Use station fare charts or our mobile app calculator.",
+        "Base fare ₹11, up to ₹64 max. Smart card gives 10% discount. Use station fare charts or our mobile app calculator.",
     },
     {
       id: 8,

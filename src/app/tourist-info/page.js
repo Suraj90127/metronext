@@ -9,11 +9,11 @@ export const metadata = {
   openGraph: {
     title: 'Tourist Places in Delhi - Metro Accessible Attractions | DMRC Guide',
     description: 'Plan your Delhi sightseeing with metro connectivity. Find nearest stations for Red Fort, India Gate, Qutub Minar, Lotus Temple, and 50+ tourist places.',
-    url: 'https://mydelhimetro.in/places',
+    url: 'https://metronext.in/places',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://mydelhimetro.in/places-og-image.jpg',
+        url: 'https://metronext.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Delhi Tourist Places Map',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Tourist Places in Delhi - Metro Accessible Attractions',
     description: 'Find 50+ tourist places in Delhi with nearest metro stations, categories, travel tips, and best time to visit.',
-    images: ['https://mydelhimetro.in/places-twitter-image.jpg'],
+    images: ['https://metronext.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/places',
+    canonical: 'https://metronext.in/places',
   },
   robots: {
     index: true,

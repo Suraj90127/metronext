@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Read the privacy policy for Delhi Metro Route Finder. Learn how we collect, use, and protect your personal data in compliance with Google AdSense policies.',
     type: 'article',
-    url: 'https://mydelhimetro.in/privacy-policy',
+    url: 'https://metronext.in/privacy-policy',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Read the privacy policy for Delhi Metro Route Finder. Learn how we collect, use, and protect your personal data in compliance with Google AdSense policies.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/privacy-policy',
+    canonical: 'https://metronext.in/privacy-policy',
   },
   robots: {
     index: true,

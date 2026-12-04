@@ -9,11 +9,11 @@ export const metadata = {
   openGraph: {
     title: 'India Gate Delhi - Complete Travel Guide | Metro Access, Timings & History',
     description: 'Plan your visit to India Gate with nearest metro station Central Secretariat (Yellow/Violet Line), free entry, 24/7 open, history and nearby attractions.',
-    url: 'https://mydelhimetro.in/places/india-gate',
+    url: 'https://metronext.in/places/india-gate',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://mydelhimetro.in/india-gate-og-image.jpg',
+        url: 'https://metronext.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'India Gate Delhi - National War Memorial',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'India Gate Delhi - Timings, Entry Fee & Metro Guide',
     description: 'Complete guide to India Gate with nearest metro station, free entry, 24/7 timings, history, and nearby attractions.',
-    images: ['https://mydelhimetro.in/india-gate-twitter-image.jpg'],
+    images: ['https://metronext.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/places/india-gate',
+    canonical: 'https://metronext.in/places/india-gate',
   },
   robots: {
     index: true,

@@ -3,6 +3,8 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { planReference, routeSlug } from '../lib/seo';
 
 const NewDelhiStationComponent = () => {
   const [fromStation, setFromStation] = useState('New Delhi');
@@ -15,8 +17,8 @@ const NewDelhiStationComponent = () => {
     name: 'New Delhi',
     code: 'NDL',
     lines: [
-      { name: 'Golden Corridor', color: 'from-amber-400 to-yellow-500', bg: 'bg-amber-500', short: 'GC' },
-      { name: 'Aerocity Link', color: 'from-orange-400 to-orange-500', bg: 'bg-orange-500', short: 'AL' },
+      { name: 'Yellow Line', color: 'from-amber-400 to-yellow-500', bg: 'bg-amber-500', short: 'YL' },
+      { name: 'Airport Express Line', color: 'from-orange-400 to-orange-500', bg: 'bg-orange-500', short: 'AE' },
     ],
     type: 'Major Junction',
     operatingHours: '05:45 - 23:15',
@@ -36,14 +38,19 @@ const NewDelhiStationComponent = () => {
   };
 
   // Popular routes - Restructured
-  const popularRoutes = [
-    { destination: 'Rajiv Chowk', time: '11 min', fare: '₹20', transfers: 'Direct', crowd: 'Moderate' },
-    { destination: 'Kashmere Gate', time: '18 min', fare: '₹30', transfers: '1 change', crowd: 'Busy' },
-    { destination: 'Central Secretariat', time: '8 min', fare: '₹25', transfers: 'Direct', crowd: 'Light' },
-    { destination: 'Hauz Khas', time: '22 min', fare: '₹35', transfers: '1 change', crowd: 'Moderate' },
-    { destination: 'Botanical Garden', time: '35 min', fare: '₹45', transfers: '2 changes', crowd: 'Light' },
-    { destination: 'IGI Airport', time: '15 min', fare: '₹50', transfers: 'Direct', crowd: 'Busy' },
-  ];
+  // Computed by the route planner (weekday fare, typical waiting included)
+  const popularRoutes = ['rajiv-chowk', 'kashmere-gate', 'central-secretariat', 'hauz-khas', 'botanical-garden', 'igi-airport-t3'].map(id => {
+    const r = planReference('new-delhi', id);
+    const route = r.routes[0];
+    return {
+      id,
+      destination: r.to.name,
+      time: `${route.totalMinutes} min`,
+      fare: route.fare.token ? `₹${route.fare.token}` : 'Separate ticket',
+      transfers: route.interchanges ? `${route.interchanges} change${route.interchanges > 1 ? 's' : ''}` : 'Direct',
+      crowd: [...new Set(route.legs.filter(l => l.type === 'ride').map(l => l.lineName.replace(/ (.*)/, '')))].join(' → '),
+    };
+  });
 
   // Amenities - Renamed and reorganized
   const amenities = [
@@ -123,7 +130,7 @@ const NewDelhiStationComponent = () => {
       id: 2,
       question: 'Which metro corridors serve New Delhi station?',
       answer:
-        'Golden Corridor (Yellow Line) and Aerocity Link (Orange Line) connect at this station.',
+        'The Yellow Line and the Airport Express (Orange) Line meet at this station; the Airport Express concourse is on the Ajmeri Gate side.',
     },
     {
       id: 3,
@@ -152,7 +159,7 @@ const NewDelhiStationComponent = () => {
       id: 7,
       question: 'How to calculate fare from New Delhi to other stations?',
       answer:
-        'Base fare ₹10, maximum ₹60. Smart card users get 10% discount. Use fare calculator on our app.',
+        'Base fare ₹11, maximum ₹64. Smart card users get 10% discount. Use fare calculator on our app.',
     },
     {
       id: 8,
@@ -193,7 +200,7 @@ const NewDelhiStationComponent = () => {
       type: 'maintenance',
       icon: '⚙️',
       title: 'Track Maintenance',
-      description: 'Golden Corridor: Sunday 11 PM - 5 AM',
+      description: 'Yellow Line: regular night maintenance after the last train',
       time: 'Upcoming',
       color: 'amber',
     },
@@ -239,12 +246,12 @@ const NewDelhiStationComponent = () => {
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-white/90">Golden Corridor</span>
+                    <span className="text-sm text-white/90">Yellow Line</span>
                   </div>
                   <div className="w-px h-4 bg-white/20"></div>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 bg-orange-400 rounded-full animate-pulse"></div>
-                    <span className="text-sm text-white/90">Aerocity Link</span>
+                    <span className="text-sm text-white/90">Airport Express Line</span>
                   </div>
                 </div>
               </div>
@@ -465,8 +472,9 @@ const NewDelhiStationComponent = () => {
 
               <div className="space-y-3">
                 {popularRoutes.map((route, idx) => (
-                  <div
+                  <Link
                     key={idx}
+                    href={`/route/${routeSlug('new-delhi', route.id)}`}
                     className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-4">
@@ -489,7 +497,7 @@ const NewDelhiStationComponent = () => {
                       <div className="font-semibold text-slate-900">{route.fare}</div>
                       <div className="text-xs text-slate-500">{route.time}</div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -874,8 +882,8 @@ const NewDelhiStationComponent = () => {
           <div className="prose max-w-none mb-8">
             <p className="text-lg text-slate-700 leading-relaxed">
               <span className="font-semibold text-indigo-700">New Delhi Metro Station</span> serves as
-              the gateway to India's capital. As a premier junction connecting the Golden Corridor and
-              Aerocity Link, it's where history meets modern transit infrastructure.
+              the gateway to India's capital. As a premier junction connecting the Yellow Line and
+              Airport Express Line, it's where history meets modern transit infrastructure.
             </p>
           </div>
 

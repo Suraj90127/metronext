@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Explore New Delhi Metro Station route map, timings, fare, gates, facilities and airport connectivity details.',
     type: 'article',
-    url: 'https://mydelhimetro.in/new-delhi-metro-station',
+    url: 'https://metronext.in/new-delhi-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Explore New Delhi Metro Station route map, timings, fare, gates, facilities and airport connectivity details.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/new-delhi-metro-station',
+    canonical: 'https://metronext.in/new-delhi-metro-station',
   },
 };
 

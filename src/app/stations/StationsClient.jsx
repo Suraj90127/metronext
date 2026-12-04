@@ -3,6 +3,13 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { getStation } from "../../lib/metro/network";
+
+const StationName = ({ name }) => {
+  const st = getStation(name);
+  return st ? <Link href={`/station/${st.id}`} className="hover:underline">{name}</Link> : name;
+};
 
 const StationsClient = () => {
   const [selectedStation, setSelectedStation] = useState(null);
@@ -558,7 +565,7 @@ const StationsClient = () => {
                         <div className="flex-1">
                           <div className="flex items-center flex-wrap gap-2 mb-1">
                             <h3 className="font-semibold text-slate-900">
-                              {station.name}
+                              <StationName name={station.name} />
                             </h3>
                             <span
                               className={`text-xs px-2 py-1 rounded-full text-white ${stationTypeBadges[station.type].color}`}
@@ -656,7 +663,7 @@ const StationsClient = () => {
                           </span>
                           <div>
                             <h3 className="font-semibold text-slate-900">
-                              {station.name}
+                              <StationName name={station.name} />
                             </h3>
                             <span className="text-xs text-slate-500">
                               {cluster.cluster}

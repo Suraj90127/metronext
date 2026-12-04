@@ -342,11 +342,11 @@ export const metadata = {
     title: "Delhi Metro Network - Complete Guide to All Lines & Stations",
     description:
       "Explore Delhi Metro with interactive map, all 12 lines, 252 stations, route planner, timings, fares and real-time updates.",
-    url: "https://mydelhimetro.in/network",
+    url: "https://metronext.in/network",
     siteName: "Delhi Metro Guide",
     images: [
       {
-        url: "https://mydelhimetro.in/delhi-metro-og-image.jpg",
+        url: "https://metronext.in/og-image.png",
         width: 1200,
         height: 630,
       },
@@ -359,11 +359,11 @@ export const metadata = {
     title: "Delhi Metro Network - All Lines & Stations Map",
     description:
       "Complete Delhi Metro guide with interactive map, route planner and real-time information.",
-    images: ["https://mydelhimetro.in/delhi-metro-twitter-card.jpg"],
+    images: ["https://metronext.in/og-image.png"],
     site: "@DelhiMetro",
   },
   alternates: {
-    canonical: "https://mydelhimetro.in/network",
+    canonical: "https://metronext.in/network",
   },
   robots: {
     index: true,

@@ -9,11 +9,11 @@ export const metadata = {
   openGraph: {
     title: 'Red Fort Delhi (Lal Qila) - Complete Travel Guide | Metro Access',
     description: 'Plan your visit to Red Fort with nearest metro station Lal Qila (Violet Line), entry fee ₹35, timings 9:30 AM - 4:30 PM, history and nearby attractions.',
-    url: 'https://mydelhimetro.in/places/red-fort-delhi',
+    url: 'https://metronext.in/places/red-fort-delhi',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://mydelhimetro.in/red-fort-og-image.jpg',
+        url: 'https://metronext.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Red Fort Delhi - UNESCO World Heritage Site',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Red Fort Delhi (Lal Qila) - Timings, Entry Fee & Metro Guide',
     description: 'Complete guide to Red Fort with nearest metro station, ticket price, timings, history, and nearby attractions.',
-    images: ['https://mydelhimetro.in/red-fort-twitter-image.jpg'],
+    images: ['https://metronext.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/places/red-fort-delhi',
+    canonical: 'https://metronext.in/places/red-fort-delhi',
   },
   robots: {
     index: true,

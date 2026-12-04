@@ -360,7 +360,7 @@ const NoidaCityCentreStationComponent = () => {
       question:
         "How to calculate fare from Noida City Centre to other stations?",
       answer:
-        "Minimum fare ₹10, maximum ₹60. Smart card gives 10% discount. Use DMRC Fare Calculator app or station kiosks.",
+        "Minimum fare ₹11, maximum ₹64. Smart card gives 10% discount. Use DMRC Fare Calculator app or station kiosks.",
     },
     {
       id: 8,

@@ -1,0 +1,67 @@
+// Shared SEO helpers: canonical site URL, route descriptions in plain language, popular stations.
+import { planJourney } from './metro/router.js';
+import { STATIONS, LINES } from './metro/network.js';
+import { rupees } from './metro/fare.js';
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://metronext.in').replace(/\/$/, '');
+export const SITE_NAME = 'MetroNext';
+
+/** A fixed weekday, 10:00 AM IST: used for server-rendered (cacheable) route pages. */
+export const REFERENCE_DATE = new Date('2026-12-02T04:30:00Z');
+
+export function planReference(fromId, toId) {
+  return planJourney(fromId, toId, { date: REFERENCE_DATE });
+}
+
+/** One-paragraph, human-readable description of a route. */
+export function describeRoute(result, route = result.routes[0]) {
+  const steps = [];
+  route.legs.forEach(l => {
+    if (l.type === 'ride') {
+      const dir = l.circular ? (l.line === 'pink' ? `"${l.direction}" Circular (${l.direction === '+' ? 'clockwise' : 'anticlockwise'}, next stop ${l.nextStation})` : `(next stop ${l.nextStation})`) : `towards ${l.towards.join(' / ')}`;
+      const plat = l.boardPlatform ? ` from Platform ${l.boardPlatform.replace('/', ' or ')}` : '';
+      steps.push(`take the ${l.lineName} ${dir}${plat} at ${l.from} and travel ${l.stops} ${l.stops === 1 ? 'stop' : 'stops'} to ${l.to}`);
+    } else if (l.type === 'interchange') {
+      steps.push(`change at ${l.at}`);
+    } else if (l.type === 'walk') {
+      steps.push(`walk from ${l.from} to ${l.to} (about ${l.minutes} min)`);
+    }
+  });
+  const first = steps.join(', then ');
+  const fare = route.fare.token ? ` The token fare is about ₹${route.fare.token} (₹${rupees(route.fare.smartCard)} with a smart card)${route.fare.complete ? '' : ' plus a separate ticket for part of the trip'}.` : '';
+  const changes = route.interchanges === 0 ? 'with no interchange' : `with ${route.interchanges} ${route.interchanges === 1 ? 'interchange' : 'interchanges'}`;
+  return `From ${result.from.name}, ${first}. The journey covers ${route.stationsCount} stations ${changes} and takes about ${route.totalMinutes} minutes.${fare}`;
+}
+
+/** Busy stations used for internal links, static generation and the sitemap. */
+export const POPULAR_STATION_IDS = [
+  'rajiv-chowk', 'kashmere-gate', 'new-delhi', 'central-secretariat', 'hauz-khas', 'botanical-garden', 'noida-city-centre',
+  'noida-sector-18', 'noida-electronic-city', 'millennium-city-centre-gurugram', 'dwarka-sector-21', 'janakpuri-west',
+  'rajouri-garden', 'anand-vihar', 'vaishali', 'chandni-chowk', 'lajpat-nagar', 'saket', 'qutab-minar', 'mandi-house',
+  'igi-airport-t3', 'terminal-1-igi-airport', 'kalkaji-mandir', 'netaji-subhash-place', 'azadpur', 'vishwavidyalaya',
+  'karol-bagh', 'inderlok', 'majlis-park', 'dilli-haat-ina', 'nehru-place', 'mayur-vihar-i', 'yamuna-bank', 'welcome',
+  'sikanderpur', 'cyber-city', 'shaheed-sthal-new-bus-adda', 'rithala', 'samaypur-badli', 'raja-nahar-singh-ballabhgarh',
+  'brigadier-hoshiyar-singh', 'akshardham', 'lal-qila', 'jama-masjid', 'ito', 'aiims', 'pari-chowk', 'noida-sector-51',
+].filter(id => STATIONS[id]);
+
+export function popularPairs(limit = Infinity) {
+  const ids = POPULAR_STATION_IDS;
+  const out = [];
+  for (const a of ids) for (const b of ids) if (a !== b) out.push([a, b]);
+  return out.slice(0, limit);
+}
+
+export function routeSlug(a, b) {
+  return `${a}-to-${b}`;
+}
+
+export function parseRouteSlug(slug) {
+  const parts = String(slug).split('-to-');
+  // station ids never contain "-to-", so a valid slug splits into exactly two ids
+  if (parts.length !== 2 || !STATIONS[parts[0]] || !STATIONS[parts[1]] || parts[0] === parts[1]) return null;
+  return { from: STATIONS[parts[0]], to: STATIONS[parts[1]] };
+}
+
+export function lineNames(station) {
+  return station.lines.map(l => LINES[l].name);
+}

@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Get in touch with Delhi Metro customer care. Find helpline numbers, email support, office address, and send feedback or complaints online.',
     type: 'website',
-    url: 'https://mydelhimetro.in/contact',
+    url: 'https://metronext.in/contact',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Get in touch with Delhi Metro customer care. Find helpline numbers, email support, office address, and send feedback or complaints online.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/contact',
+    canonical: 'https://metronext.in/contact',
   },
 };
 

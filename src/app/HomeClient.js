@@ -11,6 +11,7 @@ import {
   ArrowRight
 } from 'lucide-react'
 import { metroLinesData, metroStations } from '../utils/metroDataConfig'
+import JourneyPlanner from '../components/journey/JourneyPlanner'
 
 const InteractiveMetroMap = lazy(() => import('../components/InteractiveMetroMap'));
 const SEORichContent = lazy(() => import('../components/SEORichContent'));
@@ -19,7 +20,8 @@ const HomeClient = () => {
   const [showSEO, setShowSEO] = useState(false);
   const [loadMap, setLoadMap] = useState(false);
   const [counters, setCounters] = useState([0, 0, 0, 0]);
-  const targetValues = [289, 12, 390, 2.8];
+  // Network size as of Dec 2026 (DMRC incl. Aqua Line and Rapid Metro): 303 stations, 12 lines, 416.5 km, ~4,921 train trips a day.
+  const targetValues = [303, 12, 416, 4.9];
   const duration = 2000;
   const statsRef = useRef(null);
 
@@ -75,7 +77,7 @@ const HomeClient = () => {
     { number: counters[0], label: 'Stations', color: 'text-blue-600', suffix: '' },
     { number: counters[1], label: 'Lines', color: 'text-emerald-600', suffix: '' },
     { number: counters[2], label: 'KM Network', color: 'text-violet-600', suffix: '+' },
-    { number: counters[3], label: 'Daily Riders', color: 'text-amber-600', suffix: 'M' }
+    { number: counters[3], label: 'Train trips / day', color: 'text-amber-600', suffix: 'K' }
   ];
 
   const popularStations = [
@@ -113,14 +115,14 @@ const HomeClient = () => {
     {
       icon: <Route className="h-6 w-6" />,
       title: 'Route Planner',
-      description: 'AI-powered route suggestions with real-time info',
+      description: 'Line, direction, platform, interchanges, stops and fare',
       link: '/route-planner',
       color: 'from-blue-600 to-cyan-500',
     },
     {
       icon: <Map className="h-6 w-6" />,
       title: 'Live Network',
-      description: 'Interactive Delhi Metro map with train positions',
+      description: 'Interactive Delhi Metro network map',
       link: '/network',
       color: 'from-emerald-600 to-green-500',
     },
@@ -185,18 +187,18 @@ const HomeClient = () => {
                   <span className="animate-ping absolute h-full w-full rounded-full bg-red-500 opacity-75"></span>
                   <span className="relative h-2 w-2 rounded-full bg-red-500"></span>
                 </span>
-                <span className="text-sm text-gray-300">Live Updates Active</span>
+                <span className="text-sm text-gray-300">Updated for the December 2026 network</span>
               </div>
               <h1 className="mb-3">
-                <span className="block text-4xl italic md:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-200 mb-1 leading-tight tracking-tight [-webkit-text-stroke:2px_rgba(255,255,255,0.1)]">
-                  Smart Travel
+                <span className="block text-4xl md:text-5xl lg:text-6xl font-black text-white mb-1 leading-tight tracking-tight">
+                  Delhi Metro Route Finder
                 </span>
-                <span className="block text-3xl md:text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 mb-0 italic">
-                  Made Simple
+                <span className="block text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 mb-0">
+                  Line, platform, interchange &amp; fare
                 </span>
               </h1>
-              <p className="text-gray-300 text-[16px] mb-8 max-w-lg italic">
-                Navigate Delhi Metro with ease. Real-time Delhi Metro routes, fare calculator, and everything you need for a seamless journey.
+              <p className="text-gray-300 text-[16px] mb-8 max-w-lg">
+                Enter your pickup and drop station to get the shortest Delhi Metro route: which line to board, the platform and direction, where to change trains, every stop and the 2026 fare. Covers the new Pink Line ring, the Magenta Line extension, Aqua Line and Rapid Metro.
               </p>
               
               <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -235,29 +237,9 @@ const HomeClient = () => {
               </div>
             </div>
 
-            {/* Right Image */}
-            <div className="lg:w-1/2 hidden md:block">
-              <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden">
-                  <img
-                    src="/assets/OIP2.png"
-                    alt="Delhi Metro Network Map"
-                    className="w-full h-auto"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
-                </div>
-                
-                <div className="absolute -bottom-11 -right-4 bg-white rounded-l-xl shadow-2xl p-2 max-w-xs">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-blue-100 p-1 rounded-lg">
-                      <Navigation className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">Fastest Route</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            {/* Route finder */}
+            <div className="w-full lg:w-1/2">
+              <JourneyPlanner heading="Find your metro route" compact />
             </div>
           </div>
         </div>
@@ -501,24 +483,24 @@ const HomeClient = () => {
                       <div className="bg-white p-6">
                         <div className="text-center mb-6">
                           <div className="text-lg font-bold text-gray-900">Metro Guide</div>
-                          <div className="text-xs text-gray-500">Delhi Metro Official</div>
+                          <div className="text-xs text-gray-500">Example route</div>
                         </div>
                         
                         <div className="space-y-4">
                           <div className="bg-gray-50 rounded-xl p-4">
-                            <div className="text-sm text-gray-600 mb-1">Next train to</div>
-                            <div className="font-bold text-gray-900">Huda City Center</div>
-                            <div className="text-xs text-blue-600 mt-1">Platform 2A • 4 mins</div>
+                            <div className="text-sm text-gray-600 mb-1">Rajiv Chowk, Yellow Line towards</div>
+                            <div className="font-bold text-gray-900">Millennium City Centre Gurugram</div>
+                            <div className="text-xs text-blue-600 mt-1">Platform 1 • direct, 21 stops</div>
                           </div>
                           
                           <div className="grid grid-cols-2 gap-3">
                             <div className="bg-blue-50 rounded-lg p-3 text-center">
                               <div className="text-xs text-gray-600">Fare</div>
-                              <div className="font-bold text-blue-600">₹40</div>
+                              <div className="font-bold text-blue-600">₹54</div>
                             </div>
                             <div className="bg-blue-50 rounded-lg p-3 text-center">
                               <div className="text-xs text-gray-600">Time</div>
-                              <div className="font-bold text-blue-600">28 min</div>
+                              <div className="font-bold text-blue-600">~50 min</div>
                             </div>
                           </div>
                         </div>

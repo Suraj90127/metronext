@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Kashmere Gate Metro Station including Red, Yellow and Violet line connectivity, timings, fare, exits and ISBT access.',
     type: 'article',
-    url: 'https://mydelhimetro.in/kashmere-gate-metro-station',
+    url: 'https://metronext.in/kashmere-gate-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Kashmere Gate Metro Station including Red, Yellow and Violet line connectivity, timings, fare, exits and ISBT access.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/kashmere-gate-metro-station',
+    canonical: 'https://metronext.in/kashmere-gate-metro-station',
   },
 };
 

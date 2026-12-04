@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
     type: 'website',
-    url: 'https://mydelhimetro.in/about',
+    url: 'https://metronext.in/about',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/about',
+    canonical: 'https://metronext.in/about',
   },
 };
 

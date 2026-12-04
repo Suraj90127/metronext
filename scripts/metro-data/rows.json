@@ -1,0 +1,2600 @@
+{
+ "Airport_Express": [
+  [
+   {
+    "n": 1,
+    "name": "New Delhi",
+    "hindi": "नई दिल्ली",
+    "url": "https://en.wikipedia.org/wiki/New_Delhi_metro_station",
+    "rest": "II ; 23 February 2011 ; Yellow Line Magenta Line <br>(Phase IV - Under Construction)<br>![](https://en.wikipedia.org/wik"
+   },
+   {
+    "n": 2,
+    "name": "Shivaji Stadium",
+    "hindi": "शिवाजी स्टेडियम",
+    "url": "https://en.wikipedia.org/wiki/Shivaji_Stadium_metro_station",
+    "rest": "Magenta Line <br>(Phase V(A) - Approved ; "
+   },
+   {
+    "n": 3,
+    "name": "Dhaula Kuan",
+    "hindi": "धौला कुआँ",
+    "url": "https://en.wikipedia.org/wiki/Dhaula_Kuan_metro_station",
+    "rest": "15 August 2011 ; Pink Line <br>(Via Skywalk ; Elevated"
+   },
+   {
+    "n": 4,
+    "name": "Delhi Aerocity",
+    "hindi": "दिल्ली एरोसिटी",
+    "url": "https://en.wikipedia.org/wiki/Delhi_Aerocity_metro_station",
+    "rest": "Golden Line <br>(Phase IV - Under Construction ; Underground ; Island"
+   },
+   {
+    "n": 5,
+    "name": "IGI Airport",
+    "hindi": "आईजीआई एअरपोर्ट",
+    "url": "https://en.wikipedia.org/wiki/IGI_Airport_metro_station",
+    "rest": "23 February 2011 ; ![Airport interchange](https://en.wikipedia.org/wiki/Lists_of_airports IGI Airport (T3 ; "
+   },
+   {
+    "n": 6,
+    "name": "Dwarka Sector 21",
+    "hindi": "द्वारका सेक्टर 21",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_21_metro_station",
+    "rest": "Blue Line ; Side ; "
+   },
+   {
+    "n": 7,
+    "name": "Yashobhoomi Dwarka Sector - 25",
+    "hindi": "यशोभूमि द्वारका सेक्टर - 25",
+    "url": "https://en.wikipedia.org/wiki/Yashobhoomi_Dwarka_Sector_-_25_metro_station",
+    "rest": "III ; 17 September 2023 ; None"
+   }
+  ]
+ ],
+ "Aqua": [
+  [
+   {
+    "n": 1,
+    "name": "Greater Noida West Sector 4",
+    "hindi": "ग्रेटर नोएडा वेस्ट सेक्टर 4",
+    "url": "https://en.wikipedia.org/wiki/Greater_Noida_West_Sector_4_metro_station",
+    "rest": "2 ; 2030 ; None"
+   },
+   {
+    "n": 2,
+    "name": "Noida Sector 123",
+    "hindi": "नोएडा सेक्टर 123",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_123_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 3,
+    "name": "Noida Sector 122",
+    "hindi": "नोएडा सेक्टर 122",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_122_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Noida Sector 70",
+    "hindi": "नोएडा सेक्टर 70",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_70_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 5,
+    "name": "Noida Sector 51",
+    "hindi": "नोएडा सेक्टर 51",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_51_metro_station",
+    "rest": "1 ; 25 January 2019 ; ![Logo of the Delhi Metro](https://en.wikipedia.org/wiki/Delhi_Metro Blue Line"
+   },
+   {
+    "n": 6,
+    "name": "Noida Sector 50",
+    "hindi": "नोएडा सेक्टर 50",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_50_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 7,
+    "name": "Noida Sector 76",
+    "hindi": "नोएडा सेक्टर 76",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_76_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 8,
+    "name": "Noida Sector 101",
+    "hindi": "नोएडा सेक्टर 101",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_101_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 9,
+    "name": "Noida Sector 81",
+    "hindi": "नोएडा सेक्टर 81",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_81_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 10,
+    "name": "NSEZ",
+    "hindi": "एन॰एस॰ई॰ज़ेड॰",
+    "url": "https://en.wikipedia.org/wiki/NSEZ_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 11,
+    "name": "Noida Sector 83",
+    "hindi": "नोएडा सेक्टर 83",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_83_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 12,
+    "name": "Noida Sector 137",
+    "hindi": "नोएडा सेक्टर 137",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_137_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 13,
+    "name": "Noida Sector 142",
+    "hindi": "नोएडा सेक्टर 142",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_142_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 14,
+    "name": "Noida Sector 143",
+    "hindi": "नोएडा सेक्टर 143",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_143_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 15,
+    "name": "Noida Sector 144",
+    "hindi": "नोएडा सेक्टर 144",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_144_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 16,
+    "name": "Noida Sector 145",
+    "hindi": "नोएडा सेक्टर 145",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_145_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 17,
+    "name": "Noida Sector 146",
+    "hindi": "नोएडा सेक्टर 146",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_146_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 18,
+    "name": "Noida Sector 147",
+    "hindi": "नोएडा सेक्टर 147",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_147_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 19,
+    "name": "Noida Sector 148",
+    "hindi": "नोएडा सेक्टर 148",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_148_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 20,
+    "name": "Knowledge Park II",
+    "hindi": "नॉलेज पार्क II",
+    "url": "https://en.wikipedia.org/wiki/Knowledge_Park_II_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 21,
+    "name": "Pari Chowk",
+    "hindi": "परी चौक",
+    "url": "https://en.wikipedia.org/wiki/Pari_Chowk_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 22,
+    "name": "ALPHA 1",
+    "hindi": "अल्फा 1",
+    "url": "https://en.wikipedia.org/wiki/ALPHA_1_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 23,
+    "name": "DELTA 1",
+    "hindi": "डेल्टा 1",
+    "url": "https://en.wikipedia.org/wiki/DELTA_1_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 24,
+    "name": "GNIDA Office",
+    "hindi": "ग्रेनो ऑफिस",
+    "url": "https://en.wikipedia.org/wiki/GNIDA_Office_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 25,
+    "name": "Depot Station",
+    "hindi": "डिपो स्टेशन",
+    "url": "https://en.wikipedia.org/wiki/Depot_Station_metro_station_(Noida",
+    "rest": "Depot Station ; At Grade ; "
+   }
+  ]
+ ],
+ "Blue_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Noida Electronic City",
+    "hindi": "नोएडा इलेक्ट्रॉनिक सिटी",
+    "url": "https://en.wikipedia.org/wiki/Noida_Electronic_City_metro_station",
+    "rest": "III ; 9 March 2019 ; None"
+   },
+   {
+    "n": 2,
+    "name": "Noida Sector 62",
+    "hindi": "नोएडा सेक्टर 62",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_62_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 3,
+    "name": "Noida Sector 59",
+    "hindi": "नोएडा सेक्टर 59",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_59_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Noida Sector 61",
+    "hindi": "नोएडा सेक्टर 61",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_61_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 5,
+    "name": "Noida Sector 52",
+    "hindi": "नोएडा सेक्टर 52",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_52_metro_station",
+    "rest": "![Logo of the Noida Metro](https://en.wikipedia.org/wiki/Noida_Metro Aqua Line ; "
+   },
+   {
+    "n": 6,
+    "name": "Noida Sector 34",
+    "hindi": "नोएडा सेक्टर 34",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_34_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 7,
+    "name": "Noida City Centre",
+    "hindi": "नोएडा सिटी सेंटर",
+    "url": "https://en.wikipedia.org/wiki/Noida_City_Centre_metro_station",
+    "rest": "II ; 12 November 2009 ; "
+   },
+   {
+    "n": 8,
+    "name": "Golf Course",
+    "hindi": "गोल्फ़ कोर्स",
+    "url": "https://en.wikipedia.org/wiki/Golf_Course_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 9,
+    "name": "Botanical Garden",
+    "hindi": "बॉटेनिकल गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Botanical_Garden_metro_station",
+    "rest": "Magenta Line ; "
+   },
+   {
+    "n": 10,
+    "name": "Noida Sector 18",
+    "hindi": "नोएडा सेक्टर 18",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_18_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 11,
+    "name": "Noida Sector 16",
+    "hindi": "नोएडा सेक्टर 16",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_16_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 12,
+    "name": "Noida Sector 15",
+    "hindi": "नोएडा सेक्टर 15",
+    "url": "https://en.wikipedia.org/wiki/Noida_Sector_15_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 13,
+    "name": "New Ashok Nagar",
+    "hindi": "न्यू अशोक नगर",
+    "url": "https://en.wikipedia.org/wiki/New_Ashok_Nagar_metro_station",
+    "rest": "![](https://en.wikipedia.org/wiki/National_Capital_Region_Transport_Corporation New Ashok Nagar ; "
+   },
+   {
+    "n": 14,
+    "name": "Mayur Vihar Extension",
+    "hindi": "मयूर विहार एक्सटेंशन",
+    "url": "https://en.wikipedia.org/wiki/Mayur_Vihar_Extension_metro_station",
+    "rest": "None ; Island ; "
+   },
+   {
+    "n": 15,
+    "name": "Mayur Vihar-I",
+    "hindi": "मयूर विहार-I",
+    "url": "https://en.wikipedia.org/wiki/Mayur_Vihar-I_metro_station",
+    "rest": "Pink Line ; "
+   },
+   {
+    "n": 16,
+    "name": "Akshardham",
+    "hindi": "अक्षरधाम",
+    "url": "https://en.wikipedia.org/wiki/Akshardham_metro_station",
+    "rest": "None ; Side ; "
+   },
+   {
+    "n": 17,
+    "name": "Yamuna Bank",
+    "hindi": "यमुना बैंक",
+    "url": "https://en.wikipedia.org/wiki/Yamuna_Bank_metro_station",
+    "rest": "10 May 2009 ; Blue Line) - <br>(Branch Line - Line 4 ; At Grade"
+   },
+   {
+    "n": 18,
+    "name": "Indraprastha",
+    "hindi": "इंद्रप्रस्थ",
+    "url": "https://en.wikipedia.org/wiki/Indraprastha_metro_station",
+    "rest": "I ; 11 November 2006 ; Magenta Line <br>(Phase IV and V(A) - Under Construction"
+   },
+   {
+    "n": 19,
+    "name": "Supreme Court",
+    "hindi": "सुप्रीम कोर्ट",
+    "url": "https://en.wikipedia.org/wiki/Supreme_Court_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 20,
+    "name": "Mandi House",
+    "hindi": "मण्डी हाउस",
+    "url": "https://en.wikipedia.org/wiki/Mandi_House_metro_station",
+    "rest": "Violet Line ; Underground ; "
+   },
+   {
+    "n": 21,
+    "name": "Barakhamba Road",
+    "hindi": "बाराखम्बा रोड़",
+    "url": "https://en.wikipedia.org/wiki/Barakhamba_Road_metro_station",
+    "rest": "31 December 2005 ; None ; "
+   },
+   {
+    "n": 22,
+    "name": "Rajiv Chowk",
+    "hindi": "राजीव चौक",
+    "url": "https://en.wikipedia.org/wiki/Rajiv_Chowk_metro_station",
+    "rest": "Yellow Line ; "
+   },
+   {
+    "n": 23,
+    "name": "Ramakrishna Ashram Marg",
+    "hindi": "रामकृष्ण आश्रम मार्ग",
+    "url": "https://en.wikipedia.org/wiki/Ramakrishna_Ashram_Marg_metro_station",
+    "rest": "Magenta Line <br>(Phase IV - Under Construction ; Elevated ; "
+   },
+   {
+    "n": 24,
+    "name": "Jhandewalan",
+    "hindi": "झंडेवालान",
+    "url": "https://en.wikipedia.org/wiki/Jhandewalan_metro_station",
+    "rest": "None ; Elevated ; "
+   },
+   {
+    "n": 25,
+    "name": "Karol Bagh",
+    "hindi": "क़रोल बाग़",
+    "url": "https://en.wikipedia.org/wiki/Karol_Bagh_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 26,
+    "name": "Rajendra Place",
+    "hindi": "राजेंद्र प्लेस",
+    "url": "https://en.wikipedia.org/wiki/Rajendra_Place_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 27,
+    "name": "Patel Nagar",
+    "hindi": "पटेल नगर",
+    "url": "https://en.wikipedia.org/wiki/Patel_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 28,
+    "name": "Shadipur",
+    "hindi": "शादीपुर",
+    "url": "https://en.wikipedia.org/wiki/Shadipur_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 29,
+    "name": "Kirti Nagar",
+    "hindi": "कीर्ति नगर",
+    "url": "https://en.wikipedia.org/wiki/Kirti_Nagar_metro_station",
+    "rest": "Green Line ; "
+   },
+   {
+    "n": 30,
+    "name": "Moti Nagar",
+    "hindi": "मोती नगर",
+    "url": "https://en.wikipedia.org/wiki/Moti_Nagar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 31,
+    "name": "Ramesh Nagar",
+    "hindi": "रमेश नगर",
+    "url": "https://en.wikipedia.org/wiki/Ramesh_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 32,
+    "name": "Rajouri Garden",
+    "hindi": "राजौरी गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Rajouri_Garden_metro_station",
+    "rest": "Pink Line ; "
+   },
+   {
+    "n": 33,
+    "name": "Tagore Garden",
+    "hindi": "टैगोर गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Tagore_Garden_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 34,
+    "name": "Subhash Nagar",
+    "hindi": "सुभाष नगर",
+    "url": "https://en.wikipedia.org/wiki/Subhash_Nagar_metro_station_(Delhi",
+    "rest": ""
+   },
+   {
+    "n": 35,
+    "name": "Tilak Nagar",
+    "hindi": "तिलक नगर",
+    "url": "https://en.wikipedia.org/wiki/Tilak_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 36,
+    "name": "Janakpuri East",
+    "hindi": "जनकपुरी पूर्व",
+    "url": "https://en.wikipedia.org/wiki/Janakpuri_East_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 37,
+    "name": "Janakpuri West",
+    "hindi": "जनकपुरी पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Janakpuri_West_metro_station",
+    "rest": "Magenta Line ; "
+   },
+   {
+    "n": 38,
+    "name": "Uttam Nagar East",
+    "hindi": "उत्तम नगर पूर्व",
+    "url": "https://en.wikipedia.org/wiki/Uttam_Nagar_East_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 39,
+    "name": "Uttam Nagar West",
+    "hindi": "उत्तम नगर पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Uttam_Nagar_West_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 40,
+    "name": "Nawada",
+    "hindi": "नवादा",
+    "url": "https://en.wikipedia.org/wiki/Nawada_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 41,
+    "name": "Dwarka Mor",
+    "hindi": "द्वारका मोड़",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Mor_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 42,
+    "name": "Dwarka-Kakrola",
+    "hindi": "द्वारका-ककरोला",
+    "url": "https://en.wikipedia.org/wiki/Dwarka-Kakrola_metro_station",
+    "rest": "Grey Line ; "
+   },
+   {
+    "n": 43,
+    "name": "Dwarka Sector 14",
+    "hindi": "द्वारका सेक्टर 14",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_14_metro_station",
+    "rest": "1 April 2006 ; None ; "
+   },
+   {
+    "n": 44,
+    "name": "Dwarka Sector 13",
+    "hindi": "द्वारका सेक्टर 13",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_13_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 45,
+    "name": "Dwarka Sector 12",
+    "hindi": "द्वारका सेक्टर 12",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_12_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 46,
+    "name": "Dwarka Sector 11",
+    "hindi": "द्वारका सेक्टर 11",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_11_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 47,
+    "name": "Dwarka Sector 10",
+    "hindi": "द्वारका सेक्टर 10",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_10_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 48,
+    "name": "Dwarka Sector 9",
+    "hindi": "द्वारका सेक्टर 9",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_9_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 49,
+    "name": "Dwarka Sector 8",
+    "hindi": "द्वारका सेक्टर 8",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_8_metro_station",
+    "rest": "II ; 30 October 2010 ; "
+   },
+   {
+    "n": 50,
+    "name": "Dwarka Sector 21",
+    "hindi": "द्वारका सेक्टर 21",
+    "url": "https://en.wikipedia.org/wiki/Dwarka_Sector_21_metro_station",
+    "rest": "Airport Express ; Underground ; "
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "name": "Yamuna Bank",
+    "hindi": "यमुना बैंक",
+    "url": "https://en.wikipedia.org/wiki/Yamuna_Bank_metro_station",
+    "rest": "II ; 10 May 2009 ; Blue Line) - <br>(Main Line"
+   },
+   {
+    "n": 2,
+    "name": "Laxmi Nagar",
+    "hindi": "लक्ष्मी नगर",
+    "url": "https://en.wikipedia.org/wiki/Laxmi_Nagar_metro_station",
+    "rest": "6 January 2010 ; None ; Elevated"
+   },
+   {
+    "n": 3,
+    "name": "Nirman Vihar",
+    "hindi": "निर्माण विहार",
+    "url": "https://en.wikipedia.org/wiki/Nirman_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Preet Vihar",
+    "hindi": "प्रीत विहार",
+    "url": "https://en.wikipedia.org/wiki/Preet_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 5,
+    "name": "Karkarduma",
+    "hindi": "कड़कड़डूमा",
+    "url": "https://en.wikipedia.org/wiki/Karkarduma_metro_station",
+    "rest": "Pink Line ; "
+   },
+   {
+    "n": 6,
+    "name": "Anand Vihar",
+    "hindi": "आनंद विहार",
+    "url": "https://en.wikipedia.org/wiki/Anand_Vihar_metro_station",
+    "rest": "Pink Line <br>![](https://en.wikipedia.org/wiki/File:NCRTC_logo.png)Anand Vihar<br>![](https://en.wikipedia.org/wiki/Ind"
+   },
+   {
+    "n": 7,
+    "name": "Kaushambi",
+    "hindi": "कौशाम्बी",
+    "url": "https://en.wikipedia.org/wiki/Kaushambi_metro_station",
+    "rest": "14 July 2011 ; None ; Elevated"
+   },
+   {
+    "n": 8,
+    "name": "Vaishali",
+    "hindi": "वैशाली",
+    "url": "https://en.wikipedia.org/wiki/Vaishali_metro_station",
+    "rest": "Elevated ; "
+   }
+  ]
+ ],
+ "Green_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Inderlok",
+    "hindi": "इंद्रलोक",
+    "url": "https://en.wikipedia.org/wiki/Inderlok_metro_station",
+    "rest": "II ; 3 April 2010 ; Red Line <br>Magenta Line <br>(Phase IV - under construction"
+   },
+   {
+    "n": 2,
+    "name": "Ashok Park Main",
+    "hindi": "अशोक पार्क मेन",
+    "url": "https://en.wikipedia.org/wiki/Ashok_Park_Main_metro_station",
+    "rest": "Green Line ; Side ; "
+   },
+   {
+    "n": 3,
+    "name": "Punjabi Bagh East",
+    "hindi": "पंजाबी बाग़ पूर्व",
+    "url": "https://en.wikipedia.org/wiki/Punjabi_Bagh_East_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 4,
+    "name": "Punjabi Bagh West",
+    "hindi": "पंजाबी बाग़ पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Punjabi_Bagh_West_metro_station",
+    "rest": "29 March 2022 ; Pink Line ; "
+   },
+   {
+    "n": 5,
+    "name": "Shivaji Park",
+    "hindi": "शिवाजी पार्क",
+    "url": "https://en.wikipedia.org/wiki/Shivaji_Park_metro_station",
+    "rest": "3 April 2010 ; ![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Shakurbasti ; "
+   },
+   {
+    "n": 6,
+    "name": "Madipur",
+    "hindi": "मादीपुर",
+    "url": "https://en.wikipedia.org/wiki/Madipur_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 7,
+    "name": "Paschim Vihar East",
+    "hindi": "पश्चिम विहार पूर्व",
+    "url": "https://en.wikipedia.org/wiki/Paschim_Vihar_East_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 8,
+    "name": "Paschim Vihar West",
+    "hindi": "पश्चिम विहार पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Paschim_Vihar_West_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 9,
+    "name": "Peeragarhi",
+    "hindi": "पीरागढ़ी",
+    "url": "https://en.wikipedia.org/wiki/Peeragarhi_metro_station",
+    "rest": "Magenta Line <br>(Phase IV - under construction ; "
+   },
+   {
+    "n": 10,
+    "name": "Udyog Nagar",
+    "hindi": "उद्योग नगर",
+    "url": "https://en.wikipedia.org/wiki/Udyog_Nagar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 11,
+    "name": "Maharaja Surajmal Stadium",
+    "hindi": "महाराजा सूरजमल स्टेडियम",
+    "url": "https://en.wikipedia.org/wiki/Maharaja_Surajmal_Stadium_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 12,
+    "name": "Nangloi",
+    "hindi": "नांगलोई",
+    "url": "https://en.wikipedia.org/wiki/Nangloi_metro_station",
+    "rest": "Grey Line  Phase V(B) Dhansa Bus Stand ; "
+   },
+   {
+    "n": 13,
+    "name": "Nangloi Railway Station",
+    "hindi": "नांगलोई रेलवे स्टेशन",
+    "url": "https://en.wikipedia.org/wiki/Nangloi_Railway_Station_metro_station",
+    "rest": "![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Nangloi ; "
+   },
+   {
+    "n": 14,
+    "name": "Rajdhani Park",
+    "hindi": "राजधानी पार्क",
+    "url": "https://en.wikipedia.org/wiki/Rajdhani_Park_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 15,
+    "name": "Mundka",
+    "hindi": "मुण्डका",
+    "url": "https://en.wikipedia.org/wiki/Mundka_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 16,
+    "name": "Mundka Industrial Area (MIA",
+    "hindi": "मुण्डका इंडस्ट्रियल एरिया (एमआईए",
+    "url": "https://en.wikipedia.org/wiki/Mundka_Industrial_Area_metro_station",
+    "rest": "III ; 24 June 2018 ; "
+   },
+   {
+    "n": 17,
+    "name": "Ghevra Metro Station",
+    "hindi": "घेवरा मेट्रो स्टेशन",
+    "url": "https://en.wikipedia.org/wiki/Ghevra_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 18,
+    "name": "Tikri Kalan",
+    "hindi": "टीकरी कलाँ",
+    "url": "https://en.wikipedia.org/wiki/Tikri_Kalan_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 19,
+    "name": "Tikri Border",
+    "hindi": "टीकरी बॉर्डर",
+    "url": "https://en.wikipedia.org/wiki/Tikri_Border_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 20,
+    "name": "Pandit Shree Ram Sharma<br>(Modern Industrial Estate",
+    "hindi": "पंडित श्री राम शर्मा<br>(मॉर्डन इंडस्ट्रियल एस्टेट",
+    "url": "https://en.wikipedia.org/wiki/Pandit_Shree_Ram_Sharma_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 21,
+    "name": "Bahadurgarh City<br>(Bus Stand",
+    "hindi": "बहादुरगढ़ सिटी<br>(बस स्टैंड",
+    "url": "https://en.wikipedia.org/wiki/Bahadurgarh_City_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 22,
+    "name": "Brigadier Hoshiyar Singh<br>(Bahadurgarh City Park",
+    "hindi": "ब्रिगेडियर होशियार सिंह<br>(बहादुरगढ़ सिटी पार्क",
+    "url": "https://en.wikipedia.org/wiki/Brigadier_Hoshiyar_Singh_metro_station",
+    "rest": ""
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "name": "Ashok Park Main*",
+    "hindi": "अशोक पार्क मेन*",
+    "url": "https://en.wikipedia.org/wiki/Ashok_Park_Main_metro_station",
+    "rest": "II ; 3 April 2010 ; Green Line"
+   },
+   {
+    "n": 2,
+    "name": "Satguru Ram Singh Marg",
+    "hindi": "सतगुरु राम सिंह मार्ग",
+    "url": "https://en.wikipedia.org/wiki/Satguru_Ram_Singh_Marg_metro_station",
+    "rest": "27 August 2011 ; ![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Patel Nagar ; "
+   },
+   {
+    "n": 3,
+    "name": "Kirti Nagar",
+    "hindi": "कीर्ति नगर",
+    "url": "https://en.wikipedia.org/wiki/Kirti_Nagar_metro_station",
+    "rest": "Blue Line ; At-grade ; "
+   }
+  ]
+ ],
+ "Grey_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Dwarka-Kakrola",
+    "hindi": "द्वारका-ककरोला",
+    "url": "https://en.wikipedia.org/wiki/Dwarka-Kakrola_metro_station",
+    "rest": "III ; 4 October 2019 ; Blue Line"
+   },
+   {
+    "n": 2,
+    "name": "Nangli",
+    "hindi": "नंगली",
+    "url": "https://en.wikipedia.org/wiki/Nangli_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Najafgarh",
+    "hindi": "नजफ़गढ़",
+    "url": "https://en.wikipedia.org/wiki/Najafgarh_metro_station",
+    "rest": "Underground ; "
+   },
+   {
+    "n": 4,
+    "name": "Dhansa Bus Stand",
+    "hindi": "ढांसा बस स्टैंड",
+    "url": "https://en.wikipedia.org/wiki/Dhansa_Bus_Stand_metro_station",
+    "rest": "18 September 2021 ; Green Line  Phase V(B) to Nangloi ; "
+   }
+  ]
+ ],
+ "Magenta_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Inderlok",
+    "hindi": "इन्द्रलोक",
+    "url": "https://en.wikipedia.org/wiki/Inderlok_metro_station",
+    "rest": "IV ; 2030 ; Red Line <br>Green Line"
+   },
+   {
+    "n": 2,
+    "name": "Daya Basti",
+    "hindi": "दया बस्ती",
+    "url": "https://en.wikipedia.org/wiki/Daya_Basti_metro_station",
+    "rest": "![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Dayabasti ; "
+   },
+   {
+    "n": 3,
+    "name": "Sarai Rohilla",
+    "hindi": "सराय रोहिल्ला",
+    "url": "https://en.wikipedia.org/wiki/Sarai_Rohilla_metro_station",
+    "rest": "![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Delhi Sarai Rohilla ; "
+   },
+   {
+    "n": 4,
+    "name": "Ajmal Khan Park",
+    "hindi": "अजमल खां पार्क",
+    "url": "https://en.wikipedia.org/wiki/Ajmal_Khan_Park_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 5,
+    "name": "Jhandewalan Mandir",
+    "hindi": "झण्डेवालान मन्दिर",
+    "url": "https://en.wikipedia.org/wiki/Jhandewalan_Mandir_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 6,
+    "name": "Nabi Karim",
+    "hindi": "नबी करीम",
+    "url": "https://en.wikipedia.org/wiki/Nabi_Karim_metro_station",
+    "rest": "Magenta Line)<br>(Phase 4 - Under Construction ; "
+   },
+   {
+    "n": 7,
+    "name": "New Delhi",
+    "hindi": "नई दिल्ली",
+    "url": "https://en.wikipedia.org/wiki/New_Delhi_metro_station",
+    "rest": "Yellow Line <br>Airport Express<br>![](https://en.wikipedia.org/wiki/Indian_Railways New Delhi ; "
+   },
+   {
+    "n": 8,
+    "name": "Delhi Gate",
+    "hindi": "दिल्ली गेट",
+    "url": "https://en.wikipedia.org/wiki/Delhi_Gate_metro_station",
+    "rest": "Violet Line ; "
+   },
+   {
+    "n": 9,
+    "name": "Delhi Sachivalaya–I.G. Stadium",
+    "hindi": "दिल्ली सचिवालय - आई.जी. स्टेडियम",
+    "url": "https://en.wikipedia.org/wiki/Delhi_Sachivalaya%E2%80%93I.G._Stadium_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 10,
+    "name": "Indraprastha",
+    "hindi": "इन्द्रप्रस्थ",
+    "url": "https://en.wikipedia.org/wiki/Indraprastha_metro_station",
+    "rest": "Blue Line ; - ; "
+   },
+   {
+    "n": 11,
+    "name": "Bharat Mandapam",
+    "hindi": "भारत मण्डपम",
+    "url": "https://en.wikipedia.org/wiki/Bharat_Mandapam_metro_station",
+    "rest": "V(A ; None ; "
+   },
+   {
+    "n": 12,
+    "name": "Baroda House",
+    "hindi": "बड़ौदा हाउस",
+    "url": "https://en.wikipedia.org/wiki/Baroda_House_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 13,
+    "name": "War Memorial–High Court",
+    "hindi": "वार मेमोरियल–हाईकोर्ट",
+    "url": "https://en.wikipedia.org/wiki/War_Memorial%E2%80%93High_Court_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 14,
+    "name": "India Gate",
+    "hindi": "इण्डिया गेट",
+    "url": "https://en.wikipedia.org/wiki/India_Gate_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 15,
+    "name": "CCS Building",
+    "hindi": "सीसीएस बिल्डिंग",
+    "url": "https://en.wikipedia.org/wiki/CCS_Building_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 16,
+    "name": "Central Secretariat",
+    "hindi": "केन्द्रीय सचिवालय",
+    "url": "https://en.wikipedia.org/wiki/Central_Secretariat_metro_station",
+    "rest": "Violet Line <br>Yellow Line ; "
+   },
+   {
+    "n": 17,
+    "name": "Yuge Yugeen Bharat",
+    "hindi": "युगे युगीन भारत",
+    "url": "https://en.wikipedia.org/wiki/Yuge_Yugeen_Bharat_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 18,
+    "name": "Shivaji Stadium",
+    "hindi": "शिवाजी स्टेडियम",
+    "url": "https://en.wikipedia.org/wiki/Shivaji_Stadium_metro_station",
+    "rest": "Airport Express ; "
+   },
+   {
+    "n": 19,
+    "name": "Ramakrishna Ashram Marg",
+    "hindi": "रामकृष्ण आश्रम मार्ग",
+    "url": "https://en.wikipedia.org/wiki/Ramakrishna_Ashram_Marg_metro_station",
+    "rest": "IV ; 2027 ; Blue Line"
+   },
+   {
+    "n": 20,
+    "name": "Nabi Karim",
+    "hindi": "नबी करीम",
+    "url": "https://en.wikipedia.org/wiki/Nabi_Karim_metro_station",
+    "rest": "Magenta Line)<br>(Phase 4 - Under Construction ; "
+   },
+   {
+    "n": 21,
+    "name": "Sadar Bazar",
+    "hindi": "सदर बाज़ार",
+    "url": "https://en.wikipedia.org/wiki/Sadar_Bazar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 22,
+    "name": "Pulbangash",
+    "hindi": "पुलबंगश",
+    "url": "https://en.wikipedia.org/wiki/Pulbangash_metro_station",
+    "rest": "Red Line ; "
+   },
+   {
+    "n": 23,
+    "name": "Ghanta Ghar",
+    "hindi": "घण्टा घर",
+    "url": "https://en.wikipedia.org/wiki/Ghanta_Ghar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 24,
+    "name": "Nanak Piao–Derawal Nagar",
+    "hindi": "नानक प्याऊ–डेरावाल नगर",
+    "url": "https://en.wikipedia.org/wiki/Nanak_Piao%E2%80%93Derawal_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 25,
+    "name": "Ashok Vihar",
+    "hindi": "अशोक विहार",
+    "url": "https://en.wikipedia.org/wiki/Ashok_Vihar_metro_station",
+    "rest": "Elevated ; Side ; "
+   },
+   {
+    "n": 26,
+    "name": "Azadpur",
+    "hindi": "आज़ादपुर",
+    "url": "https://en.wikipedia.org/wiki/Azadpur_metro_station",
+    "rest": "Pink Line <br>Yellow Line ; "
+   },
+   {
+    "n": 27,
+    "name": "Majlis Park",
+    "hindi": "मजलिस पार्क",
+    "url": "https://en.wikipedia.org/wiki/Majlis_Park_metro_station",
+    "rest": "8 March 2026 ; Pink Line ; Island"
+   },
+   {
+    "n": 28,
+    "name": "Bhalaswa",
+    "hindi": "भलस्वा",
+    "url": "https://en.wikipedia.org/wiki/Bhalaswa_metro_station",
+    "rest": "None ; Side ; "
+   },
+   {
+    "n": 29,
+    "name": "Haiderpur Badli Mor",
+    "hindi": "हैदरपुर बादली मोड़",
+    "url": "https://en.wikipedia.org/wiki/Haiderpur_Badli_Mor_metro_station",
+    "rest": "Yellow Line ; Island ; "
+   },
+   {
+    "n": 30,
+    "name": "Haiderpur Village",
+    "hindi": "हैदरपुर गांव",
+    "url": "https://en.wikipedia.org/wiki/Haiderpur_Village_metro_station",
+    "rest": "None ; Side ; "
+   },
+   {
+    "n": 31,
+    "name": "Uttari Pitampura-Prashant Vihar",
+    "hindi": "उत्तरी पीतमपुरा - प्रशांत विहार",
+    "url": "https://en.wikipedia.org/wiki/Uttari_Pitampura-Prashant_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 32,
+    "name": "Madhuban Chowk",
+    "hindi": "मधुबन चौक",
+    "url": "https://en.wikipedia.org/wiki/Madhuban_Chowk_metro_station",
+    "rest": "Red Line <br>(Interchange not operational ; "
+   },
+   {
+    "n": 33,
+    "name": "Deepali Chowk",
+    "hindi": "दीपाली चौक",
+    "url": "https://en.wikipedia.org/wiki/Deepali_Chowk_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 34,
+    "name": "Pushpanjali",
+    "hindi": "पुष्पांजली",
+    "url": "https://en.wikipedia.org/wiki/Pushpanjali_metro_station",
+    "rest": "January 2027[[31]](https://en.wikipedia.org/wiki/Magenta_Line_(Delhi_Metro)#cite_note-2027jan1-31 ; "
+   },
+   {
+    "n": 35,
+    "name": "Mangolpur Kalan–West Enclave",
+    "hindi": "मंगोलपुर कलां-वेस्ट एन्क्लेव",
+    "url": "https://en.wikipedia.org/wiki/Mangolpur_Kalan%E2%80%93West_Enclave_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 36,
+    "name": "Mangolpuri",
+    "hindi": "मंगोलपुरी",
+    "url": "https://en.wikipedia.org/wiki/Mangolpuri_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 37,
+    "name": "Peeragarhi",
+    "hindi": "पीरागढ़ी",
+    "url": "https://en.wikipedia.org/wiki/Peeragarhi_metro_station",
+    "rest": "Green Line ; "
+   },
+   {
+    "n": 38,
+    "name": "Paschim Vihar",
+    "hindi": "पश्चिम विहार",
+    "url": "https://en.wikipedia.org/wiki/Paschim_Vihar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 39,
+    "name": "Keshopur",
+    "hindi": "केशोपुर",
+    "url": "https://en.wikipedia.org/wiki/Keshopur_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 40,
+    "name": "Krishna Park Extension",
+    "hindi": "कृष्णा पार्क एक्सटेंशन",
+    "url": "https://en.wikipedia.org/wiki/Krishna_Park_Extension_metro_station",
+    "rest": "5 January 2025 ; Underground ; Island"
+   },
+   {
+    "n": 41,
+    "name": "Janakpuri West",
+    "hindi": "जनकपुरी पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Janakpuri_West_metro_station",
+    "rest": "III ; 29 May 2018 ; Blue Line"
+   },
+   {
+    "n": 42,
+    "name": "Dabri Mor - Janakpuri South",
+    "hindi": "डाबरी मोड़–जनकपुरी साउथ",
+    "url": "https://en.wikipedia.org/wiki/Dabri_Mor_-_Janakpuri_South_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 43,
+    "name": "Dashrathpuri",
+    "hindi": "दशरथपुरी",
+    "url": "https://en.wikipedia.org/wiki/Dashrathpuri_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 44,
+    "name": "Palam",
+    "hindi": "पालम",
+    "url": "https://en.wikipedia.org/wiki/Palam_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 45,
+    "name": "Sadar Bazar Cantonment",
+    "hindi": "सदर बाज़ार छावनी",
+    "url": "https://en.wikipedia.org/wiki/Sadar_Bazar_Cantonment_metro_station",
+    "rest": "Elevated ; Side ; "
+   },
+   {
+    "n": 46,
+    "name": "Terminal 1-IGI Airport",
+    "hindi": "टर्मिनल 1 - आईजीआई एयरपोर्ट",
+    "url": "https://en.wikipedia.org/wiki/Terminal_1-IGI_Airport_metro_station",
+    "rest": "![Airport interchange](https://en.wikipedia.org/wiki/Lists_of_airports IGI Airport (T-1)<br>Golden Line <br>(Phase 5A - "
+   },
+   {
+    "n": 47,
+    "name": "Shankar Vihar",
+    "hindi": "शंकर विहार",
+    "url": "https://en.wikipedia.org/wiki/Shankar_Vihar_metro_station",
+    "rest": "None ; Elevated ; Side"
+   },
+   {
+    "n": 48,
+    "name": "Vasant Vihar",
+    "hindi": "वसन्त विहार",
+    "url": "https://en.wikipedia.org/wiki/Vasant_Vihar_metro_station",
+    "rest": "Underground ; Island ; "
+   },
+   {
+    "n": 49,
+    "name": "Munirka",
+    "hindi": "मुनिरका",
+    "url": "https://en.wikipedia.org/wiki/Munirka_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 50,
+    "name": "R. K. Puram",
+    "hindi": "आर के पुरम",
+    "url": "https://en.wikipedia.org/wiki/R._K._Puram_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 51,
+    "name": "IIT",
+    "hindi": "आईआईटी",
+    "url": "https://en.wikipedia.org/wiki/IIT_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 52,
+    "name": "Hauz Khas",
+    "hindi": "हौज़ ख़ास",
+    "url": "https://en.wikipedia.org/wiki/Hauz_Khas_metro_station",
+    "rest": "Yellow Line ; "
+   },
+   {
+    "n": 53,
+    "name": "Panchsheel Park",
+    "hindi": "पंचशील पार्क",
+    "url": "https://en.wikipedia.org/wiki/Panchsheel_Park_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 54,
+    "name": "Chirag Delhi",
+    "hindi": "चिराग दिल्ली",
+    "url": "https://en.wikipedia.org/wiki/Chirag_Delhi_metro_station",
+    "rest": "Golden Line <br>(Branch Line)<br>(Phase 4 - Approved ; "
+   },
+   {
+    "n": 55,
+    "name": "Greater Kailash",
+    "hindi": "ग्रेटर कैलाश",
+    "url": "https://en.wikipedia.org/wiki/Greater_Kailash_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 56,
+    "name": "Nehru Enclave",
+    "hindi": "नेहरू एन्क्लेव",
+    "url": "https://en.wikipedia.org/wiki/Nehru_Enclave_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 57,
+    "name": "Kalkaji Mandir",
+    "hindi": "कालकाजी मंदिर",
+    "url": "https://en.wikipedia.org/wiki/Kalkaji_Mandir_metro_station",
+    "rest": "25 December 2017 ; Violet Line ; Side"
+   },
+   {
+    "n": 58,
+    "name": "Okhla NSIC",
+    "hindi": "ओखला एनएसआईसी",
+    "url": "https://en.wikipedia.org/wiki/Okhla_NSIC_metro_station",
+    "rest": "None ; Elevated ; "
+   },
+   {
+    "n": 59,
+    "name": "Sukhdev Vihar",
+    "hindi": "सुखदेव विहार",
+    "url": "https://en.wikipedia.org/wiki/Sukhdev_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 60,
+    "name": "Jamia Millia Islamia",
+    "hindi": "जामिया मिल्लिया इस्लामिया",
+    "url": "https://en.wikipedia.org/wiki/Jamia_Millia_Islamia_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 61,
+    "name": "Okhla Vihar",
+    "hindi": "ओखला विहार",
+    "url": "https://en.wikipedia.org/wiki/Okhla_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 62,
+    "name": "Jasola Vihar Shaheen Bagh",
+    "hindi": "जसोला विहार शाहीन बाग़",
+    "url": "https://en.wikipedia.org/wiki/Jasola_Vihar_Shaheen_Bagh_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 63,
+    "name": "Kalindi Kunj",
+    "hindi": "कालिन्दी कुंज",
+    "url": "https://en.wikipedia.org/wiki/Kalindi_Kunj_metro_station",
+    "rest": "Golden Line <br>(Phase 5A - Approved ; "
+   },
+   {
+    "n": 64,
+    "name": "Okhla Bird Sanctuary",
+    "hindi": "ओखला बर्ड सैंक्चुअरी",
+    "url": "https://en.wikipedia.org/wiki/Okhla_Bird_Sanctuary_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 65,
+    "name": "Botanical Garden",
+    "hindi": "बॉटेनिकल गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Botanical_Garden_metro_station",
+    "rest": "Blue Line ; "
+   }
+  ]
+ ],
+ "Pink_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Maujpur - Babarpur",
+    "hindi": "मौजपुर - बाबरपुर",
+    "url": "https://en.wikipedia.org/wiki/Maujpur_-_Babarpur_metro_station",
+    "rest": "IV ; 8 March 2026 ; Pink Line"
+   },
+   {
+    "n": 2,
+    "name": "Yamuna Vihar",
+    "hindi": "यमुना विहार",
+    "url": "https://en.wikipedia.org/wiki/Yamuna_Vihar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Bhajanpura",
+    "hindi": "भजनपुरा",
+    "url": "https://en.wikipedia.org/wiki/Bhajanpura_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Khajuri Khas",
+    "hindi": "खजूरी ख़ास",
+    "url": "https://en.wikipedia.org/wiki/Khajuri_Khas_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 5,
+    "name": "Nanaksar - Sonia Vihar",
+    "hindi": "नानकसर - सोनिया विहार",
+    "url": "https://en.wikipedia.org/wiki/Nanaksar_-_Sonia_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 6,
+    "name": "Soorghat",
+    "hindi": "सूरघाट",
+    "url": "https://en.wikipedia.org/wiki/Soorghat_metro_station",
+    "rest": "Under-Construction ; "
+   },
+   {
+    "n": 7,
+    "name": "Jagatpur - Wazirabad",
+    "hindi": "जगतपुर - वज़ीराबाद",
+    "url": "https://en.wikipedia.org/wiki/Jagatpur_-_Wazirabad_metro_station",
+    "rest": "8 March 2026 ; "
+   },
+   {
+    "n": 8,
+    "name": "Jharoda Majra",
+    "hindi": "झड़ौदा माजरा",
+    "url": "https://en.wikipedia.org/wiki/Jharoda_Majra_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 9,
+    "name": "Burari",
+    "hindi": "बुराड़ी",
+    "url": "https://en.wikipedia.org/wiki/Burari_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 10,
+    "name": "Majlis Park",
+    "hindi": "मजलिस पार्क",
+    "url": "https://en.wikipedia.org/wiki/Majlis_Park_metro_station",
+    "rest": "III ; 14 March 2018 ; Magenta Line"
+   },
+   {
+    "n": 11,
+    "name": "Azadpur",
+    "hindi": "आज़ादपुर",
+    "url": "https://en.wikipedia.org/wiki/Azadpur_metro_station",
+    "rest": "Yellow Line <br>Magenta Line <br>(Phase IV - Under Construction ; Underground ; Island"
+   },
+   {
+    "n": 12,
+    "name": "Shalimar Bagh",
+    "hindi": "शालीमार बाग़",
+    "url": "https://en.wikipedia.org/wiki/Shalimar_Bagh_metro_station",
+    "rest": "None ; Island ; "
+   },
+   {
+    "n": 13,
+    "name": "Netaji Subhash Place",
+    "hindi": "नेताजी सुभाष प्लेस",
+    "url": "https://en.wikipedia.org/wiki/Netaji_Subhash_Place_metro_station",
+    "rest": "Red Line ; Side ; "
+   },
+   {
+    "n": 14,
+    "name": "Shakurpur",
+    "hindi": "शकूरपुर",
+    "url": "https://en.wikipedia.org/wiki/Shakurpur_metro_station",
+    "rest": "None ; Elevated ; Island"
+   },
+   {
+    "n": 15,
+    "name": "Punjabi Bagh West",
+    "hindi": "पंजाबी बाग़ पश्चिम",
+    "url": "https://en.wikipedia.org/wiki/Punjabi_Bagh_West_metro_station",
+    "rest": "Green Line ; Side ; "
+   },
+   {
+    "n": 16,
+    "name": "ESI - Basaidarapur",
+    "hindi": "ईएसआई - बसईदारापुर",
+    "url": "https://en.wikipedia.org/wiki/ESI_-_Basaidarapur_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 17,
+    "name": "Rajouri Garden",
+    "hindi": "राजौरी गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Rajouri_Garden_metro_station",
+    "rest": "Blue Line ; "
+   },
+   {
+    "n": 18,
+    "name": "Mayapuri",
+    "hindi": "मायापुरी",
+    "url": "https://en.wikipedia.org/wiki/Mayapuri_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 19,
+    "name": "Naraina Vihar",
+    "hindi": "नारायणा विहार",
+    "url": "https://en.wikipedia.org/wiki/Naraina_Vihar_metro_station",
+    "rest": "Underground ; Island ; "
+   },
+   {
+    "n": 20,
+    "name": "Delhi Cantt.",
+    "hindi": "दिल्ली कैन्ट.",
+    "url": "https://en.wikipedia.org/wiki/Delhi_Cantonment_metro_station",
+    "rest": "Elevated ; Side ; "
+   },
+   {
+    "n": 21,
+    "name": "Durgabai Deshmukh South Campus",
+    "hindi": "दुर्गाबाई देशमुख साउथ कैम्पस",
+    "url": "https://en.wikipedia.org/wiki/Durgabai_Deshmukh_South_Campus_metro_station",
+    "rest": "Airport Express ; "
+   },
+   {
+    "n": 22,
+    "name": "Sir M. Vishweshwaraiah Moti Bagh",
+    "hindi": "सर एम. विश्वेश्वरय्या मोती बाग",
+    "url": "https://en.wikipedia.org/wiki/Sir_Vishweshwaraiah_Moti_Bagh_metro_station",
+    "rest": "6 August 2018 ; None ; "
+   },
+   {
+    "n": 23,
+    "name": "Bhikaji Cama Place",
+    "hindi": "भीकाजी कामा प्लेस",
+    "url": "https://en.wikipedia.org/wiki/Bhikaji_Cama_Place_metro_station",
+    "rest": "Underground ; Island ; "
+   },
+   {
+    "n": 24,
+    "name": "Sarojini Nagar",
+    "hindi": "सरोजिनी नगर",
+    "url": "https://en.wikipedia.org/wiki/Sarojini_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 25,
+    "name": "Dilli Haat - INA",
+    "hindi": "दिल्ली हाट - आईएनए",
+    "url": "https://en.wikipedia.org/wiki/Dilli_Haat_%E2%80%93_INA_metro_station",
+    "rest": "Yellow Line ; "
+   },
+   {
+    "n": 26,
+    "name": "South Extension",
+    "hindi": "साउथ एक्सटेंशन",
+    "url": "https://en.wikipedia.org/wiki/South_Extension_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 27,
+    "name": "Lajpat Nagar",
+    "hindi": "लाजपत नगर",
+    "url": "https://en.wikipedia.org/wiki/Lajpat_Nagar_metro_station",
+    "rest": "Violet Line <br>Golden Line <br>(Phase IV - Under Construction ; "
+   },
+   {
+    "n": 28,
+    "name": "Vinobapuri",
+    "hindi": "विनोबापुरी",
+    "url": "https://en.wikipedia.org/wiki/Vinobapuri_metro_station",
+    "rest": "31 December 2018 ; None ; "
+   },
+   {
+    "n": 29,
+    "name": "Ashram",
+    "hindi": "आश्रम",
+    "url": "https://en.wikipedia.org/wiki/Ashram_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 30,
+    "name": "Sarai Kale Khan - Nizamuddin",
+    "hindi": "सराय काले ख़ान - निज़ामुद्दीन",
+    "url": "https://en.wikipedia.org/wiki/Sarai_Kale_Khan_-_Nizamuddin_metro_station",
+    "rest": "![](https://en.wikipedia.org/wiki/File:NCRTC_logo.png)Sarai Kale Khan<br>![](https://en.wikipedia.org/wiki/Indian_Railwa"
+   },
+   {
+    "n": 31,
+    "name": "Mayur Vihar-I",
+    "hindi": "मयूर विहार-I",
+    "url": "https://en.wikipedia.org/wiki/Mayur_Vihar-I_metro_station",
+    "rest": "Blue Line ; Elevated ; Side"
+   },
+   {
+    "n": 32,
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "hindi": "श्री राम मंदिर मयूर विहार",
+    "url": "https://en.wikipedia.org/wiki/Shree_Ram_Mandir_Mayur_Vihar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 33,
+    "name": "Trilokpuri - Sanjay Lake",
+    "hindi": "त्रिलोकपुरी–संजय लेक",
+    "url": "https://en.wikipedia.org/wiki/Trilokpuri_-_Sanjay_Lake_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 34,
+    "name": "East Vinod Nagar - Mayur Vihar II",
+    "hindi": "ईस्ट विनोद नगर–मयूर विहार-II",
+    "url": "https://en.wikipedia.org/wiki/East_Vinod_Nagar_-_Mayur_Vihar-II_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 35,
+    "name": "Mandawali - West Vinod Nagar",
+    "hindi": "मण्डावली - वेस्ट विनोद नगर",
+    "url": "https://en.wikipedia.org/wiki/Mandawali_-_West_Vinod_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 36,
+    "name": "IP Extension",
+    "hindi": "इन्द्रप्रस्थ एक्सटेंशन",
+    "url": "https://en.wikipedia.org/wiki/IP_Extension_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 37,
+    "name": "Anand Vihar",
+    "hindi": "आनंद विहार",
+    "url": "https://en.wikipedia.org/wiki/Anand_Vihar_metro_station",
+    "rest": "Blue Line <br>![](https://en.wikipedia.org/wiki/File:NCRTC_logo.png)Anand Vihar<br>![](https://en.wikipedia.org/wiki/Ind"
+   },
+   {
+    "n": 38,
+    "name": "Karkarduma",
+    "hindi": "कड़कड़डूमा",
+    "url": "https://en.wikipedia.org/wiki/Karkarduma_metro_station",
+    "rest": "Blue Line ; "
+   },
+   {
+    "n": 39,
+    "name": "Karkarduma Court",
+    "hindi": "कड़कड़डूमा कोर्ट",
+    "url": "https://en.wikipedia.org/wiki/Karkarduma_Court_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 40,
+    "name": "Krishna Nagar",
+    "hindi": "कृष्णा नगर",
+    "url": "https://en.wikipedia.org/wiki/Krishna_Nagar_metro_station_(Delhi",
+    "rest": ""
+   },
+   {
+    "n": 41,
+    "name": "East Azad Nagar",
+    "hindi": "ईस्ट आज़ाद नगर",
+    "url": "https://en.wikipedia.org/wiki/East_Azad_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 42,
+    "name": "Welcome",
+    "hindi": "वेलकम",
+    "url": "https://en.wikipedia.org/wiki/Welcome_metro_station",
+    "rest": "Red Line ; "
+   },
+   {
+    "n": 43,
+    "name": "Jaffrabad",
+    "hindi": "जाफ़राबाद",
+    "url": "https://en.wikipedia.org/wiki/Jaffrabad_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 44,
+    "name": "Maujpur - Babarpur",
+    "hindi": "मौजपुर–बाबरपुर",
+    "url": "https://en.wikipedia.org/wiki/Maujpur_-_Babarpur_metro_station",
+    "rest": "Pink Line ; "
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "name": "Maujpur - Babarpur",
+    "hindi": "मौजपुर–बाबरपुर",
+    "url": "https://en.wikipedia.org/wiki/Maujpur_-_Babarpur_metro_station",
+    "rest": "III ; 31 October 2018 ; Pink Line"
+   },
+   {
+    "n": 2,
+    "name": "Gokulpuri",
+    "hindi": "गोकुलपुरी",
+    "url": "https://en.wikipedia.org/wiki/Gokulpuri_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Johri Enclave",
+    "hindi": "जोहरी एन्क्लेव",
+    "url": "https://en.wikipedia.org/wiki/Johri_Enclave_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Shiv Vihar",
+    "hindi": "शिव विहार",
+    "url": "https://en.wikipedia.org/wiki/Shiv_Vihar_metro_station",
+    "rest": ""
+   }
+  ]
+ ],
+ "Rapid": [
+  [
+   {
+    "n": 1,
+    "name": "Gurugram Sector 55–56",
+    "hindi": "सैक्टर ५५-५६",
+    "url": "https://en.wikipedia.org/wiki/Sector_55%E2%80%9356_metro_station",
+    "rest": "2 ; 31 March 2017 ; None"
+   },
+   {
+    "n": 2,
+    "name": "Gurugram Sector 54 Chowk",
+    "hindi": "सैक्टर ५४ चौक",
+    "url": "https://en.wikipedia.org/wiki/Sector_54_Chowk_metro_station",
+    "rest": "2 ; 31 March 2017 ; None"
+   },
+   {
+    "n": 3,
+    "name": "Gurugram Sector 53-54",
+    "hindi": "सैक्टर ५३-५४",
+    "url": "https://en.wikipedia.org/wiki/Sector_53-54_metro_station",
+    "rest": "2 ; 25 April 2017 ; None"
+   },
+   {
+    "n": 4,
+    "name": "Gurugram Sector 42-43",
+    "hindi": "सैक्टर ४२-४३",
+    "url": "https://en.wikipedia.org/wiki/Sector_42-43_metro_station",
+    "rest": "2 ; 25 April 2017 ; None"
+   },
+   {
+    "n": 5,
+    "name": "DLF Phase 1",
+    "hindi": "फ़ेस १",
+    "url": "https://en.wikipedia.org/wiki/Phase_1_metro_station",
+    "rest": "2 ; 31 March 2017 ; None"
+   },
+   {
+    "n": 6,
+    "name": "Sikanderpur",
+    "hindi": "सिकंदरपुर",
+    "url": "https://en.wikipedia.org/wiki/Sikanderpur_metro_station",
+    "rest": "1 ; 14 November 2013 ; ![Logo of the Delhi Metro](https://en.wikipedia.org/wiki/Delhi_Metro Yellow Line"
+   },
+   {
+    "n": 7,
+    "name": "DLF Phase 2",
+    "hindi": "फ़ेस २",
+    "url": "https://en.wikipedia.org/wiki/Phase_2_metro_station",
+    "rest": "1 ; 14 November 2013 ; None"
+   },
+   {
+    "n": 8,
+    "name": "Belvedere Towers",
+    "hindi": "बेल्वेडियर टावर्स",
+    "url": "https://en.wikipedia.org/wiki/Belvedere_Towers_metro_station",
+    "rest": "1 ; 14 November 2013 ; None"
+   },
+   {
+    "n": 9,
+    "name": "Cyber City",
+    "hindi": "साइबर सिटी",
+    "url": "https://en.wikipedia.org/wiki/Cyber_City_metro_station",
+    "rest": "1 ; 7 May 2014 ; None"
+   },
+   {
+    "n": 10,
+    "name": "Moulsari Avenue",
+    "hindi": "मौलसरी एवेन्यू",
+    "url": "https://en.wikipedia.org/wiki/Moulsari_Avenue_metro_station",
+    "rest": "1 ; 14 November 2013 ; None"
+   },
+   {
+    "n": 11,
+    "name": "DLF Phase 3",
+    "hindi": "फ़ेस ३",
+    "url": "https://en.wikipedia.org/wiki/Phase_3_metro_station",
+    "rest": "1 ; 14 November 2013 ; None"
+   }
+  ]
+ ],
+ "Red_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Shaheed Sthal (New Bus Adda)_metro_station",
+    "hindi": "शहीद स्थल (न्यू बस अड्डा",
+    "url": "https://en.wikipedia.org/wiki/Shaheed_Sthal_(New_Bus_Adda",
+    "rest": "III ; 8 March 2019 ; ![](https://en.wikipedia.org/wiki/National_Capital_Region_Transport_Corporation Ghaziabad"
+   },
+   {
+    "n": 2,
+    "name": "Hindon River",
+    "hindi": "हिंडन रिवर",
+    "url": "https://en.wikipedia.org/wiki/Hindon_River_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Arthala",
+    "hindi": "अर्थला",
+    "url": "https://en.wikipedia.org/wiki/Arthala_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Mohan Nagar",
+    "hindi": "मोहन नगर",
+    "url": "https://en.wikipedia.org/wiki/Mohan_Nagar_metro_station",
+    "rest": "Blue Line <br> (Phase V(B) - Proposed ; "
+   },
+   {
+    "n": 5,
+    "name": "Shyam Park",
+    "hindi": "श्याम पार्क",
+    "url": "https://en.wikipedia.org/wiki/Shyam_Park_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 6,
+    "name": "Major Mohit Sharma Rajendra Nagar",
+    "hindi": "मे‌‌जर मोहित शर्मा राजेन्द्र नगर",
+    "url": "https://en.wikipedia.org/wiki/Major_Mohit_Sharma_Rajendra_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 7,
+    "name": "Raj Bagh",
+    "hindi": "राज बाग़",
+    "url": "https://en.wikipedia.org/wiki/Raj_Bagh_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 8,
+    "name": "Shaheed Nagar",
+    "hindi": "शहीद नगर",
+    "url": "https://en.wikipedia.org/wiki/Shaheed_Nagar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 9,
+    "name": "Dilshad Garden",
+    "hindi": "दिलशाद गार्डन",
+    "url": "https://en.wikipedia.org/wiki/Dilshad_Garden_metro_station",
+    "rest": "II ; 4 June 2008 ; "
+   },
+   {
+    "n": 10,
+    "name": "Jhilmil!",
+    "hindi": "झिलमिल",
+    "url": "https://en.wikipedia.org/wiki/Jhilmil_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 11,
+    "name": "Mansarovar Park!",
+    "hindi": "मानसरोवर पार्क",
+    "url": "https://en.wikipedia.org/wiki/Mansarovar_Park_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 12,
+    "name": "Shahdara!",
+    "hindi": "शाहदरा",
+    "url": "https://en.wikipedia.org/wiki/Shahdara_metro_station",
+    "rest": "I ; 25 December 2002 ; ![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Delhi Shahdara"
+   },
+   {
+    "n": 13,
+    "name": "Welcome!",
+    "hindi": "वेलकम",
+    "url": "https://en.wikipedia.org/wiki/Welcome_metro_station",
+    "rest": "Pink Line ; Island ; "
+   },
+   {
+    "n": 14,
+    "name": "Seelampur!",
+    "hindi": "सीलमपुर",
+    "url": "https://en.wikipedia.org/wiki/Seelampur_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 15,
+    "name": "Shastri Park!",
+    "hindi": "शास्त्री पार्क",
+    "url": "https://en.wikipedia.org/wiki/Shastri_Park_metro_station",
+    "rest": "Side ; "
+   },
+   {
+    "n": 16,
+    "name": "Kashmere Gate!",
+    "hindi": "कश्मीरी गेट",
+    "url": "https://en.wikipedia.org/wiki/Kashmere_Gate_metro_station",
+    "rest": "Yellow Line <br>Violet Line <br>![Bus interchange](https://en.wikipedia.org/wiki/Bus Kashmere Gate ISBT ; Elevated ; "
+   },
+   {
+    "n": 17,
+    "name": "Tis Hazari!",
+    "hindi": "तीस हज़ारी",
+    "url": "https://en.wikipedia.org/wiki/Tis_Hazari_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 18,
+    "name": "Pulbangash",
+    "hindi": "पुलबंगश",
+    "url": "https://en.wikipedia.org/wiki/Pulbangash_metro_station",
+    "rest": "3 October 2003 ; Magenta Line <br>(Phase IV – Under Construction ; "
+   },
+   {
+    "n": 19,
+    "name": "Pratap Nagar!",
+    "hindi": "प्रताप नगर",
+    "url": "https://en.wikipedia.org/wiki/Pratap_Nagar_metro_station",
+    "rest": "![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Subzi Mandi<br>![up](https://en.wikipedia.org/wiki/Delhi_Subu"
+   },
+   {
+    "n": 20,
+    "name": "Shastri Nagar!",
+    "hindi": "शास्त्री नगर",
+    "url": "https://en.wikipedia.org/wiki/Shastri_Nagar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 21,
+    "name": "Inderlok!",
+    "hindi": "इंद्रलोक",
+    "url": "https://en.wikipedia.org/wiki/Inderlok_metro_station",
+    "rest": "Green Line <br>Magenta Line <br> (Phase IV - Under Construction ; "
+   },
+   {
+    "n": 22,
+    "name": "Kanhaiya Nagar!",
+    "hindi": "कन्हैया नगर",
+    "url": "https://en.wikipedia.org/wiki/Kanhaiya_Nagar_metro_station",
+    "rest": "31 March 2004 ; None ; "
+   },
+   {
+    "n": 23,
+    "name": "Keshav Puram!",
+    "hindi": "केशव पुरम",
+    "url": "https://en.wikipedia.org/wiki/Keshav_Puram_metro_station",
+    "rest": "Phase V(B) Red Line) Rohini Sector 34 ; "
+   },
+   {
+    "n": 24,
+    "name": "Netaji Subhash Place!",
+    "hindi": "नेताजी सुभाष प्लेस",
+    "url": "https://en.wikipedia.org/wiki/Netaji_Subhash_Place_metro_station",
+    "rest": "Pink Line ; "
+   },
+   {
+    "n": 25,
+    "name": "Kohat Enclave!",
+    "hindi": "कोहाट एन्क्लेव",
+    "url": "https://en.wikipedia.org/wiki/Kohat_Enclave_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 26,
+    "name": "Madhuban Chowk!",
+    "hindi": "मधुबन चौक",
+    "url": "https://en.wikipedia.org/wiki/Madhuban_Chowk_metro_station",
+    "rest": "Magenta Line <br> (Interchange not operational ; "
+   },
+   {
+    "n": 27,
+    "name": "Rohini!",
+    "hindi": "रोहिणी",
+    "url": "https://en.wikipedia.org/wiki/Rohini_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 28,
+    "name": "Dr. Baba Saheb Ambedkar Hospital",
+    "hindi": "डॉ. बाबा साहेब अम्बेडकर अस्पताल",
+    "url": "https://en.wikipedia.org/wiki/Dr._Baba_Saheb_Ambedkar_Hospital_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 29,
+    "name": "Rithala!",
+    "hindi": "रिठाला",
+    "url": "https://en.wikipedia.org/wiki/Rithala_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 30,
+    "name": "Rohini Sector 25",
+    "hindi": "रोहिणी सेक्टर 25",
+    "url": null,
+    "rest": "IV ; Approved ; "
+   },
+   {
+    "n": 31,
+    "name": "Rohini Sector 26",
+    "hindi": "रोहिणी सेक्टर 26",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 32,
+    "name": "Rohini Sector 31",
+    "hindi": "रोहिणी सेक्टर 31",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 33,
+    "name": "Rohini Sector 28",
+    "hindi": "रोहिणी सेक्टर 28",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 34,
+    "name": "Rohini Sector 29,30",
+    "hindi": "रोहिणी सेक्टर 29,30",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 35,
+    "name": "Rohini Sector 35",
+    "hindi": "रोहिणी सेक्टर 35",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 36,
+    "name": "Barwala",
+    "hindi": "बरवाला",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 37,
+    "name": "Rohini Sector 34",
+    "hindi": "रोहिणी सेक्टर 34",
+    "url": null,
+    "rest": "Red Line) from Keshav Puram ; "
+   },
+   {
+    "n": 38,
+    "name": "Bawana Industrial Area-1 Sector 3,4",
+    "hindi": "बवाना इंडस्ट्रियल एरिया-1 सेक्टर 3,4",
+    "url": null,
+    "rest": "None ; "
+   },
+   {
+    "n": 39,
+    "name": "Bawana Industrial Area-1 Sector 1,2",
+    "hindi": "बवाना इंडस्ट्रियल एरिया-1 सेक्टर 1,2",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 40,
+    "name": "Narela Sector G-8",
+    "hindi": "नरेला सेक्टर G-8",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 41,
+    "name": "Narela Sector G-7",
+    "hindi": "नरेला सेक्टर G-7",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 42,
+    "name": "Narela Sector G-6",
+    "hindi": "नरेला सेक्टर G-6",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 43,
+    "name": "Narela Depot",
+    "hindi": "नरेला डिपो",
+    "url": null,
+    "rest": "At Grade ; "
+   },
+   {
+    "n": 44,
+    "name": "Narela Anaj Mandi",
+    "hindi": "नरेला अनाज मंडी",
+    "url": null,
+    "rest": "Elevated ; "
+   },
+   {
+    "n": 45,
+    "name": "Narela Sector A-7",
+    "hindi": "नरेला सेक्टर A-7",
+    "url": null,
+    "rest": "Yellow Line  from Samaypur Badli ; "
+   },
+   {
+    "n": 46,
+    "name": "Narela Sector A-1",
+    "hindi": "नरेला सेक्टर A-1",
+    "url": null,
+    "rest": "None ; "
+   },
+   {
+    "n": 47,
+    "name": "Narela Sector A-4",
+    "hindi": "नरेला सेक्टर A-4",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 48,
+    "name": "Narela Sector A-5",
+    "hindi": "नरेला सेक्टर A-5",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 49,
+    "name": "Kundli",
+    "hindi": "कुंडली",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 50,
+    "name": "Nathupur",
+    "hindi": "नाथूपुर",
+    "url": null,
+    "rest": ""
+   }
+  ]
+ ],
+ "Violet_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Kashmere Gate",
+    "hindi": "कश्मीरी गेट",
+    "url": "https://en.wikipedia.org/wiki/Kashmere_Gate_metro_station",
+    "rest": "III ; 28 May 2017 ; Red Line <br>Yellow Line <br>![Bus interchange](https://en.wikipedia.org/wiki/Bus Kashmere Gate ISBT"
+   },
+   {
+    "n": 2,
+    "name": "Lal Qila",
+    "hindi": "लाल क़िला",
+    "url": "https://en.wikipedia.org/wiki/Lal_Qila_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Jama Masjid",
+    "hindi": "जामा मस्जिद",
+    "url": null,
+    "rest": ""
+   },
+   {
+    "n": 4,
+    "name": "Delhi Gate",
+    "hindi": "दिल्ली गेट",
+    "url": "https://en.wikipedia.org/wiki/Delhi_Gate_metro_station",
+    "rest": "Magenta Line  (Phase IV - Under Construction ; "
+   },
+   {
+    "n": 5,
+    "name": "ITO",
+    "hindi": "आईटीओ",
+    "url": "https://en.wikipedia.org/wiki/ITO_metro_station",
+    "rest": "8 June 2015 ; None ; "
+   },
+   {
+    "n": 6,
+    "name": "Mandi House",
+    "hindi": "मण्डी हाउस",
+    "url": "https://en.wikipedia.org/wiki/Mandi_House_metro_station",
+    "rest": "26 June 2014 ; Blue Line ; "
+   },
+   {
+    "n": 7,
+    "name": "Janpath",
+    "hindi": "जनपथ",
+    "url": "https://en.wikipedia.org/wiki/Janpath_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 8,
+    "name": "Central Secretariat",
+    "hindi": "केन्द्रीय सचिवालय",
+    "url": "https://en.wikipedia.org/wiki/Central_Secretariat_metro_station",
+    "rest": "II ; 3 October 2010 ; Yellow Line <br>Magenta Line <br>(Phase V(A) – Approved"
+   },
+   {
+    "n": 9,
+    "name": "Khan Market",
+    "hindi": "ख़ान मार्किट",
+    "url": "https://en.wikipedia.org/wiki/Khan_Market_metro_station",
+    "rest": "None ; Island ; "
+   },
+   {
+    "n": 10,
+    "name": "Jawaharlal Nehru Stadium",
+    "hindi": "जवाहर लाल नेहरू स्टेडियम",
+    "url": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru_Stadium_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 11,
+    "name": "Jangpura",
+    "hindi": "जंगपुरा",
+    "url": "https://en.wikipedia.org/wiki/Jangpura_metro_station",
+    "rest": "Delhi-Meerut RRTS ; "
+   },
+   {
+    "n": 12,
+    "name": "Lajpat Nagar",
+    "hindi": "लाजपत नगर",
+    "url": "https://en.wikipedia.org/wiki/Lajpat_Nagar_metro_station",
+    "rest": "Pink Line <br>Golden Line <br>(Phase IV - Under Construction ; Elevated ; Side"
+   },
+   {
+    "n": 13,
+    "name": "Moolchand",
+    "hindi": "मूलचन्द",
+    "url": "https://en.wikipedia.org/wiki/Moolchand_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 14,
+    "name": "Kailash Colony",
+    "hindi": "कैलाश कॉलोनी",
+    "url": "https://en.wikipedia.org/wiki/Kailash_Colony_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 15,
+    "name": "Nehru Place",
+    "hindi": "नेहरू प्लेस",
+    "url": "https://en.wikipedia.org/wiki/Nehru_Place_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 16,
+    "name": "Kalkaji Mandir",
+    "hindi": "कालकाजी मंदिर",
+    "url": "https://en.wikipedia.org/wiki/Kalkaji_Mandir_metro_station",
+    "rest": "Magenta Line ; "
+   },
+   {
+    "n": 17,
+    "name": "Govindpuri",
+    "hindi": "गोविन्दपुरी",
+    "url": "https://en.wikipedia.org/wiki/Govindpuri_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 18,
+    "name": "Harkesh Nagar Okhla",
+    "hindi": "हरकेश नगर ओखला",
+    "url": "https://en.wikipedia.org/wiki/Harkesh_Nagar_Okhla_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 19,
+    "name": "Jasola Apollo",
+    "hindi": "जसोला अपोलो",
+    "url": "https://en.wikipedia.org/wiki/Jasola_Apollo_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 20,
+    "name": "Sarita Vihar",
+    "hindi": "सरिता विहार",
+    "url": "https://en.wikipedia.org/wiki/Sarita_Vihar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 21,
+    "name": "Mohan Estate",
+    "hindi": "मोहन एस्टेट",
+    "url": "https://en.wikipedia.org/wiki/Mohan_Estate_metro_station",
+    "rest": "14 January 2011 ; "
+   },
+   {
+    "n": 22,
+    "name": "Tughlakabad Station",
+    "hindi": "तुग़लकाबाद स्टेशन",
+    "url": "https://en.wikipedia.org/wiki/Tughlakabad_Station_metro_station",
+    "rest": "Golden Line <br>(Phase IV - Under Construction) <br>![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Tughlakab"
+   },
+   {
+    "n": 23,
+    "name": "Badarpur Border",
+    "hindi": "बदरपुर बॉर्डर",
+    "url": "https://en.wikipedia.org/wiki/Badarpur_Border_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 24,
+    "name": "Sarai",
+    "hindi": "सराय",
+    "url": "https://en.wikipedia.org/wiki/Sarai_metro_station",
+    "rest": "III ; 6 September 2015 ; "
+   },
+   {
+    "n": 25,
+    "name": "NHPC Chowk",
+    "hindi": "एनएचपीसी चौक",
+    "url": "https://en.wikipedia.org/wiki/NHPC_Chowk_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 26,
+    "name": "Mewla Maharajpur",
+    "hindi": "मेवला महाराजपुर",
+    "url": "https://en.wikipedia.org/wiki/Mewla_Maharajpur_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 27,
+    "name": "Sector 28",
+    "hindi": "सेक्टर 28",
+    "url": "https://en.wikipedia.org/wiki/Sector_28_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 28,
+    "name": "Badkal Mor",
+    "hindi": "बड़कल मोड़",
+    "url": "https://en.wikipedia.org/wiki/Badkhal_Mor_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 29,
+    "name": "Old Faridabad",
+    "hindi": "ओल्ड फ़रीदाबाद",
+    "url": "https://en.wikipedia.org/wiki/Old_Faridabad_metro_station",
+    "rest": "![](https://en.wikipedia.org/wiki/Indian_Railways Faridabad ; "
+   },
+   {
+    "n": 30,
+    "name": "Neelam Chowk Ajronda",
+    "hindi": "नीलम चौक अजरौन्दा",
+    "url": "https://en.wikipedia.org/wiki/Neelam_Chowk_Ajronda_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 31,
+    "name": "Bata Chowk",
+    "hindi": "बाटा चौक",
+    "url": "https://en.wikipedia.org/wiki/Bata_Chowk_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 32,
+    "name": "Escorts Mujesar",
+    "hindi": "एस्कॉर्ट्स मुजेसर",
+    "url": "https://en.wikipedia.org/wiki/Escorts_Mujesar_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 33,
+    "name": "Sant Surdas - Sihi_metro_station",
+    "hindi": "संत सूरदास - सिहि",
+    "url": "https://en.wikipedia.org/wiki/Sant_Surdas_(Sihi",
+    "rest": "19 November 2018 ; "
+   },
+   {
+    "n": 34,
+    "name": "Raja Nahar Singh",
+    "hindi": "राजा नाहर सिंह",
+    "url": "https://en.wikipedia.org/wiki/Raja_Nahar_Singh_metro_station",
+    "rest": "![](https://en.wikipedia.org/wiki/Indian_Railways Ballabhgarh ; "
+   }
+  ]
+ ],
+ "Yellow_Line": [
+  [
+   {
+    "n": 1,
+    "name": "Samaypur Badli",
+    "hindi": "समयपुर बादली",
+    "url": "https://en.wikipedia.org/wiki/Samaypur_Badli_metro_station",
+    "rest": "III ; 10 November 2015 ; ![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Badli and Red Line  Narela SECTOR A-"
+   },
+   {
+    "n": 2,
+    "name": "Rohini Sector 18, 19",
+    "hindi": "रोहिणी सेक्टर 18, 19",
+    "url": "https://en.wikipedia.org/wiki/Rohini_Sector_18,_19_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 3,
+    "name": "Haiderpur Badli Mor",
+    "hindi": "हैदरपुर बादली मोड़",
+    "url": "https://en.wikipedia.org/wiki/Haiderpur_Badli_Mor_metro_station",
+    "rest": "Magenta Line ; Island ; "
+   },
+   {
+    "n": 4,
+    "name": "Jahangirpuri",
+    "hindi": "जहांगीरपुरी",
+    "url": "https://en.wikipedia.org/wiki/Jahangirpuri_metro_station",
+    "rest": "II ; 4 February 2009 ; None"
+   },
+   {
+    "n": 5,
+    "name": "Adarsh Nagar",
+    "hindi": "आदर्श नगर",
+    "url": "https://en.wikipedia.org/wiki/Adarsh_Nagar_metro_station",
+    "rest": "![up](https://en.wikipedia.org/wiki/Delhi_Suburban_Railway Adarsh Nagar ; "
+   },
+   {
+    "n": 6,
+    "name": "Azadpur",
+    "hindi": "आज़ादपुर",
+    "url": "https://en.wikipedia.org/wiki/Azadpur_metro_station",
+    "rest": "Pink Line <br>Magenta Line <br>(Phase IV – Under Construction ; "
+   },
+   {
+    "n": 7,
+    "name": "Model Town",
+    "hindi": "मॉडल टाउन",
+    "url": "https://en.wikipedia.org/wiki/Model_Town_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 8,
+    "name": "Guru Tegh Bahadur Nagar",
+    "hindi": "गुरु तेग बहादुर नगर",
+    "url": "https://en.wikipedia.org/wiki/Guru_Tegh_Bahadur_Nagar_metro_station",
+    "rest": "Underground ; "
+   },
+   {
+    "n": 9,
+    "name": "Vishwavidyalaya",
+    "hindi": "विश्वविद्यालय",
+    "url": "https://en.wikipedia.org/wiki/Vishwavidyalaya_metro_station_(Delhi",
+    "rest": "I ; 20 December 2004 ; "
+   },
+   {
+    "n": 10,
+    "name": "Vidhan Sabha",
+    "hindi": "विधान सभा",
+    "url": "https://en.wikipedia.org/wiki/Vidhan_Sabha_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 11,
+    "name": "Civil Lines",
+    "hindi": "सिविल लाइन्स",
+    "url": "https://en.wikipedia.org/wiki/Civil_Lines_metro_station_(Delhi",
+    "rest": ""
+   },
+   {
+    "n": 12,
+    "name": "Kashmere Gate",
+    "hindi": "कश्मीरी गेट",
+    "url": "https://en.wikipedia.org/wiki/Kashmere_Gate_metro_station",
+    "rest": "Red Line <br>Violet Line <br>![Bus interchange](https://en.wikipedia.org/wiki/Bus Kashmere Gate ISBT ; Island ; "
+   },
+   {
+    "n": 13,
+    "name": "Chandni Chowk",
+    "hindi": "चाँदनी चौक",
+    "url": "https://en.wikipedia.org/wiki/Chandni_Chowk_metro_station_(Delhi",
+    "rest": "3 July 2005 ; ![](https://en.wikipedia.org/wiki/Indian_Railways Delhi Junction ; "
+   },
+   {
+    "n": 14,
+    "name": "Chawri Bazar",
+    "hindi": "चावड़ी बाज़ार",
+    "url": "https://en.wikipedia.org/wiki/Chawri_Bazar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 15,
+    "name": "New Delhi",
+    "hindi": "नई दिल्ली",
+    "url": "https://en.wikipedia.org/wiki/New_Delhi_metro_station",
+    "rest": "Airport Express<br>Magenta Line <br>(Phase V(A) – Approved) <br>![](https://en.wikipedia.org/wiki/Indian_Railways New De"
+   },
+   {
+    "n": 16,
+    "name": "Rajiv Chowk",
+    "hindi": "राजीव चौक",
+    "url": "https://en.wikipedia.org/wiki/Rajiv_Chowk_metro_station",
+    "rest": "Blue Line ; "
+   },
+   {
+    "n": 17,
+    "name": "Patel Chowk",
+    "hindi": "पटेल चौक",
+    "url": "https://en.wikipedia.org/wiki/Patel_Chowk_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 18,
+    "name": "Central Secretariat",
+    "hindi": "केन्द्रीय सचिवालय",
+    "url": "https://en.wikipedia.org/wiki/Central_Secretariat_metro_station",
+    "rest": "Violet Line <br>Magenta Line <br>(Phase V(A) – Approved ; Side ; "
+   },
+   {
+    "n": 19,
+    "name": "Seva Teerth",
+    "hindi": "सेवा तीर्थ",
+    "url": "https://en.wikipedia.org/wiki/Seva_Teerth_metro_station",
+    "rest": "II ; 3 September 2010 ; None"
+   },
+   {
+    "n": 20,
+    "name": "Lok Kalyan Marg",
+    "hindi": "लोक कल्याण मार्ग",
+    "url": "https://en.wikipedia.org/wiki/Lok_Kalyan_Marg_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 21,
+    "name": "Jor Bagh",
+    "hindi": "जोर बाग़",
+    "url": "https://en.wikipedia.org/wiki/Jor_Bagh_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 22,
+    "name": "Dilli Haat – INA",
+    "hindi": "दिल्ली हाट - आईएनए",
+    "url": "https://en.wikipedia.org/wiki/Dilli_Haat_%E2%80%93_INA_metro_station",
+    "rest": "Pink Line ; "
+   },
+   {
+    "n": 23,
+    "name": "AIIMS",
+    "hindi": "एम्स",
+    "url": "https://en.wikipedia.org/wiki/AIIMS_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 24,
+    "name": "Green Park",
+    "hindi": "ग्रीन पार्क",
+    "url": "https://en.wikipedia.org/wiki/Green_Park_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 25,
+    "name": "Hauz Khas",
+    "hindi": "हौज़ ख़ास",
+    "url": "https://en.wikipedia.org/wiki/Hauz_Khas_metro_station",
+    "rest": "Magenta Line ; "
+   },
+   {
+    "n": 26,
+    "name": "Malviya Nagar",
+    "hindi": "मालवीय नगर",
+    "url": "https://en.wikipedia.org/wiki/Malviya_Nagar_metro_station",
+    "rest": "None ; "
+   },
+   {
+    "n": 27,
+    "name": "Saket",
+    "hindi": "साकेत",
+    "url": "https://en.wikipedia.org/wiki/Saket_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 28,
+    "name": "Qutab Minar",
+    "hindi": "क़ुतुब मीनार",
+    "url": "https://en.wikipedia.org/wiki/Qutab_Minar_metro_station",
+    "rest": "21 June 2010 ; Elevated ; Side"
+   },
+   {
+    "n": 29,
+    "name": "Chhatarpur",
+    "hindi": "छत्तरपुर",
+    "url": "https://en.wikipedia.org/wiki/Chhatarpur_metro_station",
+    "rest": "26 August 2010 ; Golden Line <br>(Phase IV – Under Construction ; "
+   },
+   {
+    "n": 30,
+    "name": "Sultanpur",
+    "hindi": "सुल्तानपुर",
+    "url": "https://en.wikipedia.org/wiki/Sultanpur_metro_station",
+    "rest": "21 June 2010 ; None ; "
+   },
+   {
+    "n": 31,
+    "name": "Ghitorni",
+    "hindi": "घिटोरनी",
+    "url": "https://en.wikipedia.org/wiki/Ghitorni_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 32,
+    "name": "Arjan Garh",
+    "hindi": "अरजन गढ़",
+    "url": "https://en.wikipedia.org/wiki/Arjan_Garh_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 33,
+    "name": "Guru Dronacharya",
+    "hindi": "गुरु द्रोणाचार्य",
+    "url": "https://en.wikipedia.org/wiki/Guru_Dronacharya_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 34,
+    "name": "Sikanderpur",
+    "hindi": "सिकन्दरपुर",
+    "url": "https://en.wikipedia.org/wiki/Sikanderpur_metro_station",
+    "rest": "![](https://en.wikipedia.org/wiki/Rapid_Metro_Gurgaon Rapid Metro ; "
+   },
+   {
+    "n": 35,
+    "name": "MG Road",
+    "hindi": "एम जी रोड",
+    "url": "https://en.wikipedia.org/wiki/MG_Road_metro_station_(Delhi",
+    "rest": "None ; "
+   },
+   {
+    "n": 36,
+    "name": "IFFCO Chowk",
+    "hindi": "इफको चौक",
+    "url": "https://en.wikipedia.org/wiki/IFFCO_Chowk_metro_station",
+    "rest": ""
+   },
+   {
+    "n": 37,
+    "name": "Millennium City Centre Gurugram",
+    "hindi": "मिलेनियम सिटी सेंटर गुरुग्राम",
+    "url": "https://en.wikipedia.org/wiki/Millennium_City_Centre_Gurugram_metro_station",
+    "rest": ""
+   }
+  ]
+ ]
+}

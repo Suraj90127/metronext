@@ -16,7 +16,7 @@ import {
   RefreshCw,
   AlertCircle,
   ChevronRight,
-  Mobile,
+  Smartphone as Mobile,
   TrendingUp,
   HelpCircle,
   MapPin,

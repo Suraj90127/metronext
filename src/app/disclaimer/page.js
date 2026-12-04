@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Read the disclaimer for Delhi Metro Guide. Understand that this is an independent information platform, not affiliated with DMRC. Learn about service limitations and user responsibilities.',
     type: 'article',
-    url: 'https://mydelhimetro.in/disclaimer',
+    url: 'https://metronext.in/disclaimer',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Read the disclaimer for Delhi Metro Guide. Understand that this is an independent information platform, not affiliated with DMRC. Learn about service limitations and user responsibilities.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/disclaimer',
+    canonical: 'https://metronext.in/disclaimer',
   },
   robots: {
     index: true,

@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Rajiv Chowk Metro Station including route planner, timings, fare, gates and nearby attractions.',
     type: 'article',
-    url: 'https://mydelhimetro.in/rajiv-chowk-metro-station',
+    url: 'https://metronext.in/rajiv-chowk-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Rajiv Chowk Metro Station including route planner, timings, fare, gates and nearby attractions.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/rajiv-chowk-metro-station',
+    canonical: 'https://metronext.in/rajiv-chowk-metro-station',
   },
 };
 

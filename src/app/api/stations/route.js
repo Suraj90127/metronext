@@ -1,41 +1,7 @@
 import { NextResponse } from 'next/server';
-import { metroLines, getHindiName } from '../../../utils/metroData';
+import { STATION_LIST, stationSummary, NETWORK_VERSION } from '../../../lib/metro/network';
 
-export async function GET(req) {
-  try {
-    const allStations = [];
-    
-    Object.entries(metroLines).forEach(([lineName, stations]) => {
-      stations.forEach((stationName, index) => {
-        const existingStation = allStations.find(s => s.name === stationName);
-        if (existingStation) {
-          if (!existingStation.lines.includes(lineName)) {
-            existingStation.lines.push(lineName);
-          }
-        } else {
-          allStations.push({
-            id: `${lineName.charAt(0)}${index + 1}`,
-            name: stationName,
-            lines: [lineName],
-            line: lineName,
-            hindi: getHindiName(stationName)
-          });
-        }
-      });
-    });
-
-    return NextResponse.json({
-      success: true,
-      data: allStations,
-      count: allStations.length,
-      error: null
-    });
-  } catch (err) {
-    console.error("Error fetching stations:", err);
-    return NextResponse.json({
-      success: false,
-      data: [],
-      error: "Error fetching stations data"
-    }, { status: 500 });
-  }
+export async function GET() {
+  const data = STATION_LIST.map(stationSummary);
+  return NextResponse.json({ success: true, data, count: data.length, version: NETWORK_VERSION, error: null });
 }

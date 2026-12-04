@@ -11,7 +11,7 @@ export const metadata = {
     default: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations | DMRC',
     template: '%s | Delhi Metro Guide - MetroNext',
   },
-  description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 289+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. DMRC official lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
+  description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 300+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. DMRC official lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
   keywords: [
     // Primary high-volume keywords
     'Delhi Metro', 'delhi metro', 'DMRC', 'Delhi Metro Rail Corporation',
@@ -66,7 +66,7 @@ export const metadata = {
     url: 'https://metronext.in',
     siteName: 'MetroNext - Delhi Metro Guide',
     title: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations',
-    description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 289+ stations, timings, smart card info & tourist places. Plan your DMRC journey now!',
+    description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 300+ stations, timings, smart card info & tourist places. Plan your DMRC journey now!',
     images: [
       {
         url: '/og-image.png',

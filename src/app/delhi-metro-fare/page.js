@@ -115,7 +115,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Delhi Metro Fare Calculator 2026 | Ticket Price & Fare Chart',
-    description: 'Check Delhi Metro fare instantly – Token price ₹10-₹60, smart card 10% discount, off-peak 20% discount. Calculate fare between any stations.',
+    description: 'Check Delhi Metro fare instantly – Token price ₹11-₹64, smart card 10% discount, off-peak 20% discount. Calculate fare between any stations.',
     images: ['/og-image.png'],
   },
 };
@@ -173,7 +173,7 @@ const jsonLd = {
           name: 'What is the Delhi Metro fare in 2026?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Delhi Metro fares in 2026 range from ₹10 (minimum fare for up to 2 km) to ₹60 (maximum fare for 32+ km). Fares are distance-based with slabs: ₹10 (0-2 km), ₹20 (2-5 km), ₹30 (5-12 km), ₹40 (12-21 km), ₹50 (21-32 km), ₹60 (32+ km).',
+            text: 'Delhi Metro fares in 2026 range from ₹11 (minimum fare for up to 2 km) to ₹64 (maximum fare for 32+ km). Fares are distance-based with slabs: ₹10 (0-2 km), ₹20 (2-5 km), ₹30 (5-12 km), ₹40 (12-21 km), ₹50 (21-32 km), ₹60 (32+ km).',
           },
         },
         {
@@ -194,10 +194,10 @@ const jsonLd = {
         },
         {
           '@type': 'Question',
-          name: 'What is the fare from Rajiv Chowk to Huda City Centre?',
+          name: 'What is the fare from Rajiv Chowk to Millennium City Centre Gurugram (HUDA City Centre)?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The fare from Rajiv Chowk to Huda City Centre on the Yellow Line is approximately ₹40-50 by token. Smart card users pay around ₹36-45 with 10% discount. During off-peak hours, the fare is further reduced by 20%.',
+            text: 'Rajiv Chowk to Millennium City Centre Gurugram (formerly HUDA City Centre) is about 28.6 km on the Yellow Line, so the token fare is ₹54 on weekdays and Saturdays and ₹43 on Sundays and national holidays. With a smart card it is ₹48.60, or ₹43.20 in off-peak hours (before 8 AM, 12–5 PM and after 9 PM).',
           },
         },
         {
@@ -213,7 +213,7 @@ const jsonLd = {
           name: 'What is the maximum fare in Delhi Metro?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The maximum fare in Delhi Metro is ₹60 for distances above 32 km. For Airport Express Line, the maximum fare is ₹60 from New Delhi to Dwarka Sector 21.',
+            text: 'The maximum fare in Delhi Metro is ₹64 for distances above 32 km. For Airport Express Line, the maximum fare is ₹60 from New Delhi to Dwarka Sector 21.',
           },
         },
         {
@@ -229,7 +229,7 @@ const jsonLd = {
           name: 'What is the fare from New Delhi to IGI Airport by metro?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The fare from New Delhi to IGI Airport Terminal 3 via Airport Express Orange Line is ₹60. The journey takes approximately 20 minutes with direct service and no interchange needed.',
+            text: 'The Airport Express (Orange Line) has its own fare chart, separate from the regular ₹11–₹64 slabs, so check the current New Delhi–IGI Airport T3 fare at the station or in the DMRC app. The ride takes about 20 minutes with no interchange.',
           },
         },
       ],

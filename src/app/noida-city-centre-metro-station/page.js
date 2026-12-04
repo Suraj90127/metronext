@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Noida City Centre Metro Station including Blue Line route, timings, fare, gates, parking and nearby markets.',
     type: 'article',
-    url: 'https://mydelhimetro.in/noida-city-centre-metro-station',
+    url: 'https://metronext.in/noida-city-centre-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Noida City Centre Metro Station including Blue Line route, timings, fare, gates, parking and nearby markets.',
   },
   alternates: {
-    canonical: 'https://mydelhimetro.in/noida-city-centre-metro-station',
+    canonical: 'https://metronext.in/noida-city-centre-metro-station',
   },
 };
 

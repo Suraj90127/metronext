@@ -176,7 +176,7 @@ const RajivChowkComponent = () => {
       question:
         "How much does it cost to travel from Rajiv Chowk to other stations?",
       answer:
-        "Fares range from ₹10-₹60 depending on distance. Smart card gives 10% discount.",
+        "Fares range from ₹11-₹64 depending on distance. Smart card gives 10% discount.",
     },
     {
       question: "Is there free WiFi at Rajiv Chowk Metro Station?",

@@ -3,7 +3,7 @@ import HomeClient from './HomeClient';
 
 export const metadata = {
   title: 'Delhi Metro Route Planner | Fare Calculator, Metro Map, Stations & Timings 2026',
-  description: 'Delhi Metro route planner – Find fastest routes between any 2 stations, calculate fares, view interactive metro map, check train timings, explore 289+ stations across Red, Yellow, Blue, Violet, Pink, Magenta, Green, Orange & Grey Lines. Smart card recharge, nearest station finder & Delhi tourist places by metro.',
+  description: 'Delhi Metro route planner – Find fastest routes between any 2 stations, calculate fares, view interactive metro map, check train timings, explore 300+ stations across Red, Yellow, Blue, Violet, Pink, Magenta, Green, Orange & Grey Lines. Smart card recharge, nearest station finder & Delhi tourist places by metro.',
   keywords: [
     // Primary keywords (highest search volume from Google SERP)
     'Delhi Metro', 'delhi metro', 'Delhi Metro route planner',
@@ -59,7 +59,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Delhi Metro Route Planner & Fare Calculator 2026 | MetroNext',
-    description: 'Plan Delhi Metro journeys instantly – Route finder, fare calculator, interactive map, 289+ stations, train timings & tourist places accessible via Delhi Metro.',
+    description: 'Plan Delhi Metro journeys instantly – Route finder, fare calculator, interactive map, 300+ stations, train timings & tourist places accessible via Delhi Metro.',
     url: 'https://metronext.in/',
     type: 'website',
     images: [
@@ -127,7 +127,7 @@ const jsonLd = {
         priceCurrency: 'INR',
       },
       featureList: [
-        'Route planning between 289+ stations',
+        'Route planning between 300+ stations',
         'Fare calculation',
         'Interactive metro map',
         'Station finder',
@@ -152,7 +152,7 @@ const jsonLd = {
           name: 'What are Delhi Metro timings?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Delhi Metro operates from 6:00 AM to 11:00 PM on all days. First and last train timings vary by station and line.',
+            text: 'Delhi Metro trains generally run from about 5:30 AM to about 11:30 PM. First and last train times vary by line and station, and the Airport Express starts earlier, around 4:45 AM.',
           },
         },
         {
@@ -160,7 +160,7 @@ const jsonLd = {
           name: 'How many lines does Delhi Metro have?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Delhi Metro has 10 operational lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange (Airport Express), Grey, and Rapid Metro lines covering 289+ stations.',
+            text: 'Delhi Metro has 12 lines with about 303 stations and 416 km of track (December 2026): Red, Yellow, Blue (with its Vaishali branch), Green, Violet, Pink (a full ring since March 2026), Magenta, Grey, Airport Express (Orange), Rapid Metro Gurugram and the Noida Metro Aqua Line.',
           },
         },
         {
@@ -168,7 +168,7 @@ const jsonLd = {
           name: 'How to calculate Delhi Metro fare?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Use the MetroNext fare calculator – Enter source and destination stations to get exact fare, distance, and travel time. Fares range from ₹10 to ₹60.',
+            text: 'Use the MetroNext fare calculator – Enter source and destination stations to get exact fare, distance, and travel time. Since 25 August 2025 token fares range from ₹11 to ₹64, with lower fares on Sundays and national holidays.',
           },
         },
         {
