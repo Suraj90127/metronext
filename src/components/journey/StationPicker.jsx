@@ -22,6 +22,7 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
   const boxRef = useRef(null);
   const inputRef = useRef(null);
   const listId = useId();
+  const [maxH, setMaxH] = useState(320);
 
   useEffect(() => { setQuery(value ? value.name : ''); }, [value]);
 
@@ -32,6 +33,40 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
     document.addEventListener('mousedown', onDoc);
     return () => document.removeEventListener('mousedown', onDoc);
   }, []);
+
+  // Phones: the keyboard covers the lower half of the screen, so bring the field to the top
+  // (below the sticky header) and fit the suggestion list into the space that is left.
+  const bringIntoView = () => {
+    if (typeof window === 'undefined' || window.innerWidth >= 768) return;
+    setTimeout(() => {
+      const box = boxRef.current;
+      if (!box) return;
+      const header = document.querySelector('header');
+      const offset = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 8;
+      const top = box.getBoundingClientRect().top + window.scrollY - offset;
+      if (Math.abs(box.getBoundingClientRect().top - offset) > 4) window.scrollTo({ top, behavior: 'smooth' });
+    }, 300);
+  };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const vv = window.visualViewport;
+    const calc = () => {
+      const r = boxRef.current?.getBoundingClientRect();
+      if (!r) return;
+      const bottom = vv ? vv.height + vv.offsetTop : window.innerHeight;
+      setMaxH(Math.round(Math.max(150, Math.min(320, bottom - r.bottom - 12))));
+    };
+    calc();
+    vv?.addEventListener('resize', calc);
+    vv?.addEventListener('scroll', calc);
+    window.addEventListener('scroll', calc, { passive: true });
+    return () => {
+      vv?.removeEventListener('resize', calc);
+      vv?.removeEventListener('scroll', calc);
+      window.removeEventListener('scroll', calc);
+    };
+  }, [open]);
 
   const choose = st => {
     onChange(st);
@@ -68,7 +103,7 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
           placeholder={placeholder}
           value={query}
           onChange={e => { setQuery(e.target.value); setOpen(true); setActive(0); if (value) onChange(null); }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setOpen(true); bringIntoView(); }}
           onKeyDown={onKeyDown}
         />
         {query && (
@@ -83,7 +118,7 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
         )}
       </div>
       {open && results.length > 0 && (
-        <ul id={`${listId}-list`} role="listbox" className="absolute z-30 mt-1 max-h-80 w-full overflow-auto rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
+        <ul id={`${listId}-list`} role="listbox" style={{ maxHeight: maxH }} className="absolute z-30 mt-1 w-full overflow-auto overscroll-contain rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
           {results.map(({ station, matched }, i) => (
             <li
               key={station.id}

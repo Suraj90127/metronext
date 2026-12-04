@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRightLeft, Clock, Footprints, IndianRupee, Info, MapPin, Route as RouteIcon, TrainFront, TriangleAlert } from 'lucide-react';
+import { ArrowRightLeft, ChevronDown, Clock, Flag, IndianRupee, Info, MapPin, TrainFront, TriangleAlert } from 'lucide-react';
 import { formatDuration } from '../../lib/metro/time';
 import { rupees } from '../../lib/metro/fare';
 
@@ -12,13 +12,8 @@ function LinePill({ leg }) {
   );
 }
 
-function Platform({ value, verb }) {
-  if (!value) return <span className="text-slate-600">{verb} — check the platform sign for your direction</span>;
-  return (
-    <span>
-      {verb} <strong className="rounded-md bg-slate-900 px-1.5 py-0.5 font-mono text-white">Platform {value.replace('/', ' or ')}</strong>
-    </span>
-  );
+function platformText(value) {
+  return value.replace('/', ' or ');
 }
 
 function directionText(leg) {
@@ -27,48 +22,81 @@ function directionText(leg) {
   return `towards ${leg.towards.join(' / ')}`;
 }
 
-function RideLeg({ leg, index, showTimes }) {
+/** Vertical line segment + dot for one row of the station timeline (centre at 11px). */
+function Track({ color, kind }) {
+  const seg = kind === 'start' ? 'top-3 bottom-0' : kind === 'end' ? 'top-0 h-3' : 'inset-y-0';
+  return (
+    <>
+      <span className={`absolute left-[9px] w-1 ${seg}`} style={{ backgroundColor: color }} aria-hidden="true" />
+      {kind === 'mid'
+        ? <span className="absolute left-[6px] top-[9px] h-2.5 w-2.5 rounded-full ring-2 ring-white" style={{ backgroundColor: color }} aria-hidden="true" />
+        : <span className="absolute left-[3px] top-1 h-4 w-4 rounded-full border-[3px] bg-white" style={{ borderColor: color }} aria-hidden="true" />}
+    </>
+  );
+}
+
+function RideLeg({ leg, showTimes }) {
   const middle = leg.stations.slice(1, -1);
   return (
-    <li className="relative pl-10">
-      <span className="absolute left-[11px] top-2 bottom-0 w-1.5 rounded-full" style={{ backgroundColor: leg.color }} aria-hidden="true" />
-      <span className="absolute left-0 top-1 flex h-7 w-7 items-center justify-center rounded-full border-4 bg-white text-[11px] font-black" style={{ borderColor: leg.color }}>{index}</span>
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <li className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="h-1.5" style={{ backgroundColor: leg.color }} aria-hidden="true" />
+      <div className="p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <LinePill leg={leg} />
-          <span className="text-sm text-slate-500">
+          <span className="text-xs text-slate-500">
             {leg.stops} {leg.stops === 1 ? 'stop' : 'stops'} · {formatDuration(leg.minutes)} · {leg.km} km
           </span>
         </div>
-        <p className="mt-3 text-base font-semibold text-slate-900">
-          Board at {leg.from} <span className="font-normal text-slate-500">({directionText(leg)})</span>
-        </p>
-        <p className="mt-1 text-sm"><Platform value={leg.boardPlatform} verb="Wait on" /></p>
-        {showTimes && (
-          <p className="mt-1 text-sm text-slate-600">
-            Trains about every {leg.headway} min now · board ~{leg.departAt}
-          </p>
-        )}
-        {middle.length > 0 && (
-          <details className="group mt-3 rounded-xl bg-slate-50 px-3 py-2">
-            <summary className="cursor-pointer select-none text-sm font-medium text-slate-700">
-              {middle.length} intermediate {middle.length === 1 ? 'station' : 'stations'}
-            </summary>
-            <ol className="mt-2 space-y-1.5 border-l-2 pl-3" style={{ borderColor: leg.color }}>
-              {middle.map(s => (
-                <li key={s.id} className="text-sm text-slate-700">
-                  {s.name}
-                  {s.interchange && <span className="ml-2 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-600">Interchange</span>}
-                </li>
-              ))}
-            </ol>
-          </details>
-        )}
-        <p className="mt-3 text-base font-semibold text-slate-900">
-          Get off at {leg.to}
-          {showTimes && <span className="font-normal text-slate-500"> · ~{leg.arriveAt}</span>}
-        </p>
-        {leg.alightPlatform && <p className="text-sm text-slate-600">Train arrives at Platform {leg.alightPlatform.replace('/', ' or ')}</p>}
+
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm">
+          {leg.boardPlatform
+            ? <span className="rounded-lg border-2 bg-white px-2 py-0.5 font-bold text-slate-900" style={{ borderColor: leg.color }}>Platform {platformText(leg.boardPlatform)}</span>
+            : <span className="rounded-lg bg-slate-100 px-2 py-0.5 font-medium text-slate-600">Check platform sign</span>}
+          <span className="text-slate-600">{directionText(leg)}</span>
+        </div>
+
+        <ol className="mt-3">
+          <li className="relative pb-2 pl-7">
+            <Track color={leg.color} kind="start" />
+            <p className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold leading-6 text-slate-900">
+              <span>Board at {leg.from}</span>
+              {showTimes && <span className="text-sm font-medium text-slate-500">{leg.departAt}</span>}
+            </p>
+            {showTimes && <p className="text-xs text-slate-500">Trains about every {leg.headway} min</p>}
+          </li>
+
+          {middle.length > 0 && (
+            <li className="relative">
+              <span className="absolute inset-y-0 left-[9px] w-1" style={{ backgroundColor: leg.color }} aria-hidden="true" />
+              <details className="group" open={middle.length <= 8}>
+                <summary className="relative flex cursor-pointer list-none items-center gap-1 py-1.5 pl-7 text-sm font-medium text-slate-500 hover:text-slate-800 [&::-webkit-details-marker]:hidden">
+                  <span className="absolute left-[5px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 bg-white" style={{ borderColor: leg.color }} aria-hidden="true" />
+                  {middle.length} {middle.length === 1 ? 'station' : 'stations'} in between
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <ol>
+                  {middle.map(s => (
+                    <li key={s.id} className="relative py-1 pl-7 text-sm leading-5 text-slate-700">
+                      <Track color={leg.color} kind="mid" />
+                      {s.name}
+                      {s.interchange && <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-slate-500">Interchange</span>}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </li>
+          )}
+
+          <li className="relative pl-7 pt-2">
+            <Track color={leg.color} kind="end" />
+            <p className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold leading-6 text-slate-900">
+              <span>Get off at {leg.to}</span>
+              {showTimes && <span className="text-sm font-medium text-slate-500">~{leg.arriveAt}</span>}
+            </p>
+            {leg.alightPlatform && <p className="text-xs text-slate-500">Arrives at Platform {platformText(leg.alightPlatform)}</p>}
+          </li>
+        </ol>
+
         {showTimes && !leg.running && (
           <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-amber-700"><TriangleAlert className="h-4 w-4" />This line is likely not running at this hour.</p>
         )}
@@ -79,20 +107,20 @@ function RideLeg({ leg, index, showTimes }) {
 
 function ChangeLeg({ leg, nextRide }) {
   return (
-    <li className="relative pl-10">
-      <span className="absolute left-0 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-amber-400 text-white"><ArrowRightLeft className="h-4 w-4" aria-hidden="true" /></span>
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-        <p className="font-semibold text-amber-900">
+    <li className="flex gap-2.5 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+      <ArrowRightLeft className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+      <div>
+        <p className="font-semibold">
           {leg.type === 'walk' ? `Walk from ${leg.from} to ${leg.to}` : `Change at ${leg.at}`}
+          <span className="font-normal text-amber-800"> · ~{leg.minutes} min walk</span>
         </p>
-        <p className="mt-1 text-sm text-amber-900/80">
+        <p className="mt-0.5 text-amber-900/80">
           {leg.type === 'walk'
             ? leg.note
             : leg.sameLine
               ? `Stay on the ${leg.toLine} but change trains here: trains from this branch do not run through.`
               : `Follow the ${leg.toLine} signs.`}
-          {' '}About {leg.minutes} min walk.
-          {nextRide && nextRide.boardPlatform && ` Go to Platform ${nextRide.boardPlatform.replace('/', ' or ')} (${directionText(nextRide)}).`}
+          {nextRide && nextRide.boardPlatform && <> Go to <strong>Platform {platformText(nextRide.boardPlatform)}</strong>.</>}
         </p>
       </div>
     </li>
@@ -148,7 +176,6 @@ export default function JourneyResult({ result, routeIndex = 0, showTimes = true
   const route = result.routes[routeIndex];
   if (!route) return null;
   const legs = route.legs;
-  let rideNo = 0;
   return (
     <div className="space-y-4">
       <RouteSummary route={route} showTimes={showTimes} />
@@ -158,19 +185,19 @@ export default function JourneyResult({ result, routeIndex = 0, showTimes = true
       {showTimes && !route.allRunning && (
         <p className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />Metro service is usually closed at this time (roughly 11:30 PM to 5:30 AM). Plan for the first train.</p>
       )}
-      <ol className="space-y-3">
-        <li className="relative pl-10">
-          <span className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-white"><RouteIcon className="h-4 w-4" aria-hidden="true" /></span>
-          <p className="pt-0.5 font-semibold text-slate-900">Start at {result.from.name} <span className="font-normal text-slate-500">{result.from.hindi}</span></p>
+      <ol className="space-y-2.5">
+        <li className="flex items-center gap-2 px-1 text-sm text-slate-600">
+          <MapPin className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+          <span>From <strong className="text-slate-900">{result.from.name}</strong> <span className="text-slate-500">{result.from.hindi}</span></span>
         </li>
         {legs.map((leg, i) => {
-          if (leg.type === 'ride') { rideNo++; return <RideLeg key={i} leg={leg} index={rideNo} showTimes={showTimes} />; }
+          if (leg.type === 'ride') return <RideLeg key={i} leg={leg} showTimes={showTimes} />;
           const nextRide = legs.slice(i + 1).find(l => l.type === 'ride');
           return <ChangeLeg key={i} leg={leg} nextRide={nextRide} />;
         })}
-        <li className="relative pl-10">
-          <span className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-white"><Footprints className="h-4 w-4" aria-hidden="true" /></span>
-          <p className="pt-0.5 font-semibold text-slate-900">Arrive at {result.to.name} <span className="font-normal text-slate-500">{result.to.hindi}</span></p>
+        <li className="flex items-center gap-2 px-1 text-sm text-slate-600">
+          <Flag className="h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
+          <span>Arrive at <strong className="text-slate-900">{result.to.name}</strong> <span className="text-slate-500">{result.to.hindi}</span>{showTimes && <> · ~{route.arriveAt}</>}</span>
         </li>
       </ol>
       <FareDetails fare={route.fare} />

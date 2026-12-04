@@ -37,12 +37,12 @@ function NowBar({ parts }) {
     : isPeak(parts) ? 'Peak hours — trains every 2–5 min' : 'Off-peak — trains every 4–8 min';
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 sm:text-sm">
-      <span className="font-semibold text-slate-800">{period.greeting}</span>
-      <span>{formatClock(parts.minutes)} IST</span>
+      <span className="hidden font-semibold text-slate-800 sm:inline">{period.greeting}</span>
+      <span className="font-semibold text-slate-800 sm:font-normal sm:text-slate-600">{formatClock(parts.minutes)}</span>
       <span className="hidden sm:inline">·</span>
       <span>{status}</span>
       {sunday && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">Sunday/holiday fares today</span>}
-      {isOffPeakDiscount(parts) && <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">Smart card off-peak discount</span>}
+      {isOffPeakDiscount(parts) && <span className="hidden rounded-full sm:inline bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">Smart card off-peak discount</span>}
     </p>
   );
 }
@@ -121,24 +121,24 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
           </button>
           <StationPicker label="To" value={to} onChange={setTo} placeholder="Enter drop station" overlayAction icon={<MapPin className="h-5 w-5 shrink-0 text-red-500" aria-hidden="true" />} />
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-3 md:mt-4">
-          <fieldset className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm">
+        <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-3 md:mt-4">
+          <fieldset className="flex shrink-0 items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm">
             <legend className="sr-only">Departure time</legend>
             {['now', 'later'].map(v => (
-              <label key={v} className={`cursor-pointer rounded-lg px-3 py-1.5 font-medium ${when === v ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>
+              <label key={v} className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-medium sm:px-3 ${when === v ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}`}>
                 <input type="radio" name="when" value={v} checked={when === v} onChange={() => setWhen(v)} className="sr-only" />
-                {v === 'now' ? 'Leave now' : 'Leave at'}
+                <span className="sm:hidden">{v === 'now' ? 'Now' : 'Later'}</span><span className="hidden sm:inline">{v === 'now' ? 'Leave now' : 'Leave at'}</span>
               </label>
             ))}
           </fieldset>
           {when === 'later' && (
             <label className="flex items-center gap-2 text-sm text-slate-700">
-              <Clock3 className="h-4 w-4" aria-hidden="true" />
+              <Clock3 className="hidden h-4 w-4 sm:block" aria-hidden="true" />
               <span className="sr-only">Departure time (IST)</span>
               <input type="time" value={customTime} onChange={e => setCustomTime(e.target.value)} className="rounded-lg border border-slate-200 px-2 py-1.5" />
             </label>
           )}
-          <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-base sm:ml-auto sm:w-auto sm:py-3 font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
+          <button type="submit" className="order-last inline-flex min-w-[8.5rem] flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-base sm:order-none sm:ml-auto sm:flex-none sm:px-6 font-semibold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/30">
             <Search className="h-5 w-5" aria-hidden="true" /> Find route
           </button>
         </div>
@@ -160,7 +160,7 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
       </form>
 
       {result && (
-        <section id="journey-result" aria-live="polite" className="scroll-mt-24 space-y-4 rounded-3xl bg-slate-50 p-3 md:p-4">
+        <section id="journey-result" aria-live="polite" className="scroll-mt-20 space-y-3 md:scroll-mt-24 md:space-y-4 md:rounded-3xl md:bg-slate-50 md:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-bold text-slate-900 md:text-xl">{result.from.name} → {result.to.name}</h2>
             <div className="flex items-center gap-2">

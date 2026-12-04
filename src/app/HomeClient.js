@@ -178,18 +178,18 @@ const HomeClient = () => {
       <section id="find-route" className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white">
         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-cyan-100/60 blur-3xl" aria-hidden="true" />
-        <div className="container relative mx-auto px-4 pb-8 pt-5 md:pb-14 md:pt-12 lg:pt-16">
-          <div className="grid items-center gap-5 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+        <div className="container relative mx-auto px-4 pb-6 pt-3 md:pb-14 md:pt-12 lg:pt-16">
+          <div className="grid items-center gap-3 sm:gap-5 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
             <div className="text-center lg:text-left">
               <p className="mb-3 hidden items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm sm:inline-flex">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
                 Updated for the December 2026 network
               </p>
-              <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              <h1 className="text-[22px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Delhi Metro <span className="text-blue-600">Route Finder</span>
               </h1>
-              <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
-                Enter pickup &amp; drop station — get the line, platform, interchanges and fare.
+              <p className="mx-auto mt-1 max-w-md text-sm leading-snug text-slate-600 sm:mt-2 sm:text-lg sm:leading-relaxed lg:mx-0">
+                Line, platform, interchanges and fare for any two stations.
               </p>
               <ul className="mt-6 hidden gap-2 text-sm text-slate-700 lg:flex lg:flex-wrap">
                 {['Exact platform & direction', 'Clear interchanges', '2026 fares', 'Pink Line ring included'].map(t => (
@@ -203,7 +203,7 @@ const HomeClient = () => {
             </div>
           </div>
 
-          <div ref={statsRef} className="mx-auto mt-6 grid max-w-3xl grid-cols-4 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white/80 py-3 text-center shadow-sm lg:mt-10">
+          <div ref={statsRef} className="mx-auto mt-4 grid max-w-3xl grid-cols-4 sm:mt-6 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white/80 py-3 text-center shadow-sm lg:mt-10">
             {stats.map((stat, index) => (
               <div key={index} className="px-1">
                 <div className={`text-lg font-bold sm:text-2xl ${stat.color}`}>{stat.number}{stat.suffix}</div>
