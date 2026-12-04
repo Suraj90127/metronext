@@ -2,7 +2,7 @@
 import RajivChowkComponent from '../../components/RajivChowkComponent';
 
 export const metadata = {
-  title: 'Rajiv Chowk Metro Station – Yellow & Blue Line Interchange | Delhi Metro Route, Fare & Timings',
+  title: 'Rajiv Chowk Metro Station Guide: Yellow & Blue Line',
   description:
     'Rajiv Chowk Metro Station is a major Delhi Metro interchange on Yellow Line and Blue Line. Check route map, metro timings, fare, gates, facilities, nearby places and travel tips.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Rajiv Chowk Metro Station including route planner, timings, fare, gates and nearby attractions.',
     type: 'article',
-    url: 'https://metronext.in/rajiv-chowk-metro-station',
+    url: 'https://mydelhimetro.in/rajiv-chowk-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Rajiv Chowk Metro Station including route planner, timings, fare, gates and nearby attractions.',
   },
   alternates: {
-    canonical: 'https://metronext.in/rajiv-chowk-metro-station',
+    canonical: 'https://mydelhimetro.in/rajiv-chowk-metro-station',
   },
 };
 

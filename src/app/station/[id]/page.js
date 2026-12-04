@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { LINES, SERVICES, STATIONS, STATION_LIST, WALKWAY_INDEX, getStation, serviceTerminal } from '../../../lib/metro/network';
 import { SITE_URL, POPULAR_STATION_IDS, routeSlug } from '../../../lib/seo';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
+import { LINE_GUIDE_SLUG } from '../../../lib/blog/lineGuides';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -99,7 +100,7 @@ export default function StationPage({ params }) {
         {st.aliases.length > 0 && <p className="mt-1 text-sm text-slate-500">Also known as / formerly: {st.aliases.join(', ')}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {st.lines.map(l => (
-            <span key={l} className="rounded-full px-3 py-1 text-sm font-bold" style={{ backgroundColor: LINES[l].color, color: LINES[l].text }}>{LINES[l].name}</span>
+            <Link key={l} href={`/blogs/${LINE_GUIDE_SLUG[l]}`} title={`${LINES[l].name}: all stations and timings`} className="rounded-full px-3 py-1 text-sm font-bold hover:opacity-90" style={{ backgroundColor: LINES[l].color, color: LINES[l].text }}>{LINES[l].name}</Link>
           ))}
           {st.lines.length > 1 && <span className="rounded-full bg-slate-900 px-3 py-1 text-sm font-bold text-white">Interchange station</span>}
         </div>

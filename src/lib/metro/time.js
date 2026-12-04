@@ -64,7 +64,7 @@ export function activeNotices(serviceIds, parts) {
 }
 
 /** Typical peak headway in minutes per line. */
-const PEAK_HEADWAY = { yellow: 2.5, blue: 3, red: 4, violet: 4, pink: 5, magenta: 5, green: 6, grey: 8, airport: 10, aqua: 7.5, rapid: 5 };
+export const PEAK_HEADWAY = { yellow: 2.5, blue: 3, red: 4, violet: 4, pink: 5, magenta: 5, green: 6, grey: 8, airport: 10, aqua: 7.5, rapid: 5 };
 
 /** Typical minutes between trains on a line at the given IST time. */
 export function headway(lineKey, parts) {

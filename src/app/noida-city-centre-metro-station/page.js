@@ -2,7 +2,7 @@
 import NoidaCityCentreStationComponent from '../../components/NoidaCityCentreStationComponent';
 
 export const metadata = {
-  title: 'Noida City Centre Metro Station – Route, Timings, Fare & Nearby Markets',
+  title: 'Noida City Centre Metro Station Guide',
   description:
     'Noida City Centre Metro Station is the eastern terminal of Delhi Metro Blue Line. Check metro route, timings, fare, gates, parking, nearby IT offices, Atta Market and travel guide.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Noida City Centre Metro Station including Blue Line route, timings, fare, gates, parking and nearby markets.',
     type: 'article',
-    url: 'https://metronext.in/noida-city-centre-metro-station',
+    url: 'https://mydelhimetro.in/noida-city-centre-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Noida City Centre Metro Station including Blue Line route, timings, fare, gates, parking and nearby markets.',
   },
   alternates: {
-    canonical: 'https://metronext.in/noida-city-centre-metro-station',
+    canonical: 'https://mydelhimetro.in/noida-city-centre-metro-station',
   },
 };
 

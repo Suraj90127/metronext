@@ -2,7 +2,7 @@
 import PrivacyPolicyComponent from '../../components/PrivacyPolicyComponent';
 
 export const metadata = {
-  title: 'Privacy Policy - Delhi Metro Data Protection & Privacy | DMRC',
+  title: 'Privacy Policy',
   description:
     'Read the privacy policy for Delhi Metro Route Finder. Learn how we collect, use, and protect your personal data in compliance with Google AdSense policies.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Read the privacy policy for Delhi Metro Route Finder. Learn how we collect, use, and protect your personal data in compliance with Google AdSense policies.',
     type: 'article',
-    url: 'https://metronext.in/privacy-policy',
+    url: 'https://mydelhimetro.in/privacy-policy',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Read the privacy policy for Delhi Metro Route Finder. Learn how we collect, use, and protect your personal data in compliance with Google AdSense policies.',
   },
   alternates: {
-    canonical: 'https://metronext.in/privacy-policy',
+    canonical: 'https://mydelhimetro.in/privacy-policy',
   },
   robots: {
     index: true,

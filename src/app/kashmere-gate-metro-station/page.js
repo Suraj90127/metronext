@@ -2,7 +2,7 @@
 import KashmereGateStationComponent from '../../components/KashmereGateStationComponent';
 
 export const metadata = {
-  title: 'Kashmere Gate Metro Station – Red, Yellow & Violet Line Interchange Guide',
+  title: 'Kashmere Gate Metro Station Guide (3 Lines)',
   description:
     'Kashmere Gate Metro Station is Delhi Metro\'s first and only triple interchange connecting Red Line, Yellow Line and Violet Line. Check timings, route map, fare, ISBT connectivity, exits and nearby tourist places.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Complete guide to Kashmere Gate Metro Station including Red, Yellow and Violet line connectivity, timings, fare, exits and ISBT access.',
     type: 'article',
-    url: 'https://metronext.in/kashmere-gate-metro-station',
+    url: 'https://mydelhimetro.in/kashmere-gate-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Complete guide to Kashmere Gate Metro Station including Red, Yellow and Violet line connectivity, timings, fare, exits and ISBT access.',
   },
   alternates: {
-    canonical: 'https://metronext.in/kashmere-gate-metro-station',
+    canonical: 'https://mydelhimetro.in/kashmere-gate-metro-station',
   },
 };
 

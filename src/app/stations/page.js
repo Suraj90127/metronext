@@ -5,17 +5,17 @@ import StationsClient from './StationsClient';
 import { LINES, lineStations } from '../../lib/metro/network';
 
 export const metadata = {
-  title: 'Delhi Metro Stations | All 300+ Stations, Lines, Routes & Interchanges | DMRC Guide',
+  title: 'Delhi Metro Stations List 2026: All Lines',
   description: 'Complete list of all 300+ Delhi Metro stations with lines, routes, interchanges, zones, and real-time information. Find stations by line, zone, or search across Delhi NCR metro network.',
   keywords: 'Delhi Metro stations, DMRC stations, Delhi metro station list, metro stations Delhi NCR, Rajiv Chowk station, Kashmere Gate station, New Delhi metro station, Central Secretariat station, Delhi metro lines, metro interchanges Delhi',
   openGraph: {
     title: 'Delhi Metro Stations - Complete List of 300+ Stations | DMRC Network',
     description: 'Discover all Delhi Metro stations with line information, interchange details, zones, and real-time data. Find stations across Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange, Grey, Aqua, Rapid lines.',
-    url: 'https://metronext.in/stations',
+    url: 'https://mydelhimetro.in/stations',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://metronext.in/og-image.png',
+        url: 'https://mydelhimetro.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Delhi Metro Stations Map',
@@ -28,11 +28,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Delhi Metro Stations - 303 Stations Across 12 Lines',
     description: 'Complete guide to Delhi Metro stations with line information, interchanges, zones, and real-time data.',
-    images: ['https://metronext.in/og-image.png'],
+    images: ['https://mydelhimetro.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://metronext.in/stations',
+    canonical: 'https://mydelhimetro.in/stations',
   },
   robots: {
     index: true,

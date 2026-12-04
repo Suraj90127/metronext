@@ -3,8 +3,8 @@ import { planJourney } from './metro/router.js';
 import { STATIONS, LINES } from './metro/network.js';
 import { rupees } from './metro/fare.js';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://metronext.in').replace(/\/$/, '');
-export const SITE_NAME = 'MetroNext';
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mydelhimetro.in').replace(/\/$/, '');
+export const SITE_NAME = 'MyDelhi Metro';
 
 /** A fixed weekday, 10:00 AM IST: used for server-rendered (cacheable) route pages. */
 export const REFERENCE_DATE = new Date('2026-12-02T04:30:00Z');

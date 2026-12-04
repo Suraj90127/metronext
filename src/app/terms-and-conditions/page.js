@@ -2,7 +2,7 @@
 import TermsAndConditionsComponent from '../../components/TermsAndConditionsComponent';
 
 export const metadata = {
-  title: 'Terms & Conditions - Delhi Metro Guide | Legal Agreement',
+  title: 'Terms & Conditions',
   description:
     'Read the Terms and Conditions for Delhi Metro Guide. Learn about service usage, user responsibilities, intellectual property, and legal disclaimers for our Delhi Metro navigation platform.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Read the Terms and Conditions for Delhi Metro Guide. Learn about service usage, user responsibilities, intellectual property, and legal disclaimers for our Delhi Metro navigation platform.',
     type: 'article',
-    url: 'https://metronext.in/terms-and-conditions',
+    url: 'https://mydelhimetro.in/terms-and-conditions',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Read the Terms and Conditions for Delhi Metro Guide. Learn about service usage, user responsibilities, intellectual property, and legal disclaimers for our Delhi Metro navigation platform.',
   },
   alternates: {
-    canonical: 'https://metronext.in/terms-and-conditions',
+    canonical: 'https://mydelhimetro.in/terms-and-conditions',
   },
   robots: {
     index: true,

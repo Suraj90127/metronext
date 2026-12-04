@@ -2,7 +2,7 @@ import React from 'react';
 import Fares from '../../components/FaresPage';
 
 export const metadata = {
-  title: 'Delhi Metro Fare Calculator 2026 | Check Fare, Ticket Price, Smart Card Discount & Fare Chart',
+  title: 'Delhi Metro Fare Calculator 2026 & Fare Chart',
   description: 'Delhi Metro Fare Calculator 2026 – Check exact fare between any two DMRC stations instantly. Updated fare chart with token price (₹10-₹60), smart card 10% discount, weekend off-peak 20% discount rates, tourist pass costs, and distance-based fare slabs. Calculate fare for Red, Yellow, Blue, Green, Violet, Pink, Magenta, Airport Express, Grey & Aqua Lines.',
   keywords: [
     // ============ PRIMARY FARE KEYWORDS (HIGHEST VOLUME) ============
@@ -96,12 +96,12 @@ export const metadata = {
     'Mumbai Metro vs Delhi Metro fare',
   ],
   alternates: {
-    canonical: 'https://metronext.in/delhi-metro-fare',
+    canonical: 'https://mydelhimetro.in/delhi-metro-fare',
   },
   openGraph: {
-    title: 'Delhi Metro Fare Calculator 2026 | Check Fare Between Any Two Stations | MetroNext',
-    description: 'Check exact Delhi Metro fare between any 2 stations – Token price, smart card discount, off-peak rates, tourist pass & updated fare chart 2026. All 289+ stations covered.',
-    url: 'https://metronext.in/delhi-metro-fare',
+    title: 'Delhi Metro Fare Calculator 2026 | Check Fare Between Any Two Stations | MyDelhi Metro',
+    description: 'Check exact Delhi Metro fare between any 2 stations – Token price, smart card discount, off-peak rates, tourist pass & updated fare chart 2026. All 300+ stations covered.',
+    url: 'https://mydelhimetro.in/delhi-metro-fare',
     type: 'website',
     images: [
       {
@@ -132,13 +132,13 @@ const jsonLd = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://metronext.in/',
+          item: 'https://mydelhimetro.in/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Delhi Metro Fare Calculator',
-          item: 'https://metronext.in/delhi-metro-fare',
+          item: 'https://mydelhimetro.in/delhi-metro-fare',
         },
       ],
     },
@@ -146,7 +146,7 @@ const jsonLd = {
     {
       '@type': 'WebApplication',
       name: 'Delhi Metro Fare Calculator',
-      url: 'https://metronext.in/delhi-metro-fare',
+      url: 'https://mydelhimetro.in/delhi-metro-fare',
       applicationCategory: 'TravelApplication',
       operatingSystem: 'Web',
       description: 'Calculate exact Delhi Metro fare between any two stations with smart card discount, off-peak rates, and distance-based fare slabs.',
@@ -156,7 +156,7 @@ const jsonLd = {
         priceCurrency: 'INR',
       },
       featureList: [
-        'Fare calculation between 289+ stations',
+        'Fare calculation between 300+ stations',
         'Token and smart card fare comparison',
         'Off-peak discount calculation',
         'Distance-based fare slabs',
@@ -205,7 +205,7 @@ const jsonLd = {
           name: 'How to check Delhi Metro fare between two stations?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Use MetroNext Fare Calculator at metronext.in/delhi-metro-fare. Select source and destination stations to get exact token fare, smart card fare, distance, and travel time instantly for all 289+ stations.',
+            text: 'Use MyDelhi Metro Fare Calculator at mydelhimetro.in/delhi-metro-fare. Select source and destination stations to get exact token fare, smart card fare, distance, and travel time instantly for all 300+ stations.',
           },
         },
         {

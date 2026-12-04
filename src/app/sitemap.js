@@ -1,5 +1,6 @@
 import { STATION_LIST, NETWORK_VERSION } from '../lib/metro/network';
 import { SITE_URL, popularPairs, routeSlug } from '../lib/seo';
+import { POSTS } from '../lib/blog/posts';
 
 export default function sitemap() {
   const networkDate = new Date(NETWORK_VERSION);
@@ -12,7 +13,7 @@ export default function sitemap() {
     page('/delhi-metro-fare', 0.9, 'monthly'),
     page('/delhi-metro-map', 0.9, 'monthly'),
     page('/network', 0.8),
-    page('/blogs', 0.7, 'weekly'),
+    page('/blogs', 0.8, 'weekly'),
     page('/smart-card', 0.6),
     page('/tourist-info', 0.6),
     page('/rajiv-chowk-metro-station', 0.7),
@@ -32,5 +33,7 @@ export default function sitemap() {
   const stations = STATION_LIST.map(s => page(`/station/${s.id}`, s.lines.length > 1 ? 0.8 : 0.7));
   const routes = popularPairs().map(([a, b]) => page(`/route/${routeSlug(a, b)}`, 0.6));
 
-  return [...staticPages, ...stations, ...routes];
+  const posts = POSTS.map(p => page(`/blogs/${p.slug}`, 0.75, 'monthly', new Date(p.updated)));
+
+  return [...staticPages, ...posts, ...stations, ...routes];
 }

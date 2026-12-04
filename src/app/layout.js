@@ -4,12 +4,15 @@ import Footer from '../components/Footer';
 import StoreProvider from '../store/StoreProvider';
 import { AuthProvider } from '../contexts/AuthContext';
 import './globals.css';
+import { SITE_URL } from '../lib/seo';
 
 export const metadata = {
-  metadataBase: new URL('https://metronext.in'),
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'MyDelhi Metro',
+  manifest: '/manifest.webmanifest',
   title: {
     default: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations | DMRC',
-    template: '%s | Delhi Metro Guide - MetroNext',
+    template: '%s | MyDelhi Metro',
   },
   description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 300+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. DMRC official lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
   keywords: [
@@ -53,9 +56,9 @@ export const metadata = {
     'Delhi Metro expansion 2026', 'Delhi Metro Phase 4',
     'Delhi Metro new stations', 'Delhi Metro upcoming lines',
   ],
-  authors: [{ name: 'MetroNext' }],
-  creator: 'MetroNext',
-  publisher: 'MetroNext',
+  authors: [{ name: 'MyDelhi Metro' }],
+  creator: 'MyDelhi Metro',
+  publisher: 'MyDelhi Metro',
   formatDetection: {
     telephone: true,
     email: false,
@@ -63,8 +66,8 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://metronext.in',
-    siteName: 'MetroNext - Delhi Metro Guide',
+    url: 'https://mydelhimetro.in',
+    siteName: 'MyDelhi Metro - Delhi Metro Guide',
     title: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations',
     description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 300+ stations, timings, smart card info & tourist places. Plan your DMRC journey now!',
     images: [
@@ -72,7 +75,7 @@ export const metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Delhi Metro Route Planner & Map - MetroNext',
+        alt: 'Delhi Metro Route Planner & Map - MyDelhi Metro',
       },
     ],
   },
@@ -93,9 +96,6 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://metronext.in',
-  },
   category: 'travel',
   classification: 'Public Transport Guide',
 };
@@ -103,12 +103,12 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1.0,
-  themeColor: '#c0282c',
+  themeColor: '#2563eb',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -1,0 +1,357 @@
+// Blog articles. Facts that can be computed (stations, interchanges, routes, fares) come from the network data,
+// so articles stay in step with the route finder. Body blocks are rendered by components/blog/BlogBody.jsx.
+import { LINES, STATIONS, STATION_LIST, SERVICES } from '../metro/network.js';
+import { FARE_SLABS, smartCardFare } from '../metro/fare.js';
+import { PEAK_HEADWAY, SERVICE_HOURS, TEMPORARY_NOTICES, formatClock } from '../metro/time.js';
+import { LINE_GUIDES, LINE_GUIDE_SLUG } from './lineGuides.js';
+import { BLOG_CATEGORIES, NETWORK_UPDATED, REVIEWED_ON } from './meta.js';
+
+const st = id => {
+  if (!STATIONS[id]) throw new Error(`Unknown station in blog: ${id}`);
+  return STATIONS[id];
+};
+const sl = id => `[${st(id).name}](/station/${id})`;
+const lineLink = key => `[${LINES[key].name}](/blogs/${LINE_GUIDE_SLUG[key]})`;
+const linesOf = id => st(id).lines.map(l => LINES[l].name).join(' / ');
+const slabLabel = (s, i) => (i === 0 ? 'Up to 2 km' : s.upToKm === Infinity ? `More than ${FARE_SLABS[i - 1].upToKm} km` : `${FARE_SLABS[i - 1].upToKm}–${s.upToKm} km`);
+
+const fareChart = {
+  slug: 'delhi-metro-fare-chart-2026',
+  category: 'fares-tickets',
+  title: 'Delhi Metro Fare Chart 2026: Token, Smart Card & Sunday Fares',
+  shortTitle: 'Fare chart 2026',
+  description: 'Latest Delhi Metro fare chart (₹11 to ₹64) with Sunday and holiday fares, smart card and NCMC discounts, off-peak timings and example fares between popular stations.',
+  tags: ['Fare', 'Smart card', 'Token'],
+  body: [
+    { p: 'Delhi Metro fares depend only on the distance of the shortest route between the station where you enter and the station where you exit. Changing lines inside the station does not cost extra. The current fare table has been in force since 25 August 2025 and still applies in ' + NETWORK_UPDATED + '.' },
+    { h2: 'Delhi Metro fare chart' },
+    { table: { head: ['Distance', 'Monday–Saturday', 'Sunday & national holidays'], rows: FARE_SLABS.map((s, i) => [slabLabel(s, i), `₹${s.normal}`, `₹${s.sunday}`]) } },
+    { p: 'National holidays here are 26 January, 15 August and 2 October. On those days and on every Sunday each journey longer than 2 km drops one slab.' },
+    { h2: 'Smart card and NCMC fares' },
+    { p: 'Paying with a DMRC smart card or a National Common Mobility Card (NCMC) gives 10% off every trip. In off-peak hours (before 8 AM, between 12 noon and 5 PM, and after 9 PM) the discount goes up to 20%.' },
+    { table: { head: ['Token fare', 'Smart card (peak)', 'Smart card (off-peak)'], rows: FARE_SLABS.map(s => [`₹${s.normal}`, `₹${smartCardFare(s.normal, false).toFixed(2)}`, `₹${smartCardFare(s.normal, true).toFixed(2)}`]) } },
+    { h2: 'Lines with a separate fare' },
+    { ul: [
+      `${lineLink('airport')}: its own fare table. You need a separate ticket even when you change from the Yellow or Blue Line.`,
+      `${lineLink('aqua')}: run by NMRC, separate ticket. Change at ${sl('noida-sector-52')} (Blue Line) to ${sl('noida-sector-51')}.`,
+      `${lineLink('rapid')}: separate ticket. Change at ${sl('sikanderpur')}.`,
+    ] },
+    { h2: 'Example fares between popular stations' },
+    { p: 'Each card shows the weekday token fare for the shortest route. Open a card for the platform and every stop.' },
+    { routes: [['rajiv-chowk', 'millennium-city-centre-gurugram'], ['kashmere-gate', 'noida-city-centre'], ['new-delhi', 'hauz-khas'], ['dwarka-sector-21', 'rajiv-chowk'], ['anand-vihar', 'kashmere-gate'], ['botanical-garden', 'kalkaji-mandir']] },
+    { h2: 'Tips to pay less' },
+    { ul: [
+      'Use a smart card or NCMC card instead of a token: 10% off always, 20% off in off-peak hours.',
+      'If your timing is flexible, travel between 12 noon and 5 PM for the bigger discount.',
+      'Sunday trips over 2 km cost one slab less.',
+      'Use the [route finder](/route-planner): it shows the fare for the route you will actually take, including any separate tickets.',
+    ] },
+  ],
+  faq: [
+    { q: 'What is the minimum Delhi Metro fare in 2026?', a: 'The minimum fare is ₹11 for journeys up to 2 km.' },
+    { q: 'What is the maximum Delhi Metro fare?', a: 'The maximum token fare on DMRC lines is ₹64 for journeys longer than 32 km (₹54 on Sundays and national holidays). The Airport Express has its own fares.' },
+    { q: 'Is the Delhi Metro fare lower on Sundays?', a: 'Yes. On Sundays and on 26 January, 15 August and 2 October every journey longer than 2 km is charged one slab lower.' },
+    { q: 'How much discount does a Delhi Metro smart card give?', a: '10% on every trip, and 20% when you travel before 8 AM, between 12 noon and 5 PM or after 9 PM.' },
+  ],
+};
+
+const tickets = {
+  slug: 'delhi-metro-smart-card-vs-token-vs-qr-ticket',
+  category: 'fares-tickets',
+  title: 'Delhi Metro Smart Card vs Token vs QR Ticket: Which Is Best in 2026?',
+  shortTitle: 'Smart card vs token vs QR',
+  description: 'Compare Delhi Metro tokens, QR tickets, DMRC smart cards and NCMC cards: discounts, where to buy, which lines accept them and which option saves the most.',
+  tags: ['Smart card', 'QR ticket', 'NCMC'],
+  body: [
+    { p: 'There are four common ways to pay for the Delhi Metro. They all take you through the same gates, but they cost different amounts. Here is how they compare and which one to pick.' },
+    { h2: 'Quick comparison' },
+    { table: { head: ['Option', 'Best for', 'Discount'], rows: [
+      ['Token', 'A one-off trip', 'None'],
+      ['QR ticket (app, WhatsApp, machines)', 'Occasional trips without queueing', 'None on the fare table'],
+      ['DMRC smart card', 'Regular travel', '10% always, 20% off-peak'],
+      ['NCMC (bank) card', 'Regular travel with one card for metro and shopping', 'Same as smart card on DMRC'],
+    ] } },
+    { h2: 'Token' },
+    { p: 'Tokens are sold at ticket counters and vending machines for a single journey. You tap it at entry and drop it into the exit gate. Simple, but you pay the full fare and may have to queue.' },
+    { h2: 'QR tickets' },
+    { p: 'You can buy a QR ticket on your phone through the DMRC Momentum 2.0 app or on WhatsApp, and also at QR vending machines. Show the QR code at the gate scanner. This avoids the ticket queue, which helps at busy stations such as Rajiv Chowk and Kashmere Gate.' },
+    { h2: 'DMRC smart card' },
+    { p: 'A smart card is the cheapest way to travel if you use the metro more than a couple of times a week. You get 10% off every trip, and 20% off before 8 AM, between 12 noon and 5 PM and after 9 PM. Recharge it at counters, vending machines or online.' },
+    { h2: 'NCMC cards' },
+    { p: 'National Common Mobility Cards issued by banks (RuPay) work at DMRC gates and get the same discount as a DMRC smart card. Make sure the card is enabled for transit before you rely on it.' },
+    { h2: 'Separate systems' },
+    { p: `The ${lineLink('aqua')} and ${lineLink('rapid')} are separate systems and the ${lineLink('airport')} has its own fares, so check that your ticket or card is accepted there before you travel.` },
+    { h2: 'Which one should you pick?' },
+    { ul: ['Visiting for a day: QR ticket on your phone.', 'Travelling a few times a week or daily: smart card or NCMC card.', 'Travelling off-peak (noon to 5 PM): smart card, for the 20% discount.'] },
+    { note: 'See the exact fare for your trip, with and without a smart card, in the [route finder](/route-planner) or the [fare chart](/blogs/delhi-metro-fare-chart-2026).' },
+  ],
+  faq: [
+    { q: 'Is a smart card cheaper than a token in Delhi Metro?', a: 'Yes. A smart card gives 10% off every trip and 20% off in off-peak hours (before 8 AM, 12 noon–5 PM and after 9 PM).' },
+    { q: 'Can I buy a Delhi Metro ticket on my phone?', a: 'Yes. QR tickets are sold through the DMRC Momentum 2.0 app and on WhatsApp; you scan the QR code at the gate.' },
+    { q: 'Does an NCMC card work in Delhi Metro?', a: 'Yes. RuPay NCMC cards issued by banks are accepted at DMRC gates and get the same discount as a DMRC smart card.' },
+  ],
+};
+
+const timings = {
+  slug: 'delhi-metro-timings-first-last-train',
+  category: 'travel-tips',
+  title: 'Delhi Metro Timings 2026: First and Last Train on Every Line',
+  shortTitle: 'Metro timings',
+  description: 'Delhi Metro first and last train times and peak-hour frequency for every line, including the Airport Express, Aqua Line and Rapid Metro, plus current temporary timing changes.',
+  tags: ['Timings', 'First train', 'Last train'],
+  body: [
+    { p: 'Most Delhi Metro lines run from about 5:30 AM until about 11:30 PM. The table shows typical first and last departures from the terminal stations and how often trains come in peak hours. Times at stations in the middle of a line are later than at the terminals, so allow a margin for the last train.' },
+    { h2: 'Timings by line' },
+    { table: { head: ['Line', 'First train (about)', 'Last train (about)', 'Peak frequency'], rows: Object.keys(LINES).map(k => [lineLink(k), formatClock(SERVICE_HOURS[k][0]), formatClock(SERVICE_HOURS[k][1]), `every ${PEAK_HEADWAY[k] ?? 5} min`]) } },
+    ...(TEMPORARY_NOTICES.length ? [{ h2: 'Temporary changes' }, ...TEMPORARY_NOTICES.map(n => ({ note: n.note }))] : []),
+    { h2: 'Peak hours' },
+    { p: 'Trains are most crowded on weekdays from about 8 to 11 AM and 5 to 8 PM. Rajiv Chowk, Kashmere Gate, Hauz Khas and Botanical Garden interchanges are busiest then. If you can, travel after 12 noon: the trains are emptier and smart card users get 20% off until 5 PM.' },
+    { h2: 'Plan around the last train' },
+    { ul: ['Start long journeys with interchanges before about 10:30 PM.', 'The route finder warns you when a line on your route is likely to have stopped running at the time you choose.', 'The Airport Express starts earlier than other lines, which helps with early flights.'] },
+    { note: 'Open the [route finder](/route-planner), choose "Later" and enter your departure time to see whether every line on your route is running.' },
+  ],
+  faq: [
+    { q: 'What time does the Delhi Metro start?', a: 'Most lines start at about 5:30 AM from the terminal stations. The Airport Express starts earlier, at about 4:45 AM.' },
+    { q: 'What time is the last metro in Delhi?', a: 'The last trains on most lines leave the terminal stations at about 11:30 PM.' },
+    { q: 'How often do Delhi Metro trains run?', a: 'In peak hours every 2.5–5 minutes on the busiest lines (Yellow, Blue, Red, Violet), and every 5–10 minutes on the others.' },
+  ],
+};
+
+const pinkRing = {
+  slug: 'pink-line-ring-delhi-metro-2026',
+  category: 'travel-tips',
+  title: 'Pink Line Is Now a Ring: How the Circular Line and Shiv Vihar Shuttle Work',
+  shortTitle: 'Pink Line ring explained',
+  description: 'The Pink Line became a full ring on 8 March 2026. Learn how "+" and "−" Circular Line trains work, where to change for Shiv Vihar, and the new interchanges.',
+  tags: ['Pink Line', 'Ring', 'New section'],
+  body: [
+    { p: `With the Majlis Park–Maujpur-Babarpur section that opened on 8 March 2026, the ${lineLink('pink')} became a full ring around Delhi. You can now travel round the ring in either direction without changing trains.` },
+    { h2: 'How the "+" and "−" Circular Line trains work' },
+    { p: 'Trains on the ring are shown on the indicators as the "+" Circular Line (clockwise) or the "−" Circular Line (anticlockwise). Choose the direction that reaches your station in fewer stops; the route finder does this for you and tells you which platform to use.' },
+    { h2: 'Going to Gokulpuri, Johri Enclave or Shiv Vihar' },
+    { p: `The stretch from ${sl('maujpur-babarpur')} to ${sl('shiv-vihar')} runs as a separate shuttle. Change trains at Maujpur-Babarpur.` },
+    { h2: 'Interchange stations on the ring' },
+    { ul: STATION_LIST.filter(s => s.lines.includes('pink') && s.lines.length > 1).map(s => `${sl(s.id)}: ${s.lines.filter(l => l !== 'pink').map(l => LINES[l].name).join(', ')}`) },
+    { h2: 'Useful journeys on the ring' },
+    { routes: [['majlis-park', 'maujpur-babarpur'], ['anand-vihar', 'dilli-haat-ina'], ['lajpat-nagar', 'azadpur'], ['maujpur-babarpur', 'shiv-vihar']] },
+    { note: `See all stations in order in the ${lineLink('pink')} guide.` },
+  ],
+  faq: [
+    { q: 'Is the Delhi Metro Pink Line circular?', a: 'Yes. Since 8 March 2026 the Pink Line runs as a full ring, with "+" (clockwise) and "−" (anticlockwise) Circular Line trains.' },
+    { q: 'How do I reach Shiv Vihar on the Pink Line?', a: 'Take a ring train to Maujpur-Babarpur and change to the shuttle for Gokulpuri, Johri Enclave and Shiv Vihar.' },
+  ],
+};
+
+const interchangeGuide = {
+  slug: 'delhi-metro-interchange-stations-list',
+  category: 'travel-tips',
+  title: `All Delhi Metro Interchange Stations (${STATION_LIST.filter(s => s.lines.length > 1).length}) and How to Change Lines`,
+  shortTitle: 'Interchange stations list',
+  description: 'Complete list of Delhi Metro interchange stations with the lines at each, walkway connections like Noida Sector 52–51, and tips for changing lines quickly.',
+  tags: ['Interchange', 'Stations list'],
+  body: [
+    { p: `An interchange station lets you change from one metro line to another without leaving the station. Here is every interchange on the network in ${NETWORK_UPDATED}, with the lines at each.` },
+    { h2: 'Interchange stations and their lines' },
+    { interchanges: true },
+    { h2: 'Walkway connections' },
+    { p: `Some changes need a short walk between two stations: ${sl('noida-sector-52')} (Blue Line) to ${sl('noida-sector-51')} (Aqua Line) is the most used. The route finder shows these walks and how long they take.` },
+    { h2: 'Tips for changing lines' },
+    { ul: [
+      'Follow the overhead signs in the colour of the line you are changing to.',
+      'Check the platform for your direction before you go down to it; the route finder gives the platform number.',
+      'At busy interchanges (Rajiv Chowk, Kashmere Gate) allow 4–6 minutes in peak hours.',
+      'Choose "Fewest changes" in the route finder if you are carrying luggage: it avoids extra interchanges even if the ride is a little longer.',
+    ] },
+  ],
+  faq: [
+    { q: 'Which is the biggest interchange station in Delhi Metro?', a: 'Kashmere Gate links three lines (Red, Yellow and Violet). Rajiv Chowk (Yellow and Blue) is the busiest.' },
+    { q: 'Do I need a new ticket when changing lines?', a: 'No, not between DMRC lines. You only need a separate ticket for the Airport Express, Noida Metro Aqua Line and Rapid Metro Gurugram.' },
+  ],
+};
+
+const airport = {
+  slug: 'new-delhi-railway-station-to-airport-by-metro',
+  category: 'route-guides',
+  title: 'New Delhi Railway Station to IGI Airport by Metro (T1, T2, T3)',
+  shortTitle: 'New Delhi to airport by metro',
+  description: 'How to reach IGI Airport Terminal 3, Terminal 2 and Terminal 1 from New Delhi Railway Station by metro: Airport Express route, travel time, fare and where to change.',
+  tags: ['Airport Express', 'New Delhi', 'IGI Airport'],
+  body: [
+    { p: `The fastest way from ${sl('new-delhi')} to the airport is the ${lineLink('airport')}. Its station is on the Ajmeri Gate side of New Delhi Railway Station, next to the Yellow Line station.` },
+    { h2: 'To Terminal 3 (and Terminal 2)' },
+    { route: ['new-delhi', 'igi-airport-t3'] },
+    { p: 'Terminal 2 is next to Terminal 3, so use the IGI Airport station for both.' },
+    { h2: 'To Terminal 1' },
+    { p: `Terminal 1 is on the Magenta Line, not the Airport Express. ${sl('terminal-1-igi-airport')} station is right at the terminal.` },
+    { route: ['new-delhi', 'terminal-1-igi-airport'] },
+    { h2: 'From Connaught Place' },
+    { route: ['rajiv-chowk', 'igi-airport-t3'] },
+    { h2: 'Good to know' },
+    { ul: ['The Airport Express needs its own ticket; DMRC tokens from other lines do not work on it.', 'The Airport Express starts earlier than other lines, at about 4:45 AM.', 'Check which terminal your flight uses: Terminal 1 and Terminal 3 are on different lines.'] },
+  ],
+  faq: [
+    { q: 'How do I go from New Delhi Railway Station to the airport by metro?', a: 'Take the Airport Express from New Delhi station (Ajmeri Gate side) to IGI Airport station for Terminals 2 and 3. For Terminal 1 take the Magenta Line to Terminal 1-IGI Airport.' },
+    { q: 'Which metro goes to Delhi airport Terminal 1?', a: 'The Magenta Line. Its Terminal 1-IGI Airport station is at the terminal.' },
+  ],
+};
+
+const TOURIST_PLACES = [
+  ['Red Fort', 'lal-qila', 'Right next to the fort; take the Red Fort exit.', '/places/red-fort-delhi'],
+  ['Jama Masjid', 'jama-masjid', 'A short walk through the old city lanes.'],
+  ['Chandni Chowk market', 'chandni-chowk', 'The station opens onto the market.'],
+  ['India Gate & Kartavya Path', 'central-secretariat', 'About 2 km walk along Kartavya Path, or take an auto.', '/places/india-gate'],
+  ['Connaught Place', 'rajiv-chowk', 'Exits open directly into the inner and outer circles.'],
+  ['Qutub Minar', 'qutab-minar', 'About 1.5 km; take an auto or e-rickshaw.', '/places/qutub-minar'],
+  ['Lotus Temple', 'kalkaji-mandir', 'About 10 minutes on foot.'],
+  ['Akshardham Temple', 'akshardham', 'Short walk from the station.'],
+  ['Humayun’s Tomb', 'jawaharlal-nehru-stadium', 'About 2.5 km; an auto is easiest.'],
+  ['Dilli Haat INA', 'dilli-haat-ina', 'Exit straight to Dilli Haat.'],
+  ['Hauz Khas Village', 'hauz-khas', 'About 2 km; take an auto.'],
+  ['Bharat Mandapam (Pragati Maidan)', 'supreme-court', 'Formerly Pragati Maidan station.'],
+  ['Delhi University North Campus', 'vishwavidyalaya', 'Station is at the campus.'],
+];
+
+const tourist = {
+  slug: 'tourist-places-in-delhi-by-metro',
+  category: 'tourist-guide',
+  title: 'Tourist Places in Delhi by Metro: Nearest Station for Every Attraction',
+  shortTitle: 'Delhi sightseeing by metro',
+  description: 'Nearest metro station for Red Fort, India Gate, Qutub Minar, Lotus Temple, Akshardham, Humayun’s Tomb and more, with the line, walking tips and a ready one-day metro plan.',
+  tags: ['Tourism', 'Nearest station'],
+  body: [
+    { p: 'Almost every major sight in Delhi is within a short walk or auto ride of a metro station. Use the table to find the nearest station, then open it for platforms and routes.' },
+    { h2: 'Nearest metro station for each attraction' },
+    { table: { head: ['Place', 'Nearest station', 'Line', 'Tip'], rows: TOURIST_PLACES.map(([place, id, tip, page]) => [page ? `[${place}](${page})` : place, sl(id), linesOf(id), tip]) } },
+    { h2: 'A one-day metro plan' },
+    { ol: [
+      `Morning in Old Delhi: Red Fort (${sl('lal-qila')}), Jama Masjid and Chandni Chowk.`,
+      `Lunch in Connaught Place (${sl('rajiv-chowk')}).`,
+      `Afternoon at India Gate and Kartavya Path from ${sl('central-secretariat')}.`,
+      `Evening at Qutub Minar (${sl('qutab-minar')}) or Dilli Haat (${sl('dilli-haat-ina')}).`,
+    ] },
+    { h2: 'Routes between the sights' },
+    { routes: [['lal-qila', 'rajiv-chowk'], ['rajiv-chowk', 'central-secretariat'], ['central-secretariat', 'qutab-minar'], ['new-delhi', 'akshardham']] },
+    { note: 'For a day of sightseeing a smart card is cheaper than buying tokens for each trip. See [smart card vs token](/blogs/delhi-metro-smart-card-vs-token-vs-qr-ticket).' },
+  ],
+  faq: [
+    { q: 'Which metro station is nearest to Red Fort?', a: 'Lal Qila station on the Violet Line. Chandni Chowk (Yellow Line) is also close.' },
+    { q: 'Which metro station is nearest to India Gate?', a: 'Central Secretariat (Yellow and Violet Lines), about 2 km away along Kartavya Path. Khan Market on the Violet Line is another option.' },
+    { q: 'Which metro station is nearest to Qutub Minar?', a: 'Qutab Minar station on the Yellow Line, about 1.5 km away.' },
+    { q: 'Which metro station is nearest to Lotus Temple?', a: 'Kalkaji Mandir (Violet and Magenta Lines), about 10 minutes on foot.' },
+  ],
+};
+
+const RENAMED = [
+  ['Pitampura', 'madhuban-chowk'],
+  ['Rohini East', 'rohini'],
+  ['Rohini West', 'dr-baba-saheb-ambedkar-hospital'],
+  ['Dwarka', 'dwarka-kakrola'],
+  ['Udyog Bhawan', 'seva-teerth'],
+  ['Mayur Vihar Pocket 1', 'shree-ram-mandir-mayur-vihar'],
+  ['North Pitampura', 'haiderpur-village'],
+  ['Pragati Maidan', 'supreme-court'],
+];
+
+const renamed = {
+  slug: 'delhi-metro-renamed-stations-2026',
+  category: 'travel-tips',
+  title: 'Renamed Delhi Metro Stations: Old and New Names (2026 List)',
+  shortTitle: 'Renamed stations',
+  description: 'Pitampura is now Madhuban Chowk, Udyog Bhawan is Seva Teerth, Rohini West is Dr. Baba Saheb Ambedkar Hospital and more. Full list of renamed Delhi Metro stations with lines.',
+  tags: ['Renamed stations', 'Updates'],
+  body: [
+    { p: 'Several Delhi Metro stations have new names. Station boards, announcements and maps use the new names, which can be confusing if you know the old ones. Here is the full list.' },
+    { h2: 'Old and new station names' },
+    { table: { head: ['Old name', 'New name', 'Line'], rows: RENAMED.map(([old, id]) => [old, sl(id), linesOf(id)]) } },
+    { note: 'You can type either the old or the new name in the [route finder](/route-planner); it understands both.' },
+  ],
+  faq: [
+    { q: 'What is the new name of Pitampura metro station?', a: 'Pitampura station on the Red Line is now called Madhuban Chowk.' },
+    { q: 'What is the new name of Udyog Bhawan metro station?', a: 'Udyog Bhawan on the Yellow Line is now Seva Teerth.' },
+  ],
+};
+
+const noidaGurugram = {
+  slug: 'noida-to-gurugram-by-metro',
+  category: 'route-guides',
+  title: 'Noida to Gurugram by Metro: Route, Interchange, Time and Fare',
+  shortTitle: 'Noida to Gurugram by metro',
+  description: 'How to travel from Noida City Centre or Noida Sector 18 to Millennium City Centre Gurugram and Cyber City by metro, with the interchange, platform, time and fare.',
+  tags: ['Noida', 'Gurugram', 'Blue Line', 'Yellow Line'],
+  body: [
+    { p: 'Noida and Gurugram are on opposite sides of Delhi. There are two good metro routes: a faster one with two changes using the Magenta Line, and a slightly longer one with a single change at Rajiv Chowk.' },
+    { h2: 'Noida City Centre to Millennium City Centre Gurugram' },
+    { route: ['noida-city-centre', 'millennium-city-centre-gurugram'] },
+    { p: `With one change instead: take the Blue Line to ${sl('rajiv-chowk')} and the Yellow Line from there. It takes about 7 minutes longer but avoids an extra interchange, which helps with luggage. Choose "Fewest changes" in the [route finder](/route-planner) to see it.` },
+    { h2: 'Noida City Centre to Cyber City (Rapid Metro)' },
+    { route: ['noida-city-centre', 'sikanderpur'] },
+    { p: `For DLF Cyber City change at ${sl('sikanderpur')} to the ${lineLink('rapid')}, which needs a separate ticket.` },
+    { h2: 'Tips' },
+    { ul: ['Morning trains towards Gurugram are crowded from about 8:30 AM: start earlier if you can.', 'A smart card saves 10–20% on this long, top-slab journey.'] },
+  ],
+  faq: [
+    { q: 'How do I go from Noida to Gurugram by metro?', a: 'The fastest way is the Blue Line to Botanical Garden, the Magenta Line to Hauz Khas and the Yellow Line to Millennium City Centre Gurugram (about 85 minutes). With only one change, take the Blue Line to Rajiv Chowk and the Yellow Line from there (about 90 minutes).' },
+  ],
+};
+
+const anandVihar = {
+  slug: 'anand-vihar-isbt-to-new-delhi-railway-station-by-metro',
+  category: 'route-guides',
+  title: 'Anand Vihar ISBT to New Delhi Railway Station by Metro',
+  shortTitle: 'Anand Vihar to New Delhi',
+  description: 'Metro route from Anand Vihar ISBT and railway terminal to New Delhi Railway Station: line, interchange, platform, travel time and fare.',
+  tags: ['Anand Vihar', 'New Delhi', 'Blue Line'],
+  body: [
+    { p: `${sl('anand-vihar')} metro station serves both the Anand Vihar ISBT bus terminal and Anand Vihar railway terminal. Here is the quickest way to New Delhi Railway Station.` },
+    { h2: 'Best route' },
+    { route: ['anand-vihar', 'new-delhi'] },
+    { h2: 'To Kashmere Gate ISBT' },
+    { route: ['anand-vihar', 'kashmere-gate'] },
+  ],
+  faq: [
+    { q: 'How do I go from Anand Vihar to New Delhi Railway Station by metro?', a: 'Take the Blue Line from Anand Vihar to Rajiv Chowk and change to the Yellow Line for one stop to New Delhi. The route finder shows the platforms.' },
+  ],
+};
+
+const HANDWRITTEN = [fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+
+/** Rough reading time from the text in the body. */
+function readMinutes(post) {
+  const text = JSON.stringify(post.body) + JSON.stringify(post.faq || []);
+  const stationWords = post.body.filter(b => b.stations).length * 120;
+  return Math.max(2, Math.round((text.split(/\s+/).length + stationWords) / 200));
+}
+
+export const POSTS = [...HANDWRITTEN, ...LINE_GUIDES].map(p => ({
+  date: REVIEWED_ON,
+  updated: REVIEWED_ON,
+  ...p,
+  readMinutes: readMinutes(p),
+}));
+
+export const POST_BY_SLUG = Object.fromEntries(POSTS.map(p => [p.slug, p]));
+export { BLOG_CATEGORIES };
+
+export function postsInCategory(id) {
+  return POSTS.filter(p => p.category === id);
+}
+
+/** Related posts: same category first, then others sharing a station or line link. */
+export function relatedPosts(post, limit = 4) {
+  const same = POSTS.filter(p => p.slug !== post.slug && p.category === post.category);
+  const rest = POSTS.filter(p => p.slug !== post.slug && p.category !== post.category);
+  return [...same.slice(0, limit - 1), ...rest].slice(0, limit);
+}
+
+/** Headings for the table of contents. */
+export function headings(post) {
+  return post.body.filter(b => b.h2).map(b => ({ id: anchor(b.h2), text: b.h2 }));
+}
+
+export function anchor(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+// Used by tests to guarantee every service is covered by a line guide.
+export const COVERED_LINES = new Set(LINE_GUIDES.map(g => g.line));
+export const ALL_LINES = new Set(SERVICES.map(s => s.line));

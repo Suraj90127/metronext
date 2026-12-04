@@ -239,3 +239,26 @@ test('route legs carry the platform for the travel direction', () => {
     }
   }
 });
+
+test('blog: every line has a guide, slugs are unique and internal links resolve', async () => {
+  const { POSTS, COVERED_LINES, ALL_LINES } = await import('../src/lib/blog/posts.js');
+  const { STATIONS } = await import('../src/lib/metro/network.js');
+  for (const l of ALL_LINES) assert.ok(COVERED_LINES.has(l), `no guide for ${l}`);
+  const slugs = new Set(POSTS.map(p => p.slug));
+  assert.equal(slugs.size, POSTS.length);
+  const fs = await import('node:fs');
+  const staticPages = new Set(['/', '/route-planner', '/stations', '/delhi-metro-fare', '/delhi-metro-map', '/blogs', '/smart-card', '/about',
+    '/places/red-fort-delhi', '/places/india-gate', '/places/qutub-minar']);
+  const footer = fs.readFileSync(new URL('../src/components/Footer.jsx', import.meta.url), 'utf8');
+  const hrefs = [...JSON.stringify(POSTS).matchAll(/\]\((\/[^)]+)\)/g)].map(m => m[1])
+    .concat([...footer.matchAll(/\['(\/blogs\/[^']+)'/g)].map(m => m[1]));
+  for (const h of hrefs) {
+    if (h.startsWith('/station/')) assert.ok(STATIONS[h.slice(9)], h);
+    else if (h.startsWith('/blogs/')) assert.ok(slugs.has(h.slice(7)), h);
+    else assert.ok(staticPages.has(h), h);
+  }
+  for (const p of POSTS) {
+    assert.ok(p.title.length <= 90 && p.description.length <= 200, p.slug);
+    assert.ok(p.faq?.length, `${p.slug} has no FAQ`);
+  }
+});

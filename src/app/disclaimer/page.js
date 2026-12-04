@@ -2,7 +2,7 @@
 import DisclaimerComponent from '../../components/DisclaimerComponent';
 
 export const metadata = {
-  title: 'Disclaimer - Delhi Metro Guide | Independent Information Platform',
+  title: 'Disclaimer',
   description:
     'Read the disclaimer for Delhi Metro Guide. Understand that this is an independent information platform, not affiliated with DMRC. Learn about service limitations and user responsibilities.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Read the disclaimer for Delhi Metro Guide. Understand that this is an independent information platform, not affiliated with DMRC. Learn about service limitations and user responsibilities.',
     type: 'article',
-    url: 'https://metronext.in/disclaimer',
+    url: 'https://mydelhimetro.in/disclaimer',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Read the disclaimer for Delhi Metro Guide. Understand that this is an independent information platform, not affiliated with DMRC. Learn about service limitations and user responsibilities.',
   },
   alternates: {
-    canonical: 'https://metronext.in/disclaimer',
+    canonical: 'https://mydelhimetro.in/disclaimer',
   },
   robots: {
     index: true,

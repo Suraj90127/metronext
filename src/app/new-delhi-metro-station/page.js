@@ -2,7 +2,7 @@
 import NewDelhiStationComponent from '../../components/NewDelhiStationComponent';
 
 export const metadata = {
-  title: 'New Delhi Metro Station – Yellow Line & Airport Express Route, Timings & Fare Guide',
+  title: 'New Delhi Metro Station: Yellow Line & Airport Express',
   description:
     'New Delhi Metro Station is a major interchange connecting Yellow Line and Airport Express Line. Check metro route, timings, fare, gates, facilities, railway connectivity and nearby tourist places.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Explore New Delhi Metro Station route map, timings, fare, gates, facilities and airport connectivity details.',
     type: 'article',
-    url: 'https://metronext.in/new-delhi-metro-station',
+    url: 'https://mydelhimetro.in/new-delhi-metro-station',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Explore New Delhi Metro Station route map, timings, fare, gates, facilities and airport connectivity details.',
   },
   alternates: {
-    canonical: 'https://metronext.in/new-delhi-metro-station',
+    canonical: 'https://mydelhimetro.in/new-delhi-metro-station',
   },
 };
 

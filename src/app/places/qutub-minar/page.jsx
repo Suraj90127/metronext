@@ -3,17 +3,17 @@
 import QutubMinarClient from './QutubMinarClient';
 
 export const metadata = {
-  title: 'Qutub Minar Delhi Guide | Nearest Metro, Timings, Entry Fee & History',
+  title: 'Qutub Minar: Nearest Metro, Timings & Ticket',
   description: 'Complete travel guide to Qutub Minar Delhi including nearest metro station, ticket price, timings, history, UNESCO World Heritage status and nearby attractions. Easily reachable via Qutub Minar metro station on Yellow Line.',
   keywords: 'Qutub Minar Delhi, Qutub Minar nearest metro station, Qutub Minar timings, Qutub Minar entry fee, Qutub Minar Delhi history, Qutub Minar UNESCO World Heritage Site, Qutub Minar ticket price, Qutub Minar metro station Yellow Line, Qutub Minar location Delhi, Qutub Minar Delhi how to reach, places to visit near Qutub Minar, Qutub Minar complex, Qutub Minar architecture, Qutub Minar height, Qutub Minar Delhi tourism, Qutub Minar Delhi travel guide, Qutub Minar Iron Pillar, Qutub Minar Delhi photography, best time to visit Qutub Minar, Qutub Minar nearby attractions, Delhi tourist places near metro',
   openGraph: {
     title: 'Qutub Minar Delhi - Complete Travel Guide | UNESCO World Heritage Site',
     description: 'Plan your visit to Qutub Minar with nearest metro station Qutub Minar (Yellow Line), entry fee ₹40, timings 7:00 AM - 5:00 PM, history and UNESCO World Heritage information.',
-    url: 'https://metronext.in/places/qutub-minar',
+    url: 'https://mydelhimetro.in/places/qutub-minar',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://metronext.in/og-image.png',
+        url: 'https://mydelhimetro.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Qutub Minar Delhi - UNESCO World Heritage Site',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Qutub Minar Delhi - Timings, Entry Fee & Metro Guide',
     description: 'Complete guide to Qutub Minar with nearest metro station, entry fee ₹40, timings 7 AM - 5 PM, history, UNESCO World Heritage status, and nearby attractions.',
-    images: ['https://metronext.in/og-image.png'],
+    images: ['https://mydelhimetro.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://metronext.in/places/qutub-minar',
+    canonical: 'https://mydelhimetro.in/places/qutub-minar',
   },
   robots: {
     index: true,

@@ -4,9 +4,9 @@ function SEORichContent() {
   return (
     <div className="mx-auto">
       <div className="bg-white rounded-2xl shadow-lg px-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">
           Delhi Metro Guide: Complete Information for Commuters & Tourists
-        </h1>
+        </h2>
         
         <div className="prose prose-lg max-w-none">
           <section className="mb-8">
@@ -14,7 +14,7 @@ function SEORichContent() {
             <p className="text-gray-700 text-sm mb-4">
               The <strong>Delhi Metro</strong>, operated by <strong>My Delhi Metro (DMRC)</strong>, 
               is one of the world's largest and most advanced metro networks. With <strong>12 operational lines</strong>, 
-              <strong> 289 stations</strong>, and over <strong>390 kilometers</strong> of track length, it serves millions 
+              <strong> 303 stations</strong>, and over <strong>416 kilometers</strong> of track length, it serves millions 
               of passengers daily across Delhi National Capital Region (NCR).
             </p>
           </section>

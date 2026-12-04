@@ -2,7 +2,7 @@ import React from 'react';
 import About from '../../components/AboutPage';
 
 export const metadata = {
-  title: 'About Delhi Metro - Network Information & Features | DMRC',
+  title: 'About Us: Independent Delhi Metro Guide',
   description:
     'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
   keywords:
@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
     type: 'website',
-    url: 'https://metronext.in/about',
+    url: 'https://mydelhimetro.in/about',
     siteName: 'Delhi Metro Guide',
   },
   twitter: {
@@ -22,7 +22,7 @@ export const metadata = {
       'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
   },
   alternates: {
-    canonical: 'https://metronext.in/about',
+    canonical: 'https://mydelhimetro.in/about',
   },
 };
 

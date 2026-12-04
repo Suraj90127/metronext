@@ -2,7 +2,7 @@
 import SmartCardComponent from '../../components/SmartCardComponent';
 
 export const metadata = {
-  title: 'Delhi Metro Smart Card - Benefits, Recharge & Application | DMRC',
+  title: 'Delhi Metro Smart Card: Discount & Recharge',
   description:
     'Get Delhi Metro Smart Card for 10% fare discount, fast entry, and easy recharge. Learn about benefits, card types, recharge options, and how to apply online.',
   keywords:
@@ -12,11 +12,11 @@ export const metadata = {
     description:
       'Get Delhi Metro Smart Card for 10% fare discount, fast entry, and easy recharge. Learn about benefits, card types, recharge options, and how to apply online.',
     type: 'article',
-    url: 'https://metronext.in/delhi-metro-smart-card',
+    url: 'https://mydelhimetro.in/delhi-metro-smart-card',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://metronext.in/og-image.png',
+        url: 'https://mydelhimetro.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Delhi Metro Smart Card',
@@ -28,10 +28,10 @@ export const metadata = {
     title: 'Delhi Metro Smart Card - Benefits, Recharge & Application | DMRC',
     description:
       'Get Delhi Metro Smart Card for 10% fare discount, fast entry, and easy recharge. Learn about benefits, card types, recharge options, and how to apply online.',
-    images: ['https://metronext.in/og-image.png'],
+    images: ['https://mydelhimetro.in/og-image.png'],
   },
   alternates: {
-    canonical: 'https://metronext.in/delhi-metro-smart-card',
+    canonical: 'https://mydelhimetro.in/delhi-metro-smart-card',
   },
   robots: {
     index: true,

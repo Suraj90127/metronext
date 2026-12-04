@@ -2,8 +2,8 @@ import React from 'react';
 import MetroMap from '../../components/MetroMapPage';
 
 export const metadata = {
-  title: 'Delhi Metro Map 2026 HD | Interactive Route Map, All Lines, Stations & Network Map PDF',
-  description: 'Delhi Metro Map 2026 – View HD interactive metro map with all 289+ stations, 10 metro lines, interchange points & route connections. Download printable Delhi Metro map PDF. Covers Red, Yellow, Blue, Green, Violet, Pink, Magenta, Airport Express Orange, Grey & Aqua Lines. Delhi-NCR metro network map including Noida, Gurgaon, Faridabad & Ghaziabad.',
+  title: 'Delhi Metro Map 2026: All Lines & Stations',
+  description: 'Delhi Metro Map 2026 – View HD interactive metro map with all 300+ stations, 12 metro lines, interchange points & route connections. Download printable Delhi Metro map PDF. Covers Red, Yellow, Blue, Green, Violet, Pink, Magenta, Airport Express Orange, Grey & Aqua Lines. Delhi-NCR metro network map including Noida, Gurgaon, Faridabad & Ghaziabad.',
   keywords: [
     // ============ PRIMARY MAP KEYWORDS (HIGHEST VOLUME) ============
     'Delhi Metro map', 'delhi metro map', 'Delhi Metro map 2026',
@@ -87,12 +87,12 @@ export const metadata = {
     'where to download Delhi Metro map',
   ],
   alternates: {
-    canonical: 'https://metronext.in/delhi-metro-map',
+    canonical: 'https://mydelhimetro.in/delhi-metro-map',
   },
   openGraph: {
-    title: 'Delhi Metro Map 2026 HD | Interactive Route Map with All Lines & Stations | MetroNext',
-    description: 'View HD interactive Delhi Metro map with all 289+ stations, 10 lines, interchange points. Download printable PDF. Delhi-NCR full network map covering Noida, Gurgaon & Faridabad.',
-    url: 'https://metronext.in/delhi-metro-map',
+    title: 'Delhi Metro Map 2026 HD | Interactive Route Map with All Lines & Stations | MyDelhi Metro',
+    description: 'View HD interactive Delhi Metro map with all 300+ stations, 12 lines, interchange points. Download printable PDF. Delhi-NCR full network map covering Noida, Gurgaon & Faridabad.',
+    url: 'https://mydelhimetro.in/delhi-metro-map',
     type: 'website',
     images: [
       {
@@ -106,7 +106,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Delhi Metro Map 2026 HD | Interactive Map with All Lines & Stations',
-    description: 'HD interactive Delhi Metro map – All 289+ stations, 10 lines, interchange points & PDF download. Navigate Delhi-NCR metro easily.',
+    description: 'HD interactive Delhi Metro map – All 300+ stations, 12 lines, interchange points & PDF download. Navigate Delhi-NCR metro easily.',
     images: ['/og-image.png'],
   },
 };
@@ -123,13 +123,13 @@ const jsonLd = {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://metronext.in/',
+          item: 'https://mydelhimetro.in/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Delhi Metro Map',
-          item: 'https://metronext.in/delhi-metro-map',
+          item: 'https://mydelhimetro.in/delhi-metro-map',
         },
       ],
     },
@@ -137,25 +137,25 @@ const jsonLd = {
     {
       '@type': 'WebPage',
       name: 'Delhi Metro Map 2026 - Interactive HD Route Map',
-      url: 'https://metronext.in/delhi-metro-map',
+      url: 'https://mydelhimetro.in/delhi-metro-map',
       description: 'Complete Delhi Metro map with all lines, stations, interchange points, and route connections. Interactive, HD, and downloadable.',
-      isPartOf: { '@id': 'https://metronext.in/#website' },
+      isPartOf: { '@id': 'https://mydelhimetro.in/#website' },
       about: {
         '@type': 'Map',
         mapType: 'TransitMap',
         name: 'Delhi Metro Network Map 2026',
-        description: 'Interactive Delhi Metro network map showing all 10 lines, 289+ stations, interchange points, and route connections across Delhi-NCR.',
+        description: 'Interactive Delhi Metro network map showing all 12 lines, 300+ stations, interchange points, and route connections across Delhi-NCR.',
       },
     },
     // ImageObject for map image SEO
     {
       '@type': 'ImageObject',
       name: 'Delhi Metro Map 2026 HD',
-      description: 'High-resolution Delhi Metro network map showing all metro lines - Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express, Grey, and Aqua Lines with all 289+ stations and interchange points.',
-      contentUrl: 'https://metronext.in/og-image.png',
-      creditText: 'MetroNext',
-      creator: { '@type': 'Organization', name: 'MetroNext' },
-      copyrightNotice: 'MetroNext 2026',
+      description: 'High-resolution Delhi Metro network map showing all metro lines - Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express, Grey, Aqua and Rapid Metro lines with all 289+ stations and interchange points.',
+      contentUrl: 'https://mydelhimetro.in/og-image.png',
+      creditText: 'MyDelhi Metro',
+      creator: { '@type': 'Organization', name: 'MyDelhi Metro' },
+      copyrightNotice: 'MyDelhi Metro 2026',
     },
     // FAQPage for map-related questions
     {
@@ -166,7 +166,7 @@ const jsonLd = {
           name: 'How many lines are on the Delhi Metro map?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The Delhi Metro map has 10 operational lines: Red Line, Yellow Line, Blue Line, Green Line, Violet Line, Pink Line, Magenta Line, Orange Line (Airport Express), Grey Line, and Aqua Line. These cover 289+ stations across Delhi-NCR including Noida, Gurgaon, Faridabad, and Ghaziabad.',
+            text: 'The Delhi NCR metro map has 12 operational lines: Red, Yellow, Blue, Green, Violet, Pink, Magenta, Grey, Airport Express (Orange), Noida Metro Aqua Line and Rapid Metro Gurugram. Together they cover about 303 stations and 416 km across Delhi-NCR including Noida, Gurgaon, Faridabad, and Ghaziabad.',
           },
         },
         {
@@ -174,7 +174,7 @@ const jsonLd = {
           name: 'Where can I download Delhi Metro map PDF?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'You can view and download the latest Delhi Metro map in HD at metronext.in/delhi-metro-map. The interactive map shows all lines, stations, interchange points, and is available in high-resolution format suitable for printing.',
+            text: 'You can view and download the latest Delhi Metro map in HD at mydelhimetro.in/delhi-metro-map. The interactive map shows all lines, stations, interchange points, and is available in high-resolution format suitable for printing.',
           },
         },
         {
@@ -214,7 +214,7 @@ const jsonLd = {
           name: 'Is there a Delhi Metro Phase 4 map available?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Delhi Metro Phase 4 includes new corridors and extensions. The proposed lines include Janakpuri West to RK Ashram, Majlis Park to Maujpur, Aerocity to Tughlakabad, and Lajpat Nagar to Saket G Block. View the latest updates on MetroNext.',
+            text: 'Several Phase 4 sections are already open: the Majlis Park–Maujpur-Babarpur section completed the Pink Line ring on 8 March 2026, and the Magenta Line has been extended to Majlis Park. Other Phase 4 corridors, such as Aerocity–Tughlakabad (Golden Line), are still under construction. The route finder always uses the network as it runs today.',
           },
         },
       ],

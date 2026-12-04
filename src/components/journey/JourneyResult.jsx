@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRightLeft, ChevronDown, Clock, Flag, IndianRupee, Info, MapPin, TrainFront, TriangleAlert } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, ChevronDown, Footprints, Clock, Flag, IndianRupee, Info, MapPin, TrainFront, TriangleAlert } from 'lucide-react';
 import { formatDuration } from '../../lib/metro/time';
 import { rupees } from '../../lib/metro/fare';
 
@@ -35,7 +35,7 @@ function Track({ color, kind }) {
   );
 }
 
-function RideLeg({ leg, showTimes }) {
+function RideLeg({ leg, showTimes, isLast }) {
   const middle = leg.stations.slice(1, -1);
   return (
     <li className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -69,10 +69,13 @@ function RideLeg({ leg, showTimes }) {
             <li className="relative">
               <span className="absolute inset-y-0 left-[9px] w-1" style={{ backgroundColor: leg.color }} aria-hidden="true" />
               <details className="group" open={middle.length <= 8}>
-                <summary className="relative flex cursor-pointer list-none items-center gap-1 py-1.5 pl-7 text-sm font-medium text-slate-500 hover:text-slate-800 [&::-webkit-details-marker]:hidden">
+                <summary className="relative cursor-pointer list-none py-1.5 pl-7 [&::-webkit-details-marker]:hidden">
                   <span className="absolute left-[5px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 bg-white" style={{ borderColor: leg.color }} aria-hidden="true" />
-                  {middle.length} {middle.length === 1 ? 'station' : 'stations'} in between
-                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-100 active:scale-95">
+                    <span className="group-open:hidden">Show {middle.length} {middle.length === 1 ? 'station' : 'stations'} in between</span>
+                    <span className="hidden group-open:inline">Hide {middle.length} {middle.length === 1 ? 'station' : 'stations'}</span>
+                    <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </span>
                 </summary>
                 <ol>
                   {middle.map(s => (
@@ -93,7 +96,10 @@ function RideLeg({ leg, showTimes }) {
               <span>Get off at {leg.to}</span>
               {showTimes && <span className="text-sm font-medium text-slate-500">~{leg.arriveAt}</span>}
             </p>
-            {leg.alightPlatform && <p className="text-xs text-slate-500">Arrives at Platform {platformText(leg.alightPlatform)}</p>}
+            <p className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
+              {!isLast && <span className="inline-flex items-center gap-1 font-bold uppercase tracking-wide text-amber-700"><ArrowRightLeft className="h-3 w-3" aria-hidden="true" />Change here</span>}
+              {leg.alightPlatform && <span>Arrives at Platform {platformText(leg.alightPlatform)}</span>}
+            </p>
           </li>
         </ol>
 
@@ -105,22 +111,50 @@ function RideLeg({ leg, showTimes }) {
   );
 }
 
-function ChangeLeg({ leg, nextRide }) {
+function LineChip({ leg, platform }) {
   return (
-    <li className="flex gap-2.5 rounded-xl border border-dashed border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
-      <ArrowRightLeft className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
-      <div>
-        <p className="font-semibold">
-          {leg.type === 'walk' ? `Walk from ${leg.from} to ${leg.to}` : `Change at ${leg.at}`}
-          <span className="font-normal text-amber-800"> · ~{leg.minutes} min walk</span>
+    <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold" style={{ backgroundColor: leg.color, color: leg.textColor }}>
+      {leg.lineName.replace(/ Line$/, '')}
+      {platform && <span className="rounded-full bg-white/90 px-1.5 text-[11px] text-slate-900">P{platformText(platform)}</span>}
+    </span>
+  );
+}
+
+/** Transfer between two rides: a two-colour connector, not another stop. */
+function ChangeLeg({ leg, prevRide, nextRide }) {
+  const prev = prevRide?.color || '#94a3b8';
+  const next = nextRide?.color || '#94a3b8';
+  const walk = leg.type === 'walk';
+  return (
+    <li className="flex gap-3 pl-1" aria-label={walk ? `Walk to ${leg.to}` : `Interchange at ${leg.at}`}>
+      <div className="flex w-9 shrink-0 flex-col items-center" aria-hidden="true">
+        <span className="w-1 flex-1 rounded-full" style={{ backgroundColor: prev }} />
+        <span className="my-1 flex h-9 w-9 items-center justify-center rounded-full p-[3px] shadow-md" style={{ background: `linear-gradient(135deg, ${prev} 50%, ${next} 50%)` }}>
+          <span className="flex h-full w-full items-center justify-center rounded-full bg-white">
+            {walk ? <Footprints className="h-4 w-4 text-slate-700" /> : <ArrowRightLeft className="h-4 w-4 text-slate-700" />}
+          </span>
+        </span>
+        <span className="w-1 flex-1 rounded-full" style={{ backgroundColor: next }} />
+      </div>
+      <div className="my-1 flex-1 rounded-xl bg-amber-50 px-3 py-2.5 ring-1 ring-amber-200">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+          {walk ? 'Walk' : 'Interchange'} · ~{leg.minutes} min
         </p>
-        <p className="mt-0.5 text-amber-900/80">
-          {leg.type === 'walk'
+        <p className="font-semibold text-slate-900">{walk ? `Walk from ${leg.from} to ${leg.to}` : `Change trains at ${leg.at}`}</p>
+        {prevRide && nextRide && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <LineChip leg={prevRide} platform={prevRide.alightPlatform} />
+            <ArrowRight className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <LineChip leg={nextRide} platform={nextRide.boardPlatform} />
+          </div>
+        )}
+        <p className="mt-1.5 text-sm text-slate-600">
+          {walk
             ? leg.note
             : leg.sameLine
               ? `Stay on the ${leg.toLine} but change trains here: trains from this branch do not run through.`
-              : `Follow the ${leg.toLine} signs.`}
-          {nextRide && nextRide.boardPlatform && <> Go to <strong>Platform {platformText(nextRide.boardPlatform)}</strong>.</>}
+              : `Follow the ${leg.toLine} signs`}
+          {!walk && !leg.sameLine && (nextRide?.boardPlatform ? <> to <strong className="text-slate-900">Platform {platformText(nextRide.boardPlatform)}</strong>.</> : '.')}
         </p>
       </div>
     </li>
@@ -185,15 +219,16 @@ export default function JourneyResult({ result, routeIndex = 0, showTimes = true
       {showTimes && !route.allRunning && (
         <p className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"><TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />Metro service is usually closed at this time (roughly 11:30 PM to 5:30 AM). Plan for the first train.</p>
       )}
-      <ol className="space-y-2.5">
+      <ol className="space-y-1">
         <li className="flex items-center gap-2 px-1 text-sm text-slate-600">
           <MapPin className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
           <span>From <strong className="text-slate-900">{result.from.name}</strong> <span className="text-slate-500">{result.from.hindi}</span></span>
         </li>
         {legs.map((leg, i) => {
-          if (leg.type === 'ride') return <RideLeg key={i} leg={leg} showTimes={showTimes} />;
+          if (leg.type === 'ride') return <RideLeg key={i} leg={leg} showTimes={showTimes} isLast={!legs.slice(i + 1).some(l => l.type === 'ride')} />;
           const nextRide = legs.slice(i + 1).find(l => l.type === 'ride');
-          return <ChangeLeg key={i} leg={leg} nextRide={nextRide} />;
+          const prevRide = legs.slice(0, i).reverse().find(l => l.type === 'ride');
+          return <ChangeLeg key={i} leg={leg} prevRide={prevRide} nextRide={nextRide} />;
         })}
         <li className="flex items-center gap-2 px-1 text-sm text-slate-600">
           <Flag className="h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />

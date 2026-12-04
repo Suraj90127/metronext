@@ -1,21 +1,14 @@
 {
-  "name": "Delhi Metro Guide",
-  "short_name": "Metro Guide",
-  "description": "Delhi Metro route planner with stations, fare, lines and tourist guide.",
+  "name": "MyDelhi Metro – Delhi Metro Route Finder",
+  "short_name": "MyDelhi Metro",
+  "description": "Delhi Metro route finder with platform numbers, interchanges, fares, stations and travel guides.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#2A3752",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "en-IN",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon.png", "sizes": "1080x1080", "type": "image/png", "purpose": "any" }
   ]
 }

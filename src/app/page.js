@@ -2,7 +2,7 @@ import React from 'react';
 import HomeClient from './HomeClient';
 
 export const metadata = {
-  title: 'Delhi Metro Route Planner | Fare Calculator, Metro Map, Stations & Timings 2026',
+  title: { absolute: 'Delhi Metro Route Finder 2026: Platform, Interchange & Fare' },
   description: 'Delhi Metro route planner – Find fastest routes between any 2 stations, calculate fares, view interactive metro map, check train timings, explore 300+ stations across Red, Yellow, Blue, Violet, Pink, Magenta, Green, Orange & Grey Lines. Smart card recharge, nearest station finder & Delhi tourist places by metro.',
   keywords: [
     // Primary keywords (highest search volume from Google SERP)
@@ -55,25 +55,25 @@ export const metadata = {
     'Delhi Metro lost and found', 'Delhi Metro rules',
   ],
   alternates: {
-    canonical: 'https://metronext.in/',
+    canonical: 'https://mydelhimetro.in/',
   },
   openGraph: {
-    title: 'Delhi Metro Route Planner & Fare Calculator 2026 | MetroNext',
+    title: 'Delhi Metro Route Planner & Fare Calculator 2026 | MyDelhi Metro',
     description: 'Plan Delhi Metro journeys instantly – Route finder, fare calculator, interactive map, 300+ stations, train timings & tourist places accessible via Delhi Metro.',
-    url: 'https://metronext.in/',
+    url: 'https://mydelhimetro.in/',
     type: 'website',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Delhi Metro Route Planner - MetroNext',
+        alt: 'Delhi Metro Route Planner - MyDelhi Metro',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Delhi Metro Route Planner & Fare Calculator | MetroNext',
+    title: 'Delhi Metro Route Planner & Fare Calculator | MyDelhi Metro',
     description: 'Find fastest Delhi Metro routes, fares, stations, map & timings. Your complete DMRC travel companion for Delhi NCR.',
     images: ['/og-image.png'],
   },
@@ -85,39 +85,31 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://metronext.in/#website',
-      url: 'https://metronext.in/',
-      name: 'MetroNext - Delhi Metro Guide',
+      '@id': 'https://mydelhimetro.in/#website',
+      url: 'https://mydelhimetro.in/',
+      name: 'MyDelhi Metro - Delhi Metro Guide',
       description: 'Delhi Metro route planner, fare calculator, metro map, stations & timings guide',
-      publisher: { '@id': 'https://metronext.in/#organization' },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: 'https://metronext.in/stations?q={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
-      },
+      publisher: { '@id': 'https://mydelhimetro.in/#organization' },
       inLanguage: 'en-IN',
     },
     {
       '@type': 'Organization',
-      '@id': 'https://metronext.in/#organization',
-      name: 'MetroNext',
-      url: 'https://metronext.in/',
+      '@id': 'https://mydelhimetro.in/#organization',
+      name: 'MyDelhi Metro',
+      url: 'https://mydelhimetro.in/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://metronext.in/logo.png',
-        width: 512,
-        height: 512,
+        url: 'https://mydelhimetro.in/icon.png',
+        width: 1080,
+        height: 1080,
       },
       sameAs: [],
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://metronext.in/#webapp',
+      '@id': 'https://mydelhimetro.in/#webapp',
       name: 'Delhi Metro Route Planner',
-      url: 'https://metronext.in/route-planner',
+      url: 'https://mydelhimetro.in/route-planner',
       applicationCategory: 'TravelApplication',
       operatingSystem: 'Web',
       description: 'Find the fastest Delhi Metro route between any two stations with fare details, interchange info and travel time.',
@@ -137,14 +129,14 @@ const jsonLd = {
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://metronext.in/#faq',
+      '@id': 'https://mydelhimetro.in/#faq',
       mainEntity: [
         {
           '@type': 'Question',
           name: 'How to plan a route on Delhi Metro?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Use MetroNext route planner – Select your source and destination station, and get the fastest route with fare, travel time, and interchange details instantly.',
+            text: 'Use MyDelhi Metro route planner – Select your source and destination station, and get the fastest route with fare, travel time, and interchange details instantly.',
           },
         },
         {
@@ -168,7 +160,7 @@ const jsonLd = {
           name: 'How to calculate Delhi Metro fare?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Use the MetroNext fare calculator – Enter source and destination stations to get exact fare, distance, and travel time. Since 25 August 2025 token fares range from ₹11 to ₹64, with lower fares on Sundays and national holidays.',
+            text: 'Use the MyDelhi Metro fare calculator – Enter source and destination stations to get exact fare, distance, and travel time. Since 25 August 2025 token fares range from ₹11 to ₹64, with lower fares on Sundays and national holidays.',
           },
         },
         {

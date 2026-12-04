@@ -3,17 +3,17 @@
 import RedFortClient from './RedFortClient';
 
 export const metadata = {
-  title: 'Red Fort Delhi (Lal Qila) Guide | Timings, Entry Fee, Nearest Metro Station',
+  title: 'Red Fort (Lal Qila): Nearest Metro & Timings',
   description: 'Complete travel guide to Red Fort (Lal Qila) Delhi including nearest metro station, ticket price, timings, history, and nearby attractions. Easily reachable via Lal Qila metro station on Violet Line.',
   keywords: 'Red Fort Delhi, Lal Qila Delhi, Red Fort nearest metro station, Lal Qila metro station, Red Fort Delhi timings, Red Fort entry fee, Red Fort Delhi history, Red Fort Delhi ticket price, Red Fort UNESCO World Heritage Site, Red Fort India Independence Day speech, Red Fort location Delhi, Red Fort Delhi how to reach, Red Fort nearest metro station violet line, places to visit near Red Fort Delhi, tourist places near Red Fort Delhi, Delhi tourist places by metro, Delhi heritage monuments, Delhi Mughal architecture, Lal Qila Old Delhi, Red Fort Chandni Chowk, Red Fort Delhi travel guide',
   openGraph: {
     title: 'Red Fort Delhi (Lal Qila) - Complete Travel Guide | Metro Access',
     description: 'Plan your visit to Red Fort with nearest metro station Lal Qila (Violet Line), entry fee ₹35, timings 9:30 AM - 4:30 PM, history and nearby attractions.',
-    url: 'https://metronext.in/places/red-fort-delhi',
+    url: 'https://mydelhimetro.in/places/red-fort-delhi',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://metronext.in/og-image.png',
+        url: 'https://mydelhimetro.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Red Fort Delhi - UNESCO World Heritage Site',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Red Fort Delhi (Lal Qila) - Timings, Entry Fee & Metro Guide',
     description: 'Complete guide to Red Fort with nearest metro station, ticket price, timings, history, and nearby attractions.',
-    images: ['https://metronext.in/og-image.png'],
+    images: ['https://mydelhimetro.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://metronext.in/places/red-fort-delhi',
+    canonical: 'https://mydelhimetro.in/places/red-fort-delhi',
   },
   robots: {
     index: true,

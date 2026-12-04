@@ -337,7 +337,7 @@ const StationsClient = () => {
     .filter((cluster) => cluster.stations.length > 0);
 
   // Statistics
-  const totalStations = 289;
+  const totalStations = 303;
   const totalInterchanges = 48;
 
   return (

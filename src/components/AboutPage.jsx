@@ -274,7 +274,7 @@ const AboutComponent = () => {
       description:
         'Learn about Delhi Metro network history, color-coded lines, total stations count, daily ridership details, technology, expansion, and core features.',
       keywords: seoKeywords,
-      url: 'https://metronext.in/about',
+      url: 'https://mydelhimetro.in/about',
     }),
     [seoKeywords]
   );

@@ -3,17 +3,17 @@
 import PlacesClient from './PlacesClient';
 
 export const metadata = {
-  title: 'Tourist Places in Delhi - Metro Accessible Attractions | DMRC Guide',
+  title: 'Tourist Places in Delhi by Metro',
   description: 'Discover top tourist places in Delhi with nearest metro stations. Visit Red Fort, India Gate, Qutub Minar, Lotus Temple, and more. Complete Delhi sightseeing guide with metro connectivity.',
   keywords: 'Delhi tourist places, Places to visit in Delhi, Delhi Metro tourist attractions, Red Fort, Qutub Minar, India Gate, Lotus Temple, Delhi monuments, Historical places Delhi, Delhi Metro stations near tourist places, Delhi travel guide, Delhi sightseeing, Metro accessible tourist spots, Delhi heritage sites, Connaught Place, Chandni Chowk, Akshardham Temple, Humayun Tomb, Delhi attractions, Delhi tourism, Delhi NCR sightseeing, Old Delhi tourist places, New Delhi attractions',
   openGraph: {
     title: 'Tourist Places in Delhi - Metro Accessible Attractions | DMRC Guide',
     description: 'Plan your Delhi sightseeing with metro connectivity. Find nearest stations for Red Fort, India Gate, Qutub Minar, Lotus Temple, and 50+ tourist places.',
-    url: 'https://metronext.in/places',
+    url: 'https://mydelhimetro.in/places',
     siteName: 'Delhi Metro Guide',
     images: [
       {
-        url: 'https://metronext.in/og-image.png',
+        url: 'https://mydelhimetro.in/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Delhi Tourist Places Map',
@@ -26,11 +26,11 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Tourist Places in Delhi - Metro Accessible Attractions',
     description: 'Find 50+ tourist places in Delhi with nearest metro stations, categories, travel tips, and best time to visit.',
-    images: ['https://metronext.in/og-image.png'],
+    images: ['https://mydelhimetro.in/og-image.png'],
     site: '@DelhiMetroGuide',
   },
   alternates: {
-    canonical: 'https://metronext.in/places',
+    canonical: 'https://mydelhimetro.in/places',
   },
   robots: {
     index: true,
