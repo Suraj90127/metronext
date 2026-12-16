@@ -367,6 +367,8 @@ const HomeClient = () => {
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={attraction.image}
+                    srcSet={`${attraction.image.replace('.webp', '-800.webp')} 800w, ${attraction.image} 1200w`}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                     alt={attraction.name}
                     width={1200}
                     height={800}

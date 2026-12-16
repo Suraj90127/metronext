@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { getStation } from "../../lib/metro/network";
 
@@ -350,11 +349,7 @@ const StationsClient = () => {
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="anim-fade-up">
             <div className="flex items-center gap-3 mb-4">
               <div className="flex gap-2">
                 <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
@@ -400,7 +395,7 @@ const StationsClient = () => {
                 <div className="text-sm text-slate-400">Zones</div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Curved Bottom */}
@@ -519,12 +514,10 @@ const StationsClient = () => {
         {viewMode === "grid" ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredStations.map((cluster, idx) => (
-              <motion.div
+              <div
                 key={cluster.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200 hover:shadow-xl transition-shadow"
+                style={{ animationDelay: `${Math.min(idx, 8) * 0.08}s` }}
+                className="anim-fade-up bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-200 hover:shadow-xl transition-shadow"
               >
                 {/* Cluster Header - Unique Design */}
                 <div className="bg-gradient-to-r from-slate-800 to-slate-900 px-6 py-4">
@@ -631,7 +624,7 @@ const StationsClient = () => {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         ) : (
@@ -640,12 +633,10 @@ const StationsClient = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
               {filteredStations.flatMap((cluster) =>
                 cluster.stations.map((station, idx) => (
-                  <motion.div
+                  <div
                     key={`${cluster.id}-${station.name}`}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: idx * 0.02 }}
-                    className="group relative bg-gradient-to-br from-slate-50 to-white rounded-xl p-5 border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all"
+                    style={{ animationDelay: `${Math.min(idx, 15) * 0.02}s` }}
+                    className="anim-pop group relative bg-gradient-to-br from-slate-50 to-white rounded-xl p-5 border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all"
                     onClick={() => setSelectedStation(station)}
                   >
                     {/* Background Pattern */}
@@ -718,7 +709,7 @@ const StationsClient = () => {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 )),
               )}
             </div>
@@ -739,20 +730,13 @@ const StationsClient = () => {
       </div>
 
       {/* Station Details Modal - Unique Design */}
-      <AnimatePresence>
-        {selectedStation && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+      {selectedStation && (
+          <div
+            className="anim-fade fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50"
             onClick={() => setSelectedStation(null)}
           >
-            <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            <div
+              className="anim-pop bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative">
@@ -760,6 +744,7 @@ const StationsClient = () => {
                 <div className="bg-gradient-to-r from-slate-800 to-slate-900 px-8 py-6">
                   <button
                     onClick={() => setSelectedStation(null)}
+                    aria-label="Close"
                     className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
                   >
                     <svg
@@ -881,10 +866,9 @@ const StationsClient = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 };
