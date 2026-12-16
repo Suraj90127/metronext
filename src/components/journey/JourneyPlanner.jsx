@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpDown, CircleDot, Clock3, History, MapPin, Search, Share2 } from 'lucide-react';
 import StationPicker from './StationPicker';
+import { trackEvent } from '../../lib/analytics';
 import JourneyResult from './JourneyResult';
 import { getStation } from '../../lib/metro/network';
 import { planJourney } from '../../lib/metro/router';
@@ -76,7 +77,11 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
     setResult(res);
     setRouteIndex(0);
     setLiveTimes(true);
-    if (!opts.silent) setRecent(saveRecent(a.id, b.id));
+    if (!opts.silent) {
+      setRecent(saveRecent(a.id, b.id));
+      const best = res.routes[0];
+      trackEvent('route_search', { from_station: a.id, to_station: b.id, route: `${a.id}-to-${b.id}`, interchanges: best?.interchanges, depart: when });
+    }
     return res;
   }, [when, customTime]);
 
@@ -104,6 +109,7 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
     const url = `${window.location.origin}${routeUrl}`;
     const title = `${result.from.name} to ${result.to.name} metro route`;
     try {
+      trackEvent('share_route', { route: `${result.from.id}-to-${result.to.id}`, method: navigator.share ? 'native' : 'copy_link' });
       if (navigator.share) await navigator.share({ title, url });
       else { await navigator.clipboard.writeText(url); setError('Link copied.'); }
     } catch { /* user cancelled */ }

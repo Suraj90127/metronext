@@ -31,21 +31,25 @@ const fareChart = {
     { p: 'Paying with a DMRC smart card or a National Common Mobility Card (NCMC) gives 10% off every trip. In off-peak hours (before 8 AM, between 12 noon and 5 PM, and after 9 PM) the discount goes up to 20%.' },
     { table: { head: ['Token fare', 'Smart card (peak)', 'Smart card (off-peak)'], rows: FARE_SLABS.map(s => [`₹${s.normal}`, `₹${smartCardFare(s.normal, false).toFixed(2)}`, `₹${smartCardFare(s.normal, true).toFixed(2)}`]) } },
     { h2: 'Lines with a separate fare' },
-    { ul: [
-      `${lineLink('airport')}: its own fare table. You need a separate ticket even when you change from the Yellow or Blue Line.`,
-      `${lineLink('aqua')}: run by NMRC, separate ticket. Change at ${sl('noida-sector-52')} (Blue Line) to ${sl('noida-sector-51')}.`,
-      `${lineLink('rapid')}: separate ticket. Change at ${sl('sikanderpur')}.`,
-    ] },
+    {
+      ul: [
+        `${lineLink('airport')}: its own fare table. You need a separate ticket even when you change from the Yellow or Blue Line.`,
+        `${lineLink('aqua')}: run by NMRC, separate ticket. Change at ${sl('noida-sector-52')} (Blue Line) to ${sl('noida-sector-51')}.`,
+        `${lineLink('rapid')}: separate ticket. Change at ${sl('sikanderpur')}.`,
+      ]
+    },
     { h2: 'Example fares between popular stations' },
     { p: 'Each card shows the weekday token fare for the shortest route. Open a card for the platform and every stop.' },
     { routes: [['rajiv-chowk', 'millennium-city-centre-gurugram'], ['kashmere-gate', 'noida-city-centre'], ['new-delhi', 'hauz-khas'], ['dwarka-sector-21', 'rajiv-chowk'], ['anand-vihar', 'kashmere-gate'], ['botanical-garden', 'kalkaji-mandir']] },
     { h2: 'Tips to pay less' },
-    { ul: [
-      'Use a smart card or NCMC card instead of a token: 10% off always, 20% off in off-peak hours.',
-      'If your timing is flexible, travel between 12 noon and 5 PM for the bigger discount.',
-      'Sunday trips over 2 km cost one slab less.',
-      'Use the [route finder](/route-planner): it shows the fare for the route you will actually take, including any separate tickets.',
-    ] },
+    {
+      ul: [
+        'Use a smart card or NCMC card instead of a token: 10% off always, 20% off in off-peak hours.',
+        'If your timing is flexible, travel between 12 noon and 5 PM for the bigger discount.',
+        'Sunday trips over 2 km cost one slab less.',
+        'Use the [route finder](/route-planner): it shows the fare for the route you will actually take, including any separate tickets.',
+      ]
+    },
   ],
   faq: [
     { q: 'What is the minimum Delhi Metro fare in 2026?', a: 'The minimum fare is ₹11 for journeys up to 2 km.' },
@@ -65,12 +69,16 @@ const tickets = {
   body: [
     { p: 'There are four common ways to pay for the Delhi Metro. They all take you through the same gates, but they cost different amounts. Here is how they compare and which one to pick.' },
     { h2: 'Quick comparison' },
-    { table: { head: ['Option', 'Best for', 'Discount'], rows: [
-      ['Token', 'A one-off trip', 'None'],
-      ['QR ticket (app, WhatsApp, machines)', 'Occasional trips without queueing', 'None on the fare table'],
-      ['DMRC smart card', 'Regular travel', '10% always, 20% off-peak'],
-      ['NCMC (bank) card', 'Regular travel with one card for metro and shopping', 'Same as smart card on DMRC'],
-    ] } },
+    {
+      table: {
+        head: ['Option', 'Best for', 'Discount'], rows: [
+          ['Token', 'A one-off trip', 'None'],
+          ['QR ticket (app, WhatsApp, machines)', 'Occasional trips without queueing', 'None on the fare table'],
+          ['DMRC smart card', 'Regular travel', '10% always, 20% off-peak'],
+          ['NCMC (bank) card', 'Regular travel with one card for metro and shopping', 'Same as smart card on DMRC'],
+        ]
+      }
+    },
     { h2: 'Token' },
     { p: 'Tokens are sold at ticket counters and vending machines for a single journey. You tap it at entry and drop it into the exit gate. Simple, but you pay the full fare and may have to queue.' },
     { h2: 'QR tickets' },
@@ -156,12 +164,14 @@ const interchangeGuide = {
     { h2: 'Walkway connections' },
     { p: `Some changes need a short walk between two stations: ${sl('noida-sector-52')} (Blue Line) to ${sl('noida-sector-51')} (Aqua Line) is the most used. The route finder shows these walks and how long they take.` },
     { h2: 'Tips for changing lines' },
-    { ul: [
-      'Follow the overhead signs in the colour of the line you are changing to.',
-      'Check the platform for your direction before you go down to it; the route finder gives the platform number.',
-      'At busy interchanges (Rajiv Chowk, Kashmere Gate) allow 4–6 minutes in peak hours.',
-      'Choose "Fewest changes" in the route finder if you are carrying luggage: it avoids extra interchanges even if the ride is a little longer.',
-    ] },
+    {
+      ul: [
+        'Follow the overhead signs in the colour of the line you are changing to.',
+        'Check the platform for your direction before you go down to it; the route finder gives the platform number.',
+        'At busy interchanges (Rajiv Chowk, Kashmere Gate) allow 4–6 minutes in peak hours.',
+        'Choose "Fewest changes" in the route finder if you are carrying luggage: it avoids extra interchanges even if the ride is a little longer.',
+      ]
+    },
   ],
   faq: [
     { q: 'Which is the biggest interchange station in Delhi Metro?', a: 'Kashmere Gate links three lines (Red, Yellow and Violet). Rajiv Chowk (Yellow and Blue) is the busiest.' },
@@ -223,12 +233,14 @@ const tourist = {
     { h2: 'Nearest metro station for each attraction' },
     { table: { head: ['Place', 'Nearest station', 'Line', 'Tip'], rows: TOURIST_PLACES.map(([place, id, tip, page]) => [page ? `[${place}](${page})` : place, sl(id), linesOf(id), tip]) } },
     { h2: 'A one-day metro plan' },
-    { ol: [
-      `Morning in Old Delhi: Red Fort (${sl('lal-qila')}), Jama Masjid and Chandni Chowk.`,
-      `Lunch in Connaught Place (${sl('rajiv-chowk')}).`,
-      `Afternoon at India Gate and Kartavya Path from ${sl('central-secretariat')}.`,
-      `Evening at Qutub Minar (${sl('qutab-minar')}) or Dilli Haat (${sl('dilli-haat-ina')}).`,
-    ] },
+    {
+      ol: [
+        `Morning in Old Delhi: Red Fort (${sl('lal-qila')}), Jama Masjid and Chandni Chowk.`,
+        `Lunch in Connaught Place (${sl('rajiv-chowk')}).`,
+        `Afternoon at India Gate and Kartavya Path from ${sl('central-secretariat')}.`,
+        `Evening at Qutub Minar (${sl('qutab-minar')}) or Dilli Haat (${sl('dilli-haat-ina')}).`,
+      ]
+    },
     { h2: 'Routes between the sights' },
     { routes: [['lal-qila', 'rajiv-chowk'], ['rajiv-chowk', 'central-secretariat'], ['central-secretariat', 'qutab-minar'], ['new-delhi', 'akshardham']] },
     { note: 'For a day of sightseeing a smart card is cheaper than buying tokens for each trip. See [smart card vs token](/blogs/delhi-metro-smart-card-vs-token-vs-qr-ticket).' },
