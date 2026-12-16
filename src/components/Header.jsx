@@ -307,6 +307,7 @@ const Header = () => {
               <button
                 onClick={() => setIsMenuOpen(false)}
                 className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                aria-label="Close menu"
               >
                 <X className="h-5 w-5 text-gray-600" />
               </button>

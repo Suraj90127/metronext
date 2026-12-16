@@ -29,9 +29,9 @@ import {
 } from 'lucide-react';
 
 // Import images (use public folder path in Next.js)
-const redfort2 = "/assets/redfort2.jpg";
-const redfort3 = "/assets/redfort3.jpg";
-const redfort4 = "/assets/redfort4.webp";
+const redfort2 = "/assets/opt/redfort2.webp";
+const redfort3 = "/assets/opt/redfort3.webp";
+const redfort4 = "/assets/opt/redfort4.webp";
 
 const RedFortClient = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -239,7 +239,7 @@ const RedFortClient = () => {
                       selectedImage === idx ? 'ring-2 ring-blue-600' : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`View ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

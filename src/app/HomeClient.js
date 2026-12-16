@@ -147,28 +147,28 @@ const HomeClient = () => {
       station: 'Kalkaji Mandir',
       line: 'Magenta Line',
       time: '12 min',
-      image: '/assets/Lotus.webp'
+      image: '/assets/opt/Lotus.webp'
     },
     {
       name: 'Qutub Minar',
       station: 'Qutub Minar',
       line: 'Yellow Line',
       time: '25 min',
-      image: '/assets/Qutb-Minar.jpg'
+      image: '/assets/opt/Qutb-Minar.webp'
     },
     {
       name: 'India Gate',
       station: 'Central Secretariat',
       line: 'Yellow Line',
       time: '5 min',
-      image: '/assets/indiaget.jpg'
+      image: '/assets/opt/indiaget.webp'
     },
     {
       name: 'Red Fort',
       station: 'Chandni Chowk',
       line: 'Yellow Line',
       time: '15 min',
-      image: '/assets/redfort.jpg'
+      image: '/assets/opt/redfort.webp'
     }
   ];
 
@@ -368,6 +368,10 @@ const HomeClient = () => {
                   <img
                     src={attraction.image}
                     alt={attraction.name}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">

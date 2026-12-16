@@ -36,10 +36,10 @@ import {
 } from 'lucide-react';
 
 // Import images from public folder
-const india1 = "/assets/indiaget.jpg";
-const india2 = "/assets/india2.jpeg";
-const india3 = "/assets/india3.webp";
-const india4 = "/assets/india4.jpg";
+const india1 = "/assets/opt/indiaget.webp";
+const india2 = "/assets/opt/india2.webp";
+const india3 = "/assets/opt/india3.webp";
+const india4 = "/assets/opt/india4.webp";
 
 const IndiaGateClient = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -231,7 +231,7 @@ const IndiaGateClient = () => {
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`View ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -701,7 +701,7 @@ const IndiaGateClient = () => {
                 <div className="col-span-2 grid grid-cols-2 gap-4">
                   {placeData.images.map((img, idx) => (
                     <div key={idx} className="relative rounded-xl overflow-hidden h-48 group">
-                      <img src={img} alt={`India Gate ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                      <img src={img} alt={`India Gate ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
                   ))}

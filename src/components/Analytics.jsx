@@ -1,13 +1,13 @@
 import Script from 'next/script';
 import { GA_ID } from '../lib/analytics';
 
-/** GA4 tag. Loads after the page is interactive so it does not slow down the first paint. */
+/** GA4 tag. Loads once the browser is idle after page load, so it does not compete with the page itself. */
 export default function Analytics() {
   if (!GA_ID) return null;
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      <Script id="ga4-init" strategy="afterInteractive">
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+      <Script id="ga4-init" strategy="lazyOnload">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());

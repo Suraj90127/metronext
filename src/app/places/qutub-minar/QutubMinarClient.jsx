@@ -33,10 +33,10 @@ import {
 } from 'lucide-react';
 
 // Images from public folder
-const qutub1 = "/assets/qutub-minar-1.jpeg";
-const qutub2 = "/assets/qutub-minar-2.jpg";
-const qutub3 = "/assets/qutub-minar-3.avif";
-// const qutub4 = "/assets/qutub-minar-4.jpg";
+const qutub1 = "/assets/opt/qutub-minar-1.webp";
+const qutub2 = "/assets/opt/qutub-minar-2.webp";
+const qutub3 = "/assets/opt/qutub-minar-3.webp";
+// const qutub4 = "/assets/opt/qutub-minar-4.webp";
 
 const QutubMinarClient = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -248,7 +248,7 @@ const QutubMinarClient = () => {
                         : 'opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`View ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
