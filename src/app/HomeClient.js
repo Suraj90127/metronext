@@ -37,7 +37,12 @@ const HomeClient = () => {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setShowFab(window.scrollY > 600);
+    const onScroll = () => {
+      // Hide while a route result is on screen: its own share bar sits at the bottom there.
+      const r = document.getElementById('journey-result')?.getBoundingClientRect();
+      const resultOnScreen = r && r.top < window.innerHeight && r.bottom > 0;
+      setShowFab(window.scrollY > 600 && !resultOnScreen);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

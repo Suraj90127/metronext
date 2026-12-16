@@ -227,3 +227,6 @@ body {
 .anim-pop { animation: popIn 0.3s ease-out both; }
 .anim-fade { animation: fadeIn 0.2s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .anim-fade-up, .anim-pop, .anim-fade { animation: none; } }
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.anim-sheet { animation: sheetUp 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .anim-sheet { animation: none; } }

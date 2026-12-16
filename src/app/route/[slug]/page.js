@@ -34,12 +34,14 @@ export function generateMetadata({ params }) {
   const title = `${r.from.name} to ${r.to.name} Metro Route, Fare & Time`;
   const description = `${r.from.name} to ${r.to.name} by Delhi Metro: ${lines}; ${route.stationsCount} stations, ${route.interchanges} ${route.interchanges === 1 ? 'interchange' : 'interchanges'}, about ${route.totalMinutes} min${route.fare.token ? `, fare ₹${route.fare.token}` : ''}. Platform, direction and every stop.`;
   const url = `${SITE_URL}/route/${routeSlug(r.from.id, r.to.id)}`;
+  const tag = `${route.totalMinutes} min · ${route.interchanges ? `${route.interchanges} ${route.interchanges === 1 ? 'change' : 'changes'}` : 'no change'}${route.fare.token ? ` · Rs ${route.fare.token}` : ''}`; // OG font has no ₹ glyph
+  const image = `/og-image.png?title=${encodeURIComponent(`${r.from.name} → ${r.to.name}`)}&tag=${encodeURIComponent(tag)}`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'article', images: ['/og-image.png'] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
+    openGraph: { title, description, url, type: 'article', images: [image] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
 

@@ -1,10 +1,12 @@
 'use client';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpDown, CircleDot, Clock3, History, MapPin, Search, Share2 } from 'lucide-react';
+import { ArrowUpDown, CircleDot, Clock3, History, MapPin, MessageCircle, Search, Share2, Users, X } from 'lucide-react';
 import StationPicker from './StationPicker';
 import { trackEvent } from '../../lib/analytics';
 import JourneyResult from './JourneyResult';
+import ShareSheet from './ShareSheet';
+import { routeOption, shareLink, shareMessage, whatsappUrl } from '../../lib/shareRoute';
 import { getStation } from '../../lib/metro/network';
 import { planJourney } from '../../lib/metro/router';
 import { dayPeriod, formatClock, isOffPeakDiscount, isPeak, isSundayFareDay, istParts } from '../../lib/metro/time';
@@ -59,6 +61,9 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
   const [nowParts, setNowParts] = useState(null);
   const [recent, setRecent] = useState([]);
   const [liveTimes, setLiveTimes] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [sharedWithYou, setSharedWithYou] = useState(false);
+  const [origin, setOrigin] = useState('');
 
   useEffect(() => {
     setNowParts(istParts());
@@ -85,9 +90,22 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
     return res;
   }, [when, customTime]);
 
-  // Re-plan server-rendered routes for the visitor's current time.
+  // Re-plan server-rendered routes for the visitor's current time. A shared link
+  // (?shared=1&via=fewest) reopens the exact option the sender picked.
   useEffect(() => {
-    if (initialResult && from && to) run(from, to, { silent: true });
+    setOrigin(window.location.origin);
+    const q = new URLSearchParams(window.location.search);
+    if (initialResult && from && to) {
+      const res = run(from, to, { silent: true });
+      if (res && q.get('via') === 'fewest') {
+        const i = res.routes.findIndex(r => r.modes.includes('fewest-changes'));
+        if (i >= 0) setRouteIndex(i);
+      }
+      if (q.get('shared') === '1') {
+        setSharedWithYou(true);
+        trackEvent('shared_route_open', { route: `${from.id}-to-${to.id}` });
+      }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -104,16 +122,18 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
 
   const routeUrl = useMemo(() => (result ? `/route/${result.from.id}-to-${result.to.id}` : null), [result]);
 
-  const share = async () => {
-    if (!routeUrl) return;
-    const url = `${window.location.origin}${routeUrl}`;
-    const title = `${result.from.name} to ${result.to.name} metro route`;
-    try {
-      trackEvent('share_route', { route: `${result.from.id}-to-${result.to.id}`, method: navigator.share ? 'native' : 'copy_link' });
-      if (navigator.share) await navigator.share({ title, url });
-      else { await navigator.clipboard.writeText(url); setError('Link copied.'); }
-    } catch { /* user cancelled */ }
-  };
+  const selectedRoute = result?.routes[routeIndex] ?? result?.routes[0];
+  const share = useMemo(() => {
+    if (!result || !selectedRoute) return null;
+    const link = shareLink(origin || 'https://mydelhimetro.in', result, selectedRoute);
+    return { link, message: shareMessage(result, selectedRoute, link), title: `${result.from.name} to ${result.to.name} metro route` };
+  }, [result, selectedRoute, origin]);
+
+  const onShared = useCallback(method => {
+    if (!result || !selectedRoute) return;
+    trackEvent('share_route', { route: `${result.from.id}-to-${result.to.id}`, option: routeOption(selectedRoute), method });
+  }, [result, selectedRoute]);
+  const closeShare = useCallback(() => setShareOpen(false), []);
 
   return (
     <div className="space-y-5">
@@ -171,8 +191,8 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
             <h2 className="text-lg font-bold text-slate-900 md:text-xl">{result.from.name} → {result.to.name}</h2>
             <div className="flex items-center gap-2">
               {routeUrl && <Link href={routeUrl} className="text-sm font-medium text-blue-700 hover:underline">Route page</Link>}
-              <button type="button" onClick={share} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
-                <Share2 className="h-4 w-4" aria-hidden="true" />Share
+              <button type="button" onClick={() => setShareOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm shadow-green-600/30 hover:bg-[#1ebe5b]">
+                <Share2 className="h-4 w-4" aria-hidden="true" />Share route
               </button>
             </div>
           </div>
@@ -187,9 +207,35 @@ export default function JourneyPlanner({ initialFrom = null, initialTo = null, i
               ))}
             </div>
           )}
+          {sharedWithYou && (
+            <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">
+              <Users className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <p className="flex-1"><strong>This route was shared with you.</strong> Follow the steps below — board at the platform shown, and change trains where it says <strong>“Change here”</strong>.</p>
+              <button type="button" onClick={() => setSharedWithYou(false)} className="-m-1 rounded-full p-1 text-emerald-700 hover:bg-emerald-100" aria-label="Dismiss">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
           <JourneyResult result={result} routeIndex={routeIndex} showTimes={liveTimes} />
+          {share && (
+            // Sticks to the bottom of the screen while the route is on screen, so sharing is always one tap away.
+            <div className="sticky z-30" style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+              <div className="flex items-center gap-2 rounded-2xl bg-white/95 p-2 shadow-xl shadow-slate-900/10 ring-1 ring-slate-200 backdrop-blur">
+                <a href={whatsappUrl(share.message)} target="_blank" rel="noopener noreferrer" onClick={() => onShared('whatsapp')}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-3 font-semibold text-white hover:bg-[#1ebe5b]">
+                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span><span className="sm:hidden">Share on WhatsApp</span><span className="hidden sm:inline">Share this route on WhatsApp</span></span>
+                </a>
+                <button type="button" onClick={() => setShareOpen(true)} className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50" aria-label="More ways to share">
+                  <Share2 className="h-5 w-5" aria-hidden="true" />
+                  <span className="text-[10px] font-medium leading-none mt-0.5">More</span>
+                </button>
+              </div>
+            </div>
+          )}
         </section>
       )}
+      {share && <ShareSheet open={shareOpen} onClose={closeShare} title={share.title} message={share.message} link={share.link} onShared={onShared} />}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { planJourney } from '../src/lib/metro/router.js';
 import { dmrcTokenFare, smartCardFare } from '../src/lib/metro/fare.js';
 import { istParts, isSundayFareDay, isPeak, isOffPeakDiscount } from '../src/lib/metro/time.js';
 import { parseRouteSlug, routeSlug } from '../src/lib/seo.js';
+import { shareLink, shareMessage, whatsappUrl } from '../src/lib/shareRoute.js';
 
 const WEEKDAY_10AM = new Date('2026-12-02T04:30:00Z'); // Wednesday 10:00 IST
 const plan = (a, b) => {
@@ -261,4 +262,29 @@ test('blog: every line has a guide, slugs are unique and internal links resolve'
     assert.ok(p.title.length <= 90 && p.description.length <= 200, p.slug);
     assert.ok(p.faq?.length, `${p.slug} has no FAQ`);
   }
+});
+
+test('share: message lists every ride and change, and the link reopens the same option', () => {
+  const r = plan('noida-city-centre', 'millennium-city-centre-gurugram');
+  for (const route of r.routes) {
+    const link = shareLink('https://mydelhimetro.in', r, route);
+    const msg = shareMessage(r, route, link);
+    const rides = route.legs.filter(l => l.type === 'ride');
+    for (const leg of rides) {
+      assert.ok(msg.includes(`*${leg.lineName.toUpperCase()}*`), leg.lineName);
+      assert.ok(msg.includes(`Board at *${leg.from}*`) && msg.includes(`Get off at *${leg.to}*`), leg.from);
+    }
+    assert.equal((msg.match(/\*STEP \d+\*/g) || []).length, rides.length);
+    assert.equal((msg.match(/🔄/g) || []).length, route.legs.filter(l => l.type === 'interchange').length);
+    assert.ok(msg.includes(`\n${link}\n`));
+    assert.ok(!/undefined|null/.test(msg), msg);
+    const url = new URL(link);
+    assert.equal(url.pathname, `/route/${routeSlug(r.from.id, r.to.id)}`);
+    assert.equal(url.searchParams.get('via'), route.modes.includes('fastest') ? null : 'fewest');
+    assert.ok(parseRouteSlug(url.pathname.slice(7)));
+    assert.equal(decodeURIComponent(whatsappUrl(msg).split('?text=')[1]), msg);
+  }
+  // circular Pink Line has no terminus to quote
+  const ring = plan('majlis-park', 'mayur-vihar-i');
+  assert.ok(!/null|undefined/.test(shareMessage(ring, ring.routes[0], 'x')));
 });
