@@ -52,8 +52,14 @@ export function generateMetadata({ params }) {
   if (!r) return { title: 'Station not found', robots: { index: false } };
   const st = r.station;
   const lines = st.lines.map(l => LINES[l].name).join(', ');
-  const title = `${st.name} Metro Station – ${lines}, Platforms & Routes`;
-  const description = `${st.name} (${st.hindi}) metro station on the ${lines}${st.lines.length > 1 ? ' (interchange)' : ''}: platform for each direction, next and previous stations, interchange tips and routes with fare.`;
+  const shortLines = st.lines.map(l => LINES[l].name.replace(/ \(.*\)$/, '')).join(', ');
+  const title = `${st.name} Metro Station (${shortLines}): Platform, Next Station & Routes`;
+  // Lead with the facts people search for: which platform goes where.
+  const dirs = serviceRows(st).slice(0, 4).map(r => {
+    const where = r.circular ? `next stop ${r.next.name}` : `towards ${r.towards.join(' / ') || r.next.name}`;
+    return r.platform ? `Platform ${String(r.platform).replace('/', ' or ')} ${where}` : `${LINES[r.line].name.replace(/ \(.*\)$/, '')} ${where}`;
+  });
+  const description = `${st.name} (${st.hindi}) is on the ${lines}${st.lines.length > 1 ? ' (interchange)' : ''}. ${dirs.join('; ')}. Next stations, routes and fare from here.`;
   return { title, description, alternates: { canonical: `${SITE_URL}/station/${st.id}` }, openGraph: { title, description, url: `${SITE_URL}/station/${st.id}`, images: ['/og-image.png'] } };
 }
 

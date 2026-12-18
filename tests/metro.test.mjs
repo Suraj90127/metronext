@@ -5,7 +5,7 @@ import { SERVICES, STATIONS, STATION_LIST, LINES, getStation, searchStations } f
 import { planJourney } from '../src/lib/metro/router.js';
 import { dmrcTokenFare, smartCardFare } from '../src/lib/metro/fare.js';
 import { istParts, isSundayFareDay, isPeak, isOffPeakDiscount } from '../src/lib/metro/time.js';
-import { parseRouteSlug, routeSlug } from '../src/lib/seo.js';
+import { parseRouteSlug, routeSlug, planReference, popularPairs, routeMetaTitle, routeMetaDescription } from '../src/lib/seo.js';
 import { shareLink, shareMessage, whatsappUrl } from '../src/lib/shareRoute.js';
 
 const WEEKDAY_10AM = new Date('2026-12-02T04:30:00Z'); // Wednesday 10:00 IST
@@ -287,4 +287,16 @@ test('share: message lists every ride and change, and the link reopens the same 
   // circular Pink Line has no terminus to quote
   const ring = plan('majlis-park', 'mayur-vihar-i');
   assert.ok(!/null|undefined/.test(shareMessage(ring, ring.routes[0], 'x')));
+});
+
+test('seo: route titles and descriptions carry the answer and never leak undefined', () => {
+  for (const [a, b] of popularPairs(400)) {
+    const r = planReference(a, b);
+    assert.ok(r.ok, `${a}->${b}`);
+    const t = routeMetaTitle(r), d = routeMetaDescription(r);
+    assert.ok(t.startsWith(`${r.from.name} to ${r.to.name} Metro Route: `), t);
+    assert.ok(/\d+ Min/.test(t), t);
+    assert.ok(d.includes(`get off at ${r.to.name}`), d);
+    assert.ok(!/undefined|null|NaN/.test(t + d), t + d);
+  }
 });

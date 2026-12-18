@@ -194,11 +194,11 @@ const Header = () => {
                 <div className="flex items-cente space-x-3 -mt-1">
                   <div className="flex items-center">
                     <div className="relative mr-1.5">
-                      <div className="h-2 w-2 bg-gradient-to-r from-red-400 to-red-500 rounded-full animate-pulse"></div>
+                      <div className="h-2 w-2 bg-emerald-500 rounded-full"></div>
                       {/* <div className="absolute inset-0 h-2 w-2 bg-green-400 rounded-full animate-ping opacity-75"></div> */}
                     </div>
-                    <span className="text-[10px]  bg-gradient-to-r from-red-400 to-red-500 bg-clip-text text-transparent">
-                      Live Tracking
+                    <span className="text-[10px] text-slate-500">
+                      Route · Platform · Fare
                     </span>
                   </div>
                 </div>

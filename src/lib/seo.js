@@ -33,6 +33,35 @@ export function describeRoute(result, route = result.routes[0]) {
   return `From ${result.from.name}, ${first}. The journey covers ${route.stationsCount} stations ${changes} and takes about ${route.totalMinutes} minutes.${fare}`;
 }
 
+const shortLine = name => name.replace(/ \(.*\)$/, '');
+const platformOf = p => p.replace('/', ' or ');
+
+/** Search-result title for a route: the answer (time, changes, fare) is in the title itself. */
+export function routeMetaTitle(result, route = result.routes[0]) {
+  const changes = route.interchanges === 0 ? 'No Change' : `${route.interchanges} ${route.interchanges === 1 ? 'Change' : 'Changes'}`;
+  const fare = route.fare.token ? `, ₹${route.fare.token}` : '';
+  return `${result.from.name} to ${result.to.name} Metro Route: ${route.totalMinutes} Min, ${changes}${fare}`;
+}
+
+/** Search-result description: the steps in one line, then stations, time and fare. */
+export function routeMetaDescription(result, route = result.routes[0]) {
+  const parts = [];
+  let first = true;
+  for (const l of route.legs) {
+    if (l.type === 'ride') {
+      const plat = l.boardPlatform ? ` (Platform ${platformOf(l.boardPlatform)})` : '';
+      parts.push(first ? `${shortLine(l.lineName)}${plat} from ${l.from}` : `${shortLine(l.lineName)}${plat}`);
+      first = false;
+    } else if (l.type === 'interchange') parts.push(`change at ${l.at}`);
+    else if (l.type === 'walk') parts.push(`walk to ${l.to}`);
+  }
+  const own = (route.fare.parts || []).filter(p => p.token == null).map(p => p.label).join(' and ');
+  const fare = route.fare.token
+    ? ` Fare ₹${route.fare.token} (smart card ₹${rupees(route.fare.smartCard)})${own ? ` + ${own} ticket` : ''}.`
+    : ` Needs a ${own || 'separate'} ticket.`;
+  return `Take the ${parts.join(' → ')} and get off at ${result.to.name}. ${route.stationsCount} stations, about ${route.totalMinutes} min.${fare} Every stop and platform inside.`;
+}
+
 /** Busy stations used for internal links, static generation and the sitemap. */
 export const POPULAR_STATION_IDS = [
   'rajiv-chowk', 'kashmere-gate', 'new-delhi', 'central-secretariat', 'hauz-khas', 'botanical-garden', 'noida-city-centre',

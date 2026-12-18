@@ -2,8 +2,8 @@ import React from 'react';
 import Fares from '../../components/FaresPage';
 
 export const metadata = {
-  title: 'Delhi Metro Fare Calculator 2026 & Fare Chart',
-  description: 'Delhi Metro Fare Calculator 2026 – Check exact fare between any two DMRC stations instantly. Updated fare chart with token price (₹10-₹60), smart card 10% discount, weekend off-peak 20% discount rates, tourist pass costs, and distance-based fare slabs. Calculate fare for Red, Yellow, Blue, Green, Violet, Pink, Magenta, Airport Express, Grey & Aqua Lines.',
+  title: 'Delhi Metro Fare Calculator 2026: ₹11–₹64 Fare Between Any 2 Stations',
+  description: 'Delhi Metro fare is ₹11 to ₹64 by distance (revised 25 Aug 2025), one slab lower on Sundays and national holidays. Smart card saves 10%, and 20% off-peak (before 8 AM, 12–5 PM, after 9 PM). Check the fare between any two stations.',
   keywords: [
     // ============ PRIMARY FARE KEYWORDS (HIGHEST VOLUME) ============
     'Delhi Metro fare', 'Delhi Metro fare calculator', 'delhi metro fare',

@@ -107,6 +107,8 @@ export const viewport = {
   themeColor: '#2563eb',
 };
 
+const ADSENSE_CLIENT = 'ca-pub-2498552585734835';
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
@@ -114,6 +116,9 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Delhi Metro Guide" />
+        {/* Google AdSense: account meta + loader (async, so it does not block rendering) */}
+        <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
+        <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen bg-gray-50 flex flex-col justify-between">
         <StoreProvider>

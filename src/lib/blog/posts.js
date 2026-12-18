@@ -103,9 +103,9 @@ const tickets = {
 const timings = {
   slug: 'delhi-metro-timings-first-last-train',
   category: 'travel-tips',
-  title: 'Delhi Metro Timings 2026: First and Last Train on Every Line',
+  title: 'Delhi Metro Timings 2026: First Train 5:30 AM, Last Train 11:30 PM (All Lines)',
   shortTitle: 'Metro timings',
-  description: 'Delhi Metro first and last train times and peak-hour frequency for every line, including the Airport Express, Aqua Line and Rapid Metro, plus current temporary timing changes.',
+  description: 'Delhi Metro starts at about 5:30 AM and the last trains leave around 11:30 PM; Airport Express from 4:45 AM. First and last train and peak frequency for every line, plus current timing changes.',
   tags: ['Timings', 'First train', 'Last train'],
   body: [
     { p: 'Most Delhi Metro lines run from about 5:30 AM until about 11:30 PM. The table shows typical first and last departures from the terminal stations and how often trains come in peak hours. Times at stations in the middle of a line are later than at the terminals, so allow a margin for the last train.' },

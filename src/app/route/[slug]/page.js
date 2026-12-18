@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
-import { SITE_URL, describeRoute, parseRouteSlug, planReference, popularPairs, routeSlug, POPULAR_STATION_IDS } from '../../../lib/seo';
+import { SITE_URL, describeRoute, routeMetaTitle, routeMetaDescription, parseRouteSlug, planReference, popularPairs, routeSlug, POPULAR_STATION_IDS } from '../../../lib/seo';
 import { STATIONS, getStation } from '../../../lib/metro/network';
 import { rupees } from '../../../lib/metro/fare';
 
@@ -30,9 +30,8 @@ export function generateMetadata({ params }) {
   if (!r) return { title: 'Route not found', robots: { index: false } };
   const res = planReference(r.from.id, r.to.id);
   const route = res.routes[0];
-  const lines = [...new Set(route.legs.filter(l => l.type === 'ride').map(l => l.lineName))].join(', ');
-  const title = `${r.from.name} to ${r.to.name} Metro Route, Fare & Time`;
-  const description = `${r.from.name} to ${r.to.name} by Delhi Metro: ${lines}; ${route.stationsCount} stations, ${route.interchanges} ${route.interchanges === 1 ? 'interchange' : 'interchanges'}, about ${route.totalMinutes} min${route.fare.token ? `, fare ₹${route.fare.token}` : ''}. Platform, direction and every stop.`;
+  const title = routeMetaTitle(res, route);
+  const description = routeMetaDescription(res, route);
   const url = `${SITE_URL}/route/${routeSlug(r.from.id, r.to.id)}`;
   const tag = `${route.totalMinutes} min · ${route.interchanges ? `${route.interchanges} ${route.interchanges === 1 ? 'change' : 'changes'}` : 'no change'}${route.fare.token ? ` · Rs ${route.fare.token}` : ''}`; // OG font has no ₹ glyph
   const image = `/og-image.png?title=${encodeURIComponent(`${r.from.name} → ${r.to.name}`)}&tag=${encodeURIComponent(tag)}`;
