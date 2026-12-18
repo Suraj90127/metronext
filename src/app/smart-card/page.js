@@ -8,7 +8,7 @@ export const metadata = {
   keywords:
     'Delhi Metro smart card, Metro card recharge, Metro card online, Metro card benefits, Metro card application, Metro card balance, Metro card registration, Metro card discount, Metro card recharge online, DMRC smart card, Metro travel card, Metro card purchase, Delhi Metro card price, Smart card validity, Metro card security deposit',
   openGraph: {
-    title: 'Delhi Metro Smart Card - Benefits, Recharge & Application | DMRC',
+    title: 'Delhi Metro Smart Card - Benefits, Recharge & Application',
     description:
       'Get Delhi Metro Smart Card for 10% fare discount, fast entry, and easy recharge. Learn about benefits, card types, recharge options, and how to apply online.',
     type: 'article',
@@ -25,7 +25,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Delhi Metro Smart Card - Benefits, Recharge & Application | DMRC',
+    title: 'Delhi Metro Smart Card - Benefits, Recharge & Application',
     description:
       'Get Delhi Metro Smart Card for 10% fare discount, fast entry, and easy recharge. Learn about benefits, card types, recharge options, and how to apply online.',
     images: ['https://mydelhimetro.in/og-image.png'],

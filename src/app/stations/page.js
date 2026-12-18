@@ -9,7 +9,7 @@ export const metadata = {
   description: 'Complete list of all 300+ Delhi Metro stations with lines, routes, interchanges, zones, and real-time information. Find stations by line, zone, or search across Delhi NCR metro network.',
   keywords: 'Delhi Metro stations, DMRC stations, Delhi metro station list, metro stations Delhi NCR, Rajiv Chowk station, Kashmere Gate station, New Delhi metro station, Central Secretariat station, Delhi metro lines, metro interchanges Delhi',
   openGraph: {
-    title: 'Delhi Metro Stations - Complete List of 300+ Stations | DMRC Network',
+    title: 'Delhi Metro Stations - Complete List of 300+ Stations',
     description: 'Discover all Delhi Metro stations with line information, interchange details, zones, and real-time data. Find stations across Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange, Grey, Aqua, Rapid lines.',
     url: 'https://mydelhimetro.in/stations',
     siteName: 'Delhi Metro Guide',

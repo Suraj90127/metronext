@@ -27,7 +27,7 @@ import {
 // SEO Metadata for Next.js
 export const metadata = {
   title:
-    "Delhi Metro Network | All 12 Lines, 252 Stations, Route Planner | DMRC Guide 2025",
+    "Delhi Metro Network 2026: All 12 Lines and Stations | MyDelhi Metro",
   description:
     "Complete Delhi Metro guide with all 12 lines, 252 stations, route planner, metro map, timings, fares, interchange stations, real-time updates. Plan your journey across Delhi NCR.",
   keywords: [

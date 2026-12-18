@@ -12,10 +12,10 @@ export const metadata = {
   applicationName: 'MyDelhi Metro',
   manifest: '/manifest.webmanifest',
   title: {
-    default: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations | DMRC',
+    default: 'MyDelhi Metro – Delhi Metro Route Finder, Fare & Map 2026',
     template: '%s | MyDelhi Metro',
   },
-  description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 300+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. DMRC official lines – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
+  description: 'Delhi Metro complete guide 2026 – Plan your metro route with smart route planner, fare calculator, interactive metro map, all 300+ station details, timings, smart card recharge, nearest station finder & tourist places near Delhi Metro. Lines covered – Red, Yellow, Blue, Green, Violet, Pink, Magenta, Orange Airport Express & Grey Line.',
   keywords: [
     // Primary high-volume keywords
     'Delhi Metro', 'delhi metro', 'DMRC', 'Delhi Metro Rail Corporation',
@@ -70,7 +70,7 @@ export const metadata = {
     url: 'https://mydelhimetro.in',
     siteName: 'MyDelhi Metro - Delhi Metro Guide',
     title: 'Delhi Metro Guide 2026 | Route Planner, Fare Calculator, Map & Stations',
-    description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 300+ stations, timings, smart card info & tourist places. Plan your DMRC journey now!',
+    description: 'Complete Delhi Metro guide – Route planner, fare calculator, interactive map, 300+ stations, timings, smart card info & tourist places. Plan your metro journey now!',
     images: [
       {
         url: '/og-image.png',
@@ -83,7 +83,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Delhi Metro Guide 2026 | Route Planner, Fare & Map',
-    description: 'Plan Delhi Metro routes, check fares, explore stations & metro map. Your complete DMRC travel companion.',
+    description: 'Plan Delhi Metro routes, check fares, explore stations & metro map. Your Delhi Metro travel companion. Independent guide, not affiliated with DMRC.',
     images: ['/og-image.png'],
   },
   robots: {

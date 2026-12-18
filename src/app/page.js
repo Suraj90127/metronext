@@ -74,7 +74,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Delhi Metro Route Planner & Fare Calculator | MyDelhi Metro',
-    description: 'Find fastest Delhi Metro routes, fares, stations, map & timings. Your complete DMRC travel companion for Delhi NCR.',
+    description: 'Find fastest Delhi Metro routes, fares, stations, map & timings. Your Delhi Metro travel companion for Delhi NCR.',
     images: ['/og-image.png'],
   },
 };
