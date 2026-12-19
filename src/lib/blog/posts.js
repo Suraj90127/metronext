@@ -103,6 +103,7 @@ const tickets = {
 const timings = {
   slug: 'delhi-metro-timings-first-last-train',
   category: 'travel-tips',
+  updated: '2026-12-18',
   title: 'Delhi Metro Timings 2026: First Train 5:30 AM, Last Train 11:30 PM (All Lines)',
   shortTitle: 'Metro timings',
   description: 'Delhi Metro starts at about 5:30 AM and the last trains leave around 11:30 PM; Airport Express from 4:45 AM. First and last train and peak frequency for every line, plus current timing changes.',
@@ -325,7 +326,71 @@ const anandVihar = {
   ],
 };
 
-const HANDWRITTEN = [fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+// Seasonal: update the "this year" note as soon as DMRC publishes its 31 December advisory.
+const newYearEve = {
+  slug: 'delhi-metro-new-year-eve-31-december-timings',
+  category: 'travel-tips',
+  date: '2026-12-18',
+  updated: '2026-12-18',
+  title: "Delhi Metro on New Year's Eve 2026: 31 December Timings, Last Train & Rajiv Chowk Exit",
+  shortTitle: "New Year's Eve metro guide",
+  description: "Will Delhi Metro run late on 31 December 2026? Last train times, the Rajiv Chowk exit restriction seen every New Year's Eve, stations to use for Connaught Place and India Gate, and tips.",
+  tags: ["New Year's Eve", 'Timings', 'Rajiv Chowk', 'Connaught Place'],
+  body: [
+    { p: `On 31 December huge crowds head to Connaught Place, India Gate, Hauz Khas and Gurugram's Cyber Hub, and the metro is the easiest way to get there and back. The one place that changes every year is ${sl('rajiv-chowk')}, the station under Connaught Place.` },
+    { note: "**2026 update:** DMRC usually announces its New Year's Eve arrangements a day or two before 31 December. We will update this page as soon as the 2026 advisory is out. Until then, plan with the pattern of past years below." },
+    { h2: "What happened on past New Year's Eves" },
+    { table: {
+      head: ['Year', 'Rajiv Chowk on 31 December'],
+      rows: [
+        ['2023', 'No exit from 9 PM; entry allowed until the last train'],
+        ['2024', 'First announced: no exit from 9 PM. Revised a day later: station open, only gates 5 and 6 closed'],
+      ],
+    } },
+    { p: 'Every other station ran on the normal timetable both years.' },
+    { p: 'In short: you can usually still **board** at Rajiv Chowk late in the evening, but getting **out** there after about 9 PM may be blocked or limited to some gates. Connaught Place roads are also closed to vehicles from the evening, so do not plan on a cab drop at CP.' },
+    { h2: 'Metro timings on 31 December' },
+    { ul: [
+      'Trains normally run on the regular timetable: last trains leave the terminal stations at about 11:30 PM (see [first and last train on every line](/blogs/delhi-metro-timings-first-last-train)).',
+      'Trains do not usually run all night. If you want to see in the New Year at CP or India Gate, plan your way home by road, or leave by about 11 PM to catch the last metro.',
+      'On 1 January the first trains start at about 5:30 AM as usual.',
+      'Expect very crowded trains towards Rajiv Chowk, Mandi House and Central Secretariat from about 6 PM.',
+    ] },
+    { h2: 'Stations to use instead of Rajiv Chowk' },
+    { p: 'All of these are a 5–12 minute walk from the CP circle and avoid the Rajiv Chowk crowd:' },
+    { ul: [
+      `${sl('barakhamba-road')} (${linesOf('barakhamba-road')}): east side of CP, one stop from Rajiv Chowk.`,
+      `${sl('patel-chowk')} (${linesOf('patel-chowk')}): south side, towards Janpath and Parliament Street.`,
+      `${sl('janpath')} (${linesOf('janpath')}): south of CP, near Janpath market.`,
+      `${sl('shivaji-stadium')} (Airport Express): west side; this line needs its own ticket.`,
+    ] },
+    { route: ['noida-city-centre', 'barakhamba-road'] },
+    { route: ['millennium-city-centre-gurugram', 'patel-chowk'] },
+    { h2: 'Other New Year spots by metro' },
+    { ul: [
+      `**India Gate:** ${sl('central-secretariat')} or ${sl('khan-market')}, then walk about 20 minutes. Roads around Kartavya Path are usually closed to traffic that night.`,
+      `**Hauz Khas Village:** ${sl('hauz-khas')} (${linesOf('hauz-khas')}).`,
+      `**Cyber Hub, Gurugram:** ${sl('cyber-city')} on the ${lineLink('rapid')} (separate ticket).`,
+      `**Aerocity hotels:** ${sl('delhi-aerocity')} on the ${lineLink('airport')}.`,
+    ] },
+    { h2: 'Tips for a smooth night' },
+    { ul: [
+      'Recharge your smart card or buy a QR ticket on your phone before you leave: token queues are very long that evening.',
+      'Note your return route and the last train time before you go; use the route finder with "Later" to check it.',
+      'Agree on a meeting point outside the station in case your group gets separated.',
+      'Carry little: bag checks at busy stations take longer on 31 December.',
+    ] },
+    { note: 'Open the [route finder](/route-planner), choose "Later" and enter your return time to see whether every line on your way home is still running.' },
+  ],
+  faq: [
+    { q: 'Will Delhi Metro run all night on 31 December?', a: 'Not usually. In recent years the metro ran on its regular timetable on New Year\'s Eve, with last trains leaving the terminal stations at about 11:30 PM. Check the DMRC advisory published just before 31 December.' },
+    { q: 'Is Rajiv Chowk metro station closed on New Year\'s Eve?', a: 'In recent years DMRC has not closed it for boarding, but has restricted exits from about 9 PM to control crowds at Connaught Place. In 2024 the rule was revised so only gates 5 and 6 were closed.' },
+    { q: 'Which metro station is best for Connaught Place on New Year\'s Eve?', a: 'Barakhamba Road (Blue Line), Patel Chowk (Yellow Line) and Janpath (Violet Line) are all a short walk from CP and much less crowded than Rajiv Chowk.' },
+    { q: '31 December ko Delhi Metro kitne baje tak chalegi?', a: 'Aam taur par normal timetable chalta hai: aakhri train terminal stations se lagbhag 11:30 PM par nikalti hai. Rajiv Chowk par raat 9 baje ke baad exit band ho sakta hai, isliye Barakhamba Road ya Patel Chowk use karein.' },
+  ],
+};
+
+const HANDWRITTEN = [newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {

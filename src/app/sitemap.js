@@ -2,8 +2,11 @@ import { STATION_LIST, NETWORK_VERSION } from '../lib/metro/network';
 import { SITE_URL, popularPairs, routeSlug } from '../lib/seo';
 import { POSTS } from '../lib/blog/posts';
 
+// Bump when page templates change (titles, descriptions, content), so Google re-crawls them sooner.
+const PAGES_UPDATED = '2026-12-19';
+
 export default function sitemap() {
-  const networkDate = new Date(NETWORK_VERSION);
+  const networkDate = new Date(Math.max(new Date(NETWORK_VERSION), new Date(PAGES_UPDATED)));
   const page = (path, priority, changeFrequency = 'monthly', lastModified = networkDate) => ({ url: `${SITE_URL}${path}`, lastModified, changeFrequency, priority });
 
   const staticPages = [
@@ -13,7 +16,7 @@ export default function sitemap() {
     page('/delhi-metro-fare', 0.9, 'monthly'),
     page('/delhi-metro-map', 0.9, 'monthly'),
     page('/network', 0.8),
-    page('/blogs', 0.8, 'weekly'),
+    page('/blogs', 0.8, 'weekly', new Date(Math.max(...POSTS.map(p => new Date(p.updated))))),
     page('/smart-card', 0.6),
     page('/tourist-info', 0.6),
     page('/rajiv-chowk-metro-station', 0.7),
@@ -30,8 +33,8 @@ export default function sitemap() {
     page('/disclaimer', 0.2, 'yearly'),
   ];
 
-  const stations = STATION_LIST.map(s => page(`/station/${s.id}`, s.lines.length > 1 ? 0.8 : 0.7));
-  const routes = popularPairs().map(([a, b]) => page(`/route/${routeSlug(a, b)}`, 0.6));
+  const stations = STATION_LIST.map(s => page(`/station/${s.id}`, s.lines.length > 1 ? 0.8 : 0.7, 'weekly'));
+  const routes = popularPairs().map(([a, b]) => page(`/route/${routeSlug(a, b)}`, 0.6, 'weekly'));
 
   const posts = POSTS.map(p => page(`/blogs/${p.slug}`, 0.75, 'monthly', new Date(p.updated)));
 

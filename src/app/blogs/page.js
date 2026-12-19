@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 const ICONS = { 'route-guides': Route, 'metro-lines': TrainFront, 'fares-tickets': Ticket, 'travel-tips': Clock3, 'tourist-guide': Landmark };
-const FEATURED = ['delhi-metro-fare-chart-2026', 'pink-line-ring-delhi-metro-2026', 'new-delhi-railway-station-to-airport-by-metro'];
+const FEATURED = ['delhi-metro-new-year-eve-31-december-timings', 'delhi-metro-fare-chart-2026', 'pink-line-ring-delhi-metro-2026', 'new-delhi-railway-station-to-airport-by-metro'];
 
 function PostCard({ post, large = false }) {
   const Icon = ICONS[post.category] || Map;

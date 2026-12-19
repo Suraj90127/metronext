@@ -125,7 +125,7 @@ export default function BlogBody({ blocks }) {
         if (b.note) return <p key={i} className="my-5 flex gap-2.5 rounded-xl border border-blue-100 bg-blue-50 p-4 text-[15px] text-blue-950"><Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" /><span><Inline text={b.note} /></span></p>;
         if (b.table) return (
           <div key={i} className="my-5 overflow-x-auto rounded-2xl border border-slate-200">
-            <table className="w-full min-w-[28rem] text-left text-sm">
+            <table className={`w-full text-left text-sm ${b.table.head.length > 2 ? 'min-w-[28rem]' : ''}`}>
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>{b.table.head.map(h => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr></thead>
               <tbody className="divide-y divide-slate-100 bg-white">
                 {b.table.rows.map((row, j) => <tr key={j}>{row.map((c, k) => <td key={k} className="px-3 py-2.5 align-top"><Inline text={String(c)} /></td>)}</tr>)}
