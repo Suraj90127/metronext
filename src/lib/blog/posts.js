@@ -390,7 +390,75 @@ const newYearEve = {
   ],
 };
 
-const HANDWRITTEN = [newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+const aiims = {
+  slug: 'aiims-safdarjung-hospital-metro-station-guide',
+  category: 'route-guides',
+  date: '2026-12-21',
+  updated: '2026-12-21',
+  title: 'AIIMS & Safdarjung Hospital by Metro: Nearest Station, Platform & Routes (2026)',
+  shortTitle: 'AIIMS & Safdarjung by metro',
+  description: 'AIIMS metro station (Yellow Line) serves both AIIMS and Safdarjung Hospital. Platform, time and fare from New Delhi station (under 20 min, ₹32), Nizamuddin, Anand Vihar, Noida and Gurugram.',
+  tags: ['AIIMS', 'Safdarjung Hospital', 'Yellow Line', 'Hospital'],
+  body: [
+    { p: `The nearest metro station to AIIMS Delhi and Safdarjung Hospital is ${sl('aiims')} on the ${lineLink('yellow')}. The station is on Aurobindo Marg, right between the two hospitals: AIIMS is on one side of the road and Safdarjung Hospital on the other, each a few minutes' walk from the exits. Follow the signboards inside the station for the hospital you need.` },
+    { note: '**Quick answer:** Get off at **AIIMS** on the Yellow Line. From New Delhi Railway Station it is a direct train, under 20 minutes and ₹32. From Hazrat Nizamuddin, take the Pink Line to Dilli Haat - INA and change to the Yellow Line for one stop.' },
+    { h2: 'Which platform at AIIMS station' },
+    { table: {
+      head: ['Coming from', 'Get off at AIIMS on'],
+      rows: [
+        ['New Delhi, Rajiv Chowk, Kashmere Gate, INA (north side)', `Platform ${st('aiims').platforms.yellow['+']} (train towards Millennium City Centre Gurugram)`],
+        ['Gurugram, Hauz Khas, Green Park (south side)', `Platform ${st('aiims').platforms.yellow['-']} (train towards Samaypur Badli)`],
+      ],
+    } },
+    { p: `The stations on either side are ${sl('dilli-haat-ina')} (north, interchange with the ${lineLink('pink')}) and ${sl('green-park')} (south). ${sl('hauz-khas')}, two stops south, is the interchange with the ${lineLink('magenta')}.` },
+    { h2: 'From New Delhi Railway Station' },
+    { route: ['new-delhi', 'aiims'] },
+    { p: 'Many patients arrive by train. Follow the Metro signs from the railway platforms to the Yellow Line station and take a train towards Millennium City Centre Gurugram. No change is needed.' },
+    { h2: 'From Hazrat Nizamuddin Railway Station' },
+    { route: ['sarai-kale-khan-nizamuddin', 'aiims'] },
+    { p: `The metro station next to Hazrat Nizamuddin railway station is ${sl('sarai-kale-khan-nizamuddin')} on the Pink Line. Change at Dilli Haat - INA, where the Pink and Yellow Line platforms are linked inside the station.` },
+    { h2: 'From bus terminals and other cities' },
+    { routes: [['anand-vihar', 'aiims'], ['kashmere-gate', 'aiims'], ['noida-city-centre', 'aiims'], ['millennium-city-centre-gurugram', 'aiims'], ['botanical-garden', 'aiims'], ['vaishali', 'aiims']] },
+    { ul: [
+      `**Anand Vihar ISBT / railway terminal:** Blue Line to ${sl('rajiv-chowk')}, then Yellow Line to AIIMS.`,
+      `**Kashmere Gate ISBT:** direct on the Yellow Line, no change.`,
+      `**Noida and Ghaziabad (Vaishali):** Blue Line to Rajiv Chowk, then the Yellow Line.`,
+      `**Gurugram:** direct on the Yellow Line from ${sl('millennium-city-centre-gurugram')}, no change (about 40 minutes).`,
+      `**Faridabad and Ballabgarh:** Violet Line to ${sl('kalkaji-mandir')}, Magenta Line to ${sl('hauz-khas')}, then the Yellow Line two stops north to AIIMS. Check your exact route in the [route finder](/route-planner).`,
+    ] },
+    { h2: 'Safdarjung Hospital, Safdarjung Tomb and Safdarjung Enclave' },
+    { p: 'Three different places share the name, and they are not at the same station:' },
+    { ul: [
+      `**Safdarjung Hospital:** ${sl('aiims')} (Yellow Line), opposite AIIMS.`,
+      `**Safdarjung Tomb:** ${sl('jor-bagh')} (Yellow Line), one stop north of Dilli Haat - INA.`,
+      `**Safdarjung Enclave:** a residential area; ${sl('green-park')} and ${sl('bhikaji-cama-place')} (Pink Line) are the closest, then a short auto ride.`,
+    ] },
+    { h2: 'Metro timings for hospital visits' },
+    { ul: [
+      'The Yellow Line runs from about 5:30 AM to 11:30 PM (see [first and last train on every line](/blogs/delhi-metro-timings-first-last-train)). Trains come every 2–3 minutes at peak time.',
+      'OPD queues start early, so many visitors take the first trains. Trains towards Gurugram are lightly crowded before 7:30 AM and get very crowded from about 8:30 AM.',
+      'Coming back after 9 PM? Check the last train for your line in the [route finder](/route-planner) with "Later" before you leave the hospital.',
+    ] },
+    { h2: 'Tips for patients and attendants' },
+    { ul: [
+      'Use the lifts instead of the stairs or escalators if you are with a patient. Staff at the customer care counter can help passengers who need assistance.',
+      'The first coach in the direction of travel is reserved for women, and seats in every coach are reserved for elderly and differently-abled passengers.',
+      'A smart card or QR ticket saves time at the busy ticket counters, and a smart card gives 10–20% off. If you will visit for several days, a smart card is worth it.',
+      'Carry only what you need: medical files and small bags are fine, but large luggage slows the security check.',
+      'Save your return route before you go in, so a tired attendant does not have to work it out late at night.',
+    ] },
+    { note: 'Share the route with family on WhatsApp: open your route in the [route finder](/route-planner) and tap **Share route**. They get the line, platform and every change in one message.' },
+  ],
+  faq: [
+    { q: 'Which metro station is nearest to AIIMS Delhi?', a: 'AIIMS metro station on the Yellow Line. It is on Aurobindo Marg next to the AIIMS campus, a few minutes\' walk from the main gate.' },
+    { q: 'Which metro station is nearest to Safdarjung Hospital?', a: 'Also AIIMS metro station on the Yellow Line. Safdarjung Hospital is directly opposite AIIMS across Aurobindo Marg. Do not confuse it with Safdarjung Tomb, which is near Jor Bagh station.' },
+    { q: 'How do I go from New Delhi Railway Station to AIIMS by metro?', a: 'Take the Yellow Line towards Millennium City Centre Gurugram from New Delhi station and get off at AIIMS. It is a direct train of 8 stops, under 20 minutes, and the token fare is ₹32.' },
+    { q: 'How do I go from Hazrat Nizamuddin to AIIMS by metro?', a: 'Board the Pink Line at Sarai Kale Khan - Nizamuddin, get off at Dilli Haat - INA and change to the Yellow Line towards Gurugram for one stop to AIIMS. It takes about 25 minutes and costs ₹32.' },
+    { q: 'AIIMS metro station kis line par hai?', a: 'AIIMS metro station Yellow Line par hai (Samaypur Badli se Millennium City Centre Gurugram). New Delhi Railway Station se seedhi train hai, koi change nahi, 20 minute se kam aur ₹32 kiraya.' },
+  ],
+};
+
+const HANDWRITTEN = [aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {
