@@ -20,8 +20,9 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 
 ## 1. ROZ (Daily) – 15–30 min
 
-- [ ] **1. Search Console (2 min)** – Performance → 24 hours. Clicks / Impressions note karo (neeche tracker me).
+- [ ] **1. Search Console (2 min)** – Claude ko bolo: **"npm run gsc chalao aur aaj ka haal batao"** (data apne aap aata hai, export ki zarurat nahi). Ya khud: Performance → 24 hours.
   Koi laal error (Pages → "Server error", "Not found") badha ho to Claude ko batao.
+  Login 7 din me expire ho ("invalid_grant" error) to: `npm run gsc -- --login` (30 sec).
 - [ ] **2. Content (10–15 min)** – Calendar (section 4) ke hisab se:
   - **Somvaar & Guruvaar:** naya article.
   - **Baaki din:** ek purana article update (naya FAQ, taaza tareekh, naya route card).
@@ -39,15 +40,15 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 > SEO-PLAYBOOK.md ka content calendar dekho. Aaj ka article likho src/lib/blog/posts.js ke format me (FAQ ke saath, route cards ke saath, facts sirf data ya bharosemand source se). Build + test chalao, phone par screenshot check karo.
 
 **Claude prompt (purana article update):**
-> gsc/ folder ke latest export me jis blog ki impressions sabse zyada aur CTR sabse kam hai, uska title/description aur content behtar karo. `updated` tareekh aaj ki karo.
+> `npm run gsc` chala kar jis blog ki impressions sabse zyada aur CTR sabse kam hai, uska title/description aur content behtar karo. `updated` tareekh aaj ki karo.
 
 ---
 
 ## 2. HAR HAFTE (Somvaar) – 30 min
 
-- [ ] **Search Console export** → Performance → 7 days → EXPORT (CSV) + Pages report → `gsc/` folder me rakho.
+- [ ] **Search Console analysis** – data `npm run gsc` se apne aap aata hai (`gsc/api/<date>/` me CSV). Sirf **Pages (indexing) report** ka export haath se `gsc/` me daalna hai (API me nahi milta).
   **Claude prompt:**
-  > gsc/ me naya export hai. Pichhle hafte se compare karo. (1) jin pages ki impressions zyada par CTR < 1% hai unke title/description theek karo, (2) jo queries position 8–20 par hain unke liye content badhao ya naya article suggest karo, (3) 404 / not-indexed URLs theek karo.
+  > `npm run gsc` chalao aur gsc/api ke pichhle hafte ke data se compare karo. (1) jin pages ki impressions zyada par CTR < 1% hai unke title/description theek karo, (2) jo queries position 8–20 par hain unke liye content badhao ya naya article suggest karo, (3) 404 / not-indexed URLs theek karo.
 - [ ] **Bing Webmaster** – Search Performance + URL Inspection (ek-do pages). Koi error?
 - [ ] **PageSpeed** – pagespeed.web.dev par home (mobile). 90 se neeche gaya to Claude ko report do.
 - [ ] **Agle hafte ke 2 article topic** tay karo (section 4 se).

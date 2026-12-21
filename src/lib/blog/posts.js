@@ -103,7 +103,7 @@ const tickets = {
 const timings = {
   slug: 'delhi-metro-timings-first-last-train',
   category: 'travel-tips',
-  updated: '2026-12-18',
+  updated: '2026-12-21',
   title: 'Delhi Metro Timings 2026: First Train 5:30 AM, Last Train 11:30 PM (All Lines)',
   shortTitle: 'Metro timings',
   description: 'Delhi Metro starts at about 5:30 AM and the last trains leave around 11:30 PM; Airport Express from 4:45 AM. First and last train and peak frequency for every line, plus current timing changes.',
@@ -123,6 +123,8 @@ const timings = {
     { q: 'What time does the Delhi Metro start?', a: 'Most lines start at about 5:30 AM from the terminal stations. The Airport Express starts earlier, at about 4:45 AM.' },
     { q: 'What time is the last metro in Delhi?', a: 'The last trains on most lines leave the terminal stations at about 11:30 PM.' },
     { q: 'How often do Delhi Metro trains run?', a: 'In peak hours every 2.5–5 minutes on the busiest lines (Yellow, Blue, Red, Violet), and every 5–10 minutes on the others.' },
+    { q: 'Delhi me metro kitne baje tak chalti hai?', a: 'Zyadatar lines par metro subah lagbhag 5:30 baje shuru hoti hai aur aakhri train terminal stations se raat lagbhag 11:30 baje nikalti hai. Airport Express subah 4:45 baje se chalti hai. Apne station ka last train time route finder me "Later" chun kar dekhein.' },
+    { q: 'Last metro kitne baje hai?', a: 'Aakhri metro terminal stations se raat lagbhag 11:30 baje chalti hai. Beech ke stations par ye usse thodi der baad pahunchti hai, isliye 11 baje tak station pahunch jaayein.' },
   ],
 };
 

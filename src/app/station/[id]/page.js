@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { LINES, SERVICES, STATIONS, STATION_LIST, WALKWAY_INDEX, getStation, serviceTerminal } from '../../../lib/metro/network';
-import { SITE_URL, POPULAR_STATION_IDS, routeSlug } from '../../../lib/seo';
+import { SITE_URL, POPULAR_STATION_IDS, planReference, routeSlug } from '../../../lib/seo';
+import { fareText } from '../../../lib/shareRoute';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
 import { LINE_GUIDE_SLUG } from '../../../lib/blog/lineGuides';
 
@@ -47,6 +48,65 @@ function serviceRows(st) {
   return rows;
 }
 
+const shortName = l => LINES[l].name.replace(/ \(.*\)$/, '');
+const listJoin = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+// Big destinations people travel to: shown with time and fare on every station page.
+const HUBS = ['new-delhi', 'rajiv-chowk', 'kashmere-gate', 'anand-vihar', 'hauz-khas', 'noida-city-centre', 'millennium-city-centre-gurugram', 'igi-airport-t3', 'botanical-garden', 'dwarka-sector-21'];
+
+function hubTrips(st, limit = 8) {
+  const out = [];
+  for (const id of HUBS) {
+    if (id === st.id || out.length >= limit) continue;
+    const r = planReference(st.id, id);
+    if (!r.ok) continue;
+    const route = r.routes[0];
+    out.push({ to: STATIONS[id], minutes: route.totalMinutes, changes: route.interchanges, fare: fareText(route.fare) });
+  }
+  return out;
+}
+
+function nearbyStations(st, limit = 4) {
+  if (st.lat == null) return [];
+  const rad = d => (d * Math.PI) / 180;
+  const km = s => {
+    const dLat = rad(s.lat - st.lat), dLng = rad(s.lng - st.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(st.lat)) * Math.cos(rad(s.lat)) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
+  };
+  return STATION_LIST.filter(s => s.id !== st.id && s.lat != null)
+    .map(s => ({ station: s, km: km(s) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, limit);
+}
+
+/** One-paragraph answer to "which line / where is X metro station". */
+function summary(st, rows) {
+  const lines = st.lines.map(l => `${LINES[l].name}`);
+  const parts = [`${st.name} is ${st.lines.length > 1 ? 'an interchange' : 'a'} metro station on the ${listJoin(lines)}.`];
+  for (const l of st.lines) {
+    const rs = rows.filter(r => r.line === l);
+    if (!rs.length) continue;
+    const dirs = rs.map(r => (r.circular ? `${r.next.name} (${r.dir === '+' ? 'clockwise' : 'anticlockwise'})` : `${r.next.name} (towards ${r.towards.join(' / ') || r.next.name})`));
+    parts.push(`On the ${shortName(l)} the next ${dirs.length > 1 ? 'stations are' : 'station is'} ${listJoin(dirs)}.`);
+  }
+  return parts.join(' ');
+}
+
+function faqs(st, rows, trips, near) {
+  const lines = listJoin(st.lines.map(l => LINES[l].name));
+  const out = [{ q: `Which line is ${st.name} metro station on?`, a: `${st.name} is on the ${lines}.${st.lines.length > 1 ? ' It is an interchange station, so you can change lines here without buying a new ticket.' : ''}` }];
+  const withPlatform = rows.filter(r => r.platform && !r.circular);
+  if (withPlatform.length) {
+    out.push({ q: `Which platform should I use at ${st.name}?`, a: withPlatform.map(r => `Platform ${r.platform.replace('/', ' or ')} for ${shortName(r.line)} trains towards ${r.towards.join(' / ') || r.next.name}`).join('; ') + '.' });
+  }
+  const t = trips[0];
+  if (t) out.push({ q: `What is the metro fare from ${st.name} to ${t.to.name}?`, a: `The token fare is ${t.fare} and the trip takes about ${t.minutes} minutes with ${t.changes === 0 ? 'no change' : `${t.changes} change${t.changes > 1 ? 's' : ''}`}. A smart card gives 10–20% off.` });
+  if (near.length) out.push({ q: `Which metro stations are near ${st.name}?`, a: `${listJoin(near.slice(0, 3).map(n => `${n.station.name} (${n.km.toFixed(1)} km)`))}, measured in a straight line.` });
+  out.push({ q: `${st.name} metro station kis line par hai?`, a: `${st.name} metro station ${listJoin(st.lines.map(l => shortName(l)))} par hai.${st.lines.length > 1 ? ' Ye interchange station hai, yahan line badal sakte hain.' : ''}` });
+  return out;
+}
+
 export function generateMetadata({ params }) {
   const r = resolve(params.id);
   if (!r) return { title: 'Station not found', robots: { index: false } };
@@ -71,6 +131,9 @@ export default function StationPage({ params }) {
   const rows = serviceRows(st);
   const walk = WALKWAY_INDEX[st.id] || [];
   const popular = POPULAR_STATION_IDS.filter(id => id !== st.id).slice(0, 16);
+  const trips = hubTrips(st);
+  const near = nearbyStations(st);
+  const faq = faqs(st, rows, trips, near);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -91,6 +154,10 @@ export default function StationPage({ params }) {
           { '@type': 'ListItem', position: 3, name: st.name, item: `${SITE_URL}/station/${st.id}` },
         ],
       },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
     ],
   };
 
@@ -110,6 +177,7 @@ export default function StationPage({ params }) {
           ))}
           {st.lines.length > 1 && <span className="rounded-full bg-slate-900 px-3 py-1 text-sm font-bold text-white">Interchange station</span>}
         </div>
+        <p className="mt-5 text-base leading-relaxed text-slate-700">{summary(st, rows)}</p>
 
         <section className="mt-8">
           <h2 className="mb-3 text-2xl font-bold text-slate-900">Platforms and directions</h2>
@@ -138,6 +206,48 @@ export default function StationPage({ params }) {
           ))}
         </section>
 
+        {trips.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-3 text-2xl font-bold text-slate-900">Time and fare from {st.name}</h2>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr><th className="px-4 py-3">To</th><th className="px-4 py-3">Time</th><th className="px-4 py-3">Changes</th><th className="px-4 py-3">Token fare</th></tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {trips.map(t => (
+                    <tr key={t.to.id}>
+                      <td className="px-4 py-3"><Link href={`/route/${routeSlug(st.id, t.to.id)}`} className="font-medium text-blue-700 hover:underline">{t.to.name}</Link></td>
+                      <td className="px-4 py-3 whitespace-nowrap">{t.minutes} min</td>
+                      <td className="px-4 py-3">{t.changes === 0 ? 'None' : t.changes}</td>
+                      <td className="px-4 py-3 font-semibold">{t.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">Weekday token fare for the fastest route. Tap a station for the platform and every stop.</p>
+          </section>
+        )}
+
+        {near.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-3 text-xl font-bold text-slate-900">Metro stations near {st.name}</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {near.map(n => (
+                <li key={n.station.id} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                  <span>
+                    <Link href={`/station/${n.station.id}`} className="font-medium text-blue-700 hover:underline">{n.station.name}</Link>
+                    <span className="ml-2 inline-flex gap-1 align-middle">{n.station.lines.map(l => <span key={l} className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: LINES[l].color }} title={LINES[l].name} />)}</span>
+                  </span>
+                  <span className="text-slate-500">{n.km.toFixed(1)} km</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-slate-500">Straight-line distance; walking distance is longer.</p>
+          </section>
+        )}
+
         <section className="mt-10">
           <h2 className="mb-3 text-2xl font-bold text-slate-900">Plan a trip from {st.name}</h2>
           <JourneyPlanner heading={null} initialFrom={st.id} compact />
@@ -150,6 +260,18 @@ export default function StationPage({ params }) {
               <li key={id}><Link href={`/route/${routeSlug(st.id, id)}`} className="inline-block rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-700 hover:bg-slate-50">{st.name} to {STATIONS[id].name}</Link></li>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="mb-3 text-xl font-bold text-slate-900">{st.name} metro station: FAQ</h2>
+          <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+            {faq.map(f => (
+              <details key={f.q} className="group px-4 py-3">
+                <summary className="cursor-pointer list-none font-semibold text-slate-900">{f.q}</summary>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </div>
     </div>

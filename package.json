@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --test tests/metro.test.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "gsc": "node scripts/gsc.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
