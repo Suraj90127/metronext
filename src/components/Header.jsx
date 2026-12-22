@@ -16,17 +16,13 @@ import {
   TextQuote,
   Navigation,
   Wifi,
-  LogIn,
-  LogOut,
 } from "lucide-react";
-import { useAuth } from "../contexts/AuthContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const pathname = usePathname();
-  const { user, logout } = useAuth();
 
   // Handle scroll effect
   useEffect(() => {
@@ -232,26 +228,12 @@ const Header = () => {
                   )}
                 </Link>
               ))}
-              {user ? (
-                <div className="flex items-center gap-3 rounded-full border border-gray-200 bg-gray-50 px-3 py-2">
-                  <span className="text-sm font-medium text-gray-700">
-                    {user.name}
-                  </span>
-                  <button
-                    onClick={logout}
-                    className="flex items-center gap-1 text-sm text-gray-600 hover:text-blue-600"
-                  >
-                    <LogOut className="h-4 w-4" /> Logout
-                  </button>
-                </div>
-              ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-                >
-                  <LogIn className="h-4 w-4" /> Login
-                </Link>
-              )}
+              <Link
+                href="/route-planner"
+                className="flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              >
+                <Navigation className="h-4 w-4" /> Plan route
+              </Link>
             </nav>
 
             {/* Mobile Menu Button */}
