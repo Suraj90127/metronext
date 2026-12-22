@@ -74,8 +74,8 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 |---|---|---|
 | ✅ Live | New Year's Eve 31 Dec metro guide | delhi metro timing new year |
 | **29–30 Dec** | ↑ usi article me DMRC ka 2026 notice jodna | – |
-| 25 Dec | AIIMS / Safdarjung hospital metro station, gate | aiims metro station |
-| 29 Dec | Sarojini Nagar, Lajpat Nagar, INA market by metro | sarojini nagar metro station |
+| ✅ Live (21 Dec) | AIIMS / Safdarjung hospital metro station | aiims metro station |
+| ✅ Live (22 Dec) | Sarojini Nagar, Lajpat Nagar, INA market by metro | sarojini nagar metro station |
 | 1 Jan | Hazrat Nizamuddin station se metro | nizamuddin railway station metro |
 | 5 Jan | World Book Fair, Bharat Mandapam – nearest metro (tareekh NBT site se confirm) | book fair pragati maidan metro |
 | 8 Jan | DU North/South campus, IIT Delhi, JNU by metro | du north campus metro station |
@@ -122,7 +122,9 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 |---|---|---|---|---|---|
 | 17 Dec 2026 | 271 | 98.7K | 0.3% | 8 | Baseline |
 | 18 Dec 2026 | 331 | 118K | 0.3% | 8 | Route/station titles, AdSense code |
-| 20 Dec 2026 (Sun) | 552 | 152K | 0.4% | 7.6 | NYE blog, sitemap dates, Request indexing |
+| 20 Dec 2026 (Sun) | 618 | 167K | 0.37% | 7.5 | NYE blog, sitemap dates, Request indexing |
+| 21 Dec 2026 | | | | | AIIMS blog, station pages (fare table, nearby, FAQ), gsc script |
+| 22 Dec 2026 | | | | | Sarojini/Lajpat/INA market blog |
 | | | | | | |
 
 **Lakshya (target):** CTR 0.3% → 2% (2–4 hafte me), clicks 331 → 1,500+/din (2–3 mahine me).

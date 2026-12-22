@@ -460,7 +460,69 @@ const aiims = {
   ],
 };
 
-const HANDWRITTEN = [aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+const markets = {
+  slug: 'sarojini-nagar-lajpat-nagar-ina-market-by-metro',
+  category: 'tourist-guide',
+  date: '2026-12-22',
+  updated: '2026-12-22',
+  title: 'Sarojini Nagar, Lajpat Nagar & INA Market by Metro: Nearest Station & Route',
+  shortTitle: 'Sarojini, Lajpat & INA by metro',
+  description: 'Nearest metro station for Sarojini Nagar, Lajpat Nagar, South Extension and INA markets (all on the Pink Line), with routes, platforms, fares and shopping-day tips.',
+  tags: ['Sarojini Nagar', 'Lajpat Nagar', 'INA', 'Shopping', 'Pink Line'],
+  body: [
+    { p: `Four of Delhi's busiest markets sit on four stations in a row on the ${lineLink('pink')}: ${sl('lajpat-nagar')}, ${sl('south-extension')}, ${sl('dilli-haat-ina')} and ${sl('sarojini-nagar')}. You can shop at all of them in one day and hop between them by metro in a few minutes.` },
+    { note: '**Quick answer:** Sarojini Nagar Market → **Sarojini Nagar** station (Pink Line). Lajpat Nagar Central Market → **Lajpat Nagar** (Violet and Pink Line). INA Market and Dilli Haat → **Dilli Haat - INA** (Yellow and Pink Line). From New Delhi or Rajiv Chowk, take the Yellow Line to Dilli Haat - INA and change to the Pink Line.' },
+    { h2: 'Nearest metro station for each market' },
+    { table: {
+      head: ['Market', 'Metro station', 'Lines'],
+      rows: [
+        ['Sarojini Nagar Market', 'Sarojini Nagar', linesOf('sarojini-nagar')],
+        ['INA Market, Dilli Haat INA', 'Dilli Haat - INA', linesOf('dilli-haat-ina')],
+        ['South Extension Part 1 & 2', 'South Extension', linesOf('south-extension')],
+        ['Lajpat Nagar Central Market', 'Lajpat Nagar', linesOf('lajpat-nagar')],
+      ],
+    } },
+    { h2: 'Sarojini Nagar Market by metro' },
+    { p: `Get off at ${sl('sarojini-nagar')} on the Pink Line. The market is a short walk from the station; e-rickshaws wait outside if you are carrying bags. Most people coming from central Delhi change at Dilli Haat - INA, just one stop before.` },
+    { route: ['new-delhi', 'sarojini-nagar'] },
+    { route: ['anand-vihar', 'sarojini-nagar'] },
+    { p: `From Gurugram, take the Yellow Line to Dilli Haat - INA and change to the Pink Line. From Noida, take the Blue Line to Mayur Vihar-I and change to the Pink Line. The [route finder](/route-planner) shows the platform for each change.` },
+    { h2: 'Lajpat Nagar Market by metro' },
+    { p: `${sl('lajpat-nagar')} is an interchange of the ${lineLink('violet')} and the Pink Line, and the Central Market is a few minutes' walk away. From Kashmere Gate and ITO the Violet Line goes there directly.` },
+    { route: ['rajiv-chowk', 'lajpat-nagar'] },
+    { route: ['sarai-kale-khan-nizamuddin', 'lajpat-nagar'] },
+    { h2: 'INA Market and Dilli Haat by metro' },
+    { p: `${sl('dilli-haat-ina')} is on both the ${lineLink('yellow')} and the Pink Line. INA Market and Dilli Haat INA are right next to the station, so this is the easiest of the four to reach from New Delhi Railway Station: a direct Yellow Line train.` },
+    { route: ['new-delhi', 'dilli-haat-ina'] },
+    { h2: 'One-day shopping trail on the Pink Line' },
+    { p: 'Start early at one end and move along the line. Each hop is one station and takes only a few minutes, and the fare for each short trip is the lowest slab.' },
+    { ul: [
+      `**Morning:** ${sl('lajpat-nagar')}: Central Market for clothes, fabric and home items.`,
+      `**Late morning:** one stop to ${sl('south-extension')} for brand showrooms.`,
+      `**Lunch:** one more stop to ${sl('dilli-haat-ina')}: food stalls and handicrafts at Dilli Haat, groceries at INA Market.`,
+      `**Afternoon and evening:** one stop to ${sl('sarojini-nagar')} for budget fashion. It is liveliest in the evening.`,
+    ] },
+    { routes: [['lajpat-nagar', 'south-extension'], ['south-extension', 'dilli-haat-ina'], ['dilli-haat-ina', 'sarojini-nagar']] },
+    { h2: 'Tips for a shopping day' },
+    { ul: [
+      'Sarojini Nagar and Lajpat Nagar markets are closed on Mondays (most shops), so plan your visit for another day.',
+      'Weekends and the days before festivals and New Year are the most crowded. Weekday mornings are calmest.',
+      'Keep your phone and wallet in a front pocket or zipped bag; crowded markets and trains attract pickpockets.',
+      'Use a smart card or a QR ticket on your phone. Lots of short hops add up, and a smart card gives 10–20% off.',
+      'Big shopping bags are allowed on the metro, but large items slow down security; pack them in one or two bags.',
+      `The last trains leave the terminal stations at about 11:30 PM (see [first and last train](/blogs/delhi-metro-timings-first-last-train)).`,
+    ] },
+  ],
+  faq: [
+    { q: 'Which metro station is nearest to Sarojini Nagar market?', a: 'Sarojini Nagar station on the Pink Line. From New Delhi or Rajiv Chowk, take the Yellow Line to Dilli Haat - INA and change to the Pink Line for one stop.' },
+    { q: 'Which metro station is nearest to Lajpat Nagar market?', a: 'Lajpat Nagar station, an interchange of the Violet Line and the Pink Line. The Central Market is a few minutes\' walk from the station.' },
+    { q: 'Which metro station is nearest to INA Market and Dilli Haat?', a: 'Dilli Haat - INA station on the Yellow Line and the Pink Line. Both INA Market and Dilli Haat INA are next to the station.' },
+    { q: 'Is Sarojini Nagar market open on Monday?', a: 'Most shops in Sarojini Nagar market are closed on Mondays. Lajpat Nagar Central Market is also closed on Mondays.' },
+    { q: 'Sarojini Nagar market ke liye kaun sa metro station hai?', a: 'Sarojini Nagar metro station (Pink Line). New Delhi ya Rajiv Chowk se Yellow Line le kar Dilli Haat - INA par utrein aur Pink Line me ek station aage Sarojini Nagar jaayein.' },
+  ],
+};
+
+const HANDWRITTEN = [markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {
