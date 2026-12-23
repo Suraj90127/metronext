@@ -522,7 +522,55 @@ const markets = {
   ],
 };
 
-const HANDWRITTEN = [markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+const nizamuddin = {
+  slug: 'hazrat-nizamuddin-railway-station-metro-guide',
+  category: 'route-guides',
+  date: '2026-12-23',
+  updated: '2026-12-23',
+  title: 'Hazrat Nizamuddin Railway Station by Metro: Nearest Station & Routes (2026)',
+  shortTitle: 'Hazrat Nizamuddin by metro',
+  description: 'Nearest metro to Hazrat Nizamuddin railway station is Sarai Kale Khan - Nizamuddin (Pink Line). Routes, platforms and fares to New Delhi, the airport, Anand Vihar, Noida and Gurugram.',
+  tags: ['Hazrat Nizamuddin', 'Railway station', 'Pink Line', 'Sarai Kale Khan'],
+  body: [
+    { p: `The metro station for Hazrat Nizamuddin railway station is ${sl('sarai-kale-khan-nizamuddin')} on the ${lineLink('pink')}. Older maps and some signboards call it Hazrat Nizamuddin. It is a short walk from the railway station and right next to the Sarai Kale Khan ISBT bus terminal.` },
+    { note: '**Quick answer:** Walk to **Sarai Kale Khan - Nizamuddin** metro station (Pink Line). Anand Vihar and Lajpat Nagar are direct trains. For New Delhi station change to the Yellow Line at Dilli Haat - INA; for Rajiv Chowk and Noida change to the Blue Line at Mayur Vihar-I.' },
+    { h2: 'Which platform at Sarai Kale Khan - Nizamuddin' },
+    { table: {
+      head: ['Going to', 'Platform', 'Train'],
+      rows: [
+        ['Anand Vihar, Mayur Vihar-I (for Rajiv Chowk and Noida)', st('sarai-kale-khan-nizamuddin').platforms['pink-ring']['-'], 'Pink Line anticlockwise, next stop Mayur Vihar-I'],
+        ['Lajpat Nagar, Dilli Haat - INA (for New Delhi, AIIMS, Gurugram), South Campus (for the airport)', st('sarai-kale-khan-nizamuddin').platforms['pink-ring']['+'], 'Pink Line clockwise, next stop Ashram'],
+      ],
+    } },
+    { p: 'The Pink Line is a ring, so trains in both directions eventually go round the city. Pick the direction that reaches your change station soonest; the route cards below already do this.' },
+    { h2: 'To New Delhi Railway Station' },
+    { route: ['sarai-kale-khan-nizamuddin', 'new-delhi'] },
+    { h2: 'To the airport (IGI T3)' },
+    { route: ['sarai-kale-khan-nizamuddin', 'igi-airport-t3'] },
+    { p: `Take the Pink Line to ${sl('durgabai-deshmukh-south-campus')} and walk to ${sl('dhaula-kuan')} for the ${lineLink('airport')}. The Airport Express needs its own ticket. See the full [New Delhi station to airport guide](/blogs/new-delhi-railway-station-to-airport-by-metro) for the other options.` },
+    { h2: 'To Anand Vihar, Noida and Rajiv Chowk' },
+    { routes: [['sarai-kale-khan-nizamuddin', 'anand-vihar'], ['sarai-kale-khan-nizamuddin', 'noida-city-centre'], ['sarai-kale-khan-nizamuddin', 'rajiv-chowk']] },
+    { h2: 'To Gurugram, Kashmere Gate and other places' },
+    { routes: [['sarai-kale-khan-nizamuddin', 'millennium-city-centre-gurugram'], ['sarai-kale-khan-nizamuddin', 'kashmere-gate'], ['sarai-kale-khan-nizamuddin', 'lajpat-nagar'], ['sarai-kale-khan-nizamuddin', 'aiims']] },
+    { h2: 'Tips for train passengers' },
+    { ul: [
+      'If your train arrives late at night, check that your metro is still running: last trains leave the terminal stations at about 11:30 PM (see [first and last train](/blogs/delhi-metro-timings-first-last-train)). Use "Later" in the [route finder](/route-planner) with your arrival time.',
+      'Big suitcases are allowed, but use the lifts and avoid the busiest hours (about 8:30–10:30 AM and 5:30–8 PM) if you have a lot of luggage.',
+      'Buy a QR ticket on your phone or use a smart card to skip the ticket queue, which gets long when several trains arrive together.',
+      `${sl('jangpura')} on the ${lineLink('violet')} is another option on the other side of the tracks, a short auto ride away.`,
+      'Going from Hazrat Nizamuddin to New Delhi station for a connecting train? Allow at least an hour in total, including the walk at both ends.',
+    ] },
+  ],
+  faq: [
+    { q: 'Which metro station is nearest to Hazrat Nizamuddin railway station?', a: 'Sarai Kale Khan - Nizamuddin on the Pink Line (formerly shown as Hazrat Nizamuddin). It is a short walk from the railway station and next to Sarai Kale Khan ISBT.' },
+    { q: 'How do I go from Hazrat Nizamuddin to New Delhi Railway Station by metro?', a: 'Take the Pink Line from Sarai Kale Khan - Nizamuddin to Dilli Haat - INA and change to the Yellow Line towards Samaypur Badli for New Delhi. It takes about 40 minutes and the token fare is ₹43.' },
+    { q: 'How do I go from Hazrat Nizamuddin to the airport by metro?', a: 'Take the Pink Line to Durgabai Deshmukh South Campus, walk to Dhaula Kuan and take the Airport Express to IGI Airport T3. The Airport Express needs a separate ticket.' },
+    { q: 'Is there a direct metro from Hazrat Nizamuddin to Anand Vihar?', a: 'Yes. The Pink Line runs directly from Sarai Kale Khan - Nizamuddin to Anand Vihar in about 22 minutes, with no change.' },
+    { q: 'Hazrat Nizamuddin station se metro kaise pakde?', a: 'Railway station se paidal Sarai Kale Khan - Nizamuddin metro station (Pink Line) jaayein. Anand Vihar aur Lajpat Nagar ke liye seedhi train hai. New Delhi station ke liye Dilli Haat - INA par Yellow Line me badlein.' },
+  ],
+};
+
+const HANDWRITTEN = [nizamuddin, markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {
