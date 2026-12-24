@@ -108,7 +108,11 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
    export PATH=/www/server/nodejs/v20.20.2/bin:$PATH
    cd /www/wwwroot/metronext && git pull && rm -rf .next && npm install && npm run build && chown -R www:www .
    ```
-3. aaPanel → **Start**
+   Build poora hone tak ruko (`✓ Generating static pages (N/N)` dikhe), phir check karo:
+   ```bash
+   ls .next/BUILD_ID && echo "BUILD OK"
+   ```
+3. **BUILD OK** dikhe tabhi aaPanel → **Start**. (Pehle Start dabaya to "Could not find a production build" aata hai aur poori site 502 ho jaati hai.)
 4. Naye URL: `npm run indexnow /blogs/naya-slug` (poori site badli ho to sirf `npm run indexnow`)
 5. Claude ko bolo: *"live site check karo"*.
 
@@ -124,8 +128,9 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | 18 Dec 2026 | 331 | 118K | 0.3% | 8 | Route/station titles, AdSense code |
 | 20 Dec 2026 (Sun) | 618 | 167K | 0.37% | 7.5 | NYE blog, sitemap dates, Request indexing |
 | 21 Dec 2026 | 646 | 159K | 0.41% | 7.4 | AIIMS blog, station pages (fare table, nearby, FAQ), gsc script |
-| 22 Dec 2026 | | | | | Sarojini/Lajpat/INA market blog, demo login hataya |
+| 22 Dec 2026 | 768 | 174K | 0.44% | 7.3 | Sarojini/Lajpat/INA market blog, demo login hataya |
 | 23 Dec 2026 | | | | | Hazrat Nizamuddin blog |
+| 24 Dec 2026 | | | | | Noida Aqua Line fares (NMRC), 36 places pages + /places, place search in route finder |
 | | | | | | |
 
 **Lakshya (target):** CTR 0.3% → 2% (2–4 hafte me), clicks 331 → 1,500+/din (2–3 mahine me).

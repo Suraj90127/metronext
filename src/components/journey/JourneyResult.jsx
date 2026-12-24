@@ -170,7 +170,7 @@ export function RouteSummary({ route, showTimes }) {
       icon: IndianRupee,
       label: route.fare.sundayOrHoliday ? 'Fare (Sunday)' : 'Fare',
       value: route.fare.token ? `₹${route.fare.token}` : 'Separate ticket',
-      sub: route.fare.token ? `Smart card ₹${rupees(route.fare.smartCard)}${route.fare.complete ? '' : ' + other tickets'}` : 'see fare details',
+      sub: route.fare.token ? `Smart card ₹${rupees(route.fare.smartCard)}${route.fare.complete ? (route.fare.tickets > 1 ? ` · ${route.fare.tickets} tickets` : '') : ' + other tickets'}` : 'see fare details',
     },
   ];
   return (
@@ -193,13 +193,14 @@ export function FareDetails({ fare }) {
       <ul className="space-y-1">
         {fare.parts.map((p, i) => (
           <li key={i} className="flex justify-between gap-3">
-            <span>{p.label} ({p.km} km)</span>
+            <span>{p.label} ({p.stations != null ? `${p.stations} ${p.stations === 1 ? 'station' : 'stations'}` : `${p.km} km`})</span>
             <span className="font-medium">{p.token != null ? `₹${p.token} token · ₹${rupees(p.smartCard)} smart card` : 'separate ticket — check at the station'}</span>
           </li>
         ))}
       </ul>
       <p className="mt-2 text-xs text-slate-500">
         DMRC fares since 25 Aug 2025: ₹11–₹64 by distance; Sundays and 26 Jan, 15 Aug, 2 Oct are one slab cheaper. Smart card/NCMC: 10% off, 20% off before 8 AM, 12–5 PM and after 9 PM.
+        {fare.parts.some(p => p.system === 'NMRC') ? ' Noida Metro (Aqua Line, NMRC): separate ticket, ₹10–₹50 by number of stations, lower on Sundays and national holidays, 10% off with a smart card.' : ''}
         {fare.offPeak ? ' Off-peak discount applied.' : ''} Fare is estimated from route distance.
       </p>
     </div>

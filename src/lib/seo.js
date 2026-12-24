@@ -28,7 +28,8 @@ export function describeRoute(result, route = result.routes[0]) {
     }
   });
   const first = steps.join(', then ');
-  const fare = route.fare.token ? ` The token fare is about ₹${route.fare.token} (₹${rupees(route.fare.smartCard)} with a smart card)${route.fare.complete ? '' : ' plus a separate ticket for part of the trip'}.` : '';
+  const split = route.fare.tickets > 1 && route.fare.complete ? ` in ${route.fare.tickets} tickets (${route.fare.parts.map(p => `${p.label} ₹${p.token}`).join(' + ')})` : '';
+  const fare = route.fare.token ? ` The token fare is about ₹${route.fare.token}${split} (₹${rupees(route.fare.smartCard)} with a smart card)${route.fare.complete ? '' : ' plus a separate ticket for part of the trip'}.` : '';
   const changes = route.interchanges === 0 ? 'with no interchange' : `with ${route.interchanges} ${route.interchanges === 1 ? 'interchange' : 'interchanges'}`;
   return `From ${result.from.name}, ${first}. The journey covers ${route.stationsCount} stations ${changes} and takes about ${route.totalMinutes} minutes.${fare}`;
 }
@@ -57,7 +58,7 @@ export function routeMetaDescription(result, route = result.routes[0]) {
   }
   const own = (route.fare.parts || []).filter(p => p.token == null).map(p => p.label).join(' and ');
   const fare = route.fare.token
-    ? ` Fare ₹${route.fare.token} (smart card ₹${rupees(route.fare.smartCard)})${own ? ` + ${own} ticket` : ''}.`
+    ? ` Fare ₹${route.fare.token} (smart card ₹${rupees(route.fare.smartCard)})${own ? ` + ${own} ticket` : route.fare.tickets > 1 ? `, ${route.fare.tickets} tickets: ${route.fare.parts.map(p => `${p.label.replace(' (Aqua Line)', '')} ₹${p.token}`).join(' + ')}` : ''}.`
     : ` Needs a ${own || 'separate'} ticket.`;
   return `Take the ${parts.join(' → ')} and get off at ${result.to.name}. ${route.stationsCount} stations, about ${route.totalMinutes} min.${fare} Every stop and platform inside.`;
 }

@@ -2,6 +2,13 @@
 import { LINES, SERVICES, STATIONS, WALKWAY_INDEX, lineStations } from '../metro/network.js';
 import { PEAK_HEADWAY, SERVICE_HOURS, TEMPORARY_NOTICES, formatClock } from '../metro/time.js';
 import { NETWORK_UPDATED } from './meta.js';
+import { NMRC_SLABS } from '../metro/fare.js';
+
+const stationRange = (s, i) => {
+  const from = i === 0 ? 1 : NMRC_SLABS[i - 1].upToStations + 1;
+  if (s.upToStations === Infinity) return `${from} or more stations`;
+  return from === s.upToStations ? `${from} station${from > 1 ? 's' : ''}` : `${from}–${s.upToStations} stations`;
+};
 
 const LINE_META = {
   red: { slug: 'red-line-delhi-metro', short: 'Red Line' },
@@ -68,9 +75,13 @@ function buildGuide(key) {
     { p: `The first trains leave the terminal stations at about ${formatClock(first)} and the last trains at about ${formatClock(last)}. In peak hours (about 8–11 AM and 5–8 PM on weekdays) a train comes roughly every ${PEAK_HEADWAY[key] ?? 5} minutes; at other times expect a gap of a few minutes more. Exact first and last train times differ from station to station.` },
     ...notices.map(n => ({ note: n.note })),
     { h2: `${line.name} fare` },
-    line.system === 'DMRC'
+    ...(line.system === 'NMRC' ? [
+      { p: 'The Aqua Line fare depends on the number of stations you travel, not the distance. You need a separate ticket (token, QR ticket or NMRC card); a Delhi Metro token or QR ticket is not valid here. Sundays and 26 January, 15 August and 2 October are cheaper, and a smart card gives 10% off.' },
+      { table: { head: ['Stations travelled', 'Monday–Saturday', 'Sunday & holidays'], rows: NMRC_SLABS.map((sl, i) => [stationRange(sl, i), `₹${sl.normal}`, `₹${sl.sunday}`]) } },
+      { note: 'Fares as listed in published NMRC fare charts in December 2026. Check the fare shown at the ticket counter if it differs.' },
+    ] : [line.system === 'DMRC'
       ? { p: 'Fares follow the DMRC distance slabs: ₹11 up to 2 km, ₹21 (2–5 km), ₹32 (5–12 km), ₹43 (12–21 km), ₹54 (21–32 km) and ₹64 above 32 km. Sundays and national holidays are one slab cheaper, and smart cards get 10–20% off. See the [full fare chart](/blogs/delhi-metro-fare-chart-2026).' }
-      : { p: `${SYSTEM_NOTE[line.system]} Check the fare at the ticket counter or in the operator's app before you travel.` },
+      : { p: `${SYSTEM_NOTE[line.system]} Check the fare at the ticket counter or in the operator's app before you travel.` }]),
     { h2: `Popular ${line.name} routes` },
     { routes: popularPairs(key, stations, interchanges, ends) },
   ];
@@ -82,6 +93,10 @@ function buildGuide(key) {
       : { q: `Is the ${line.name} a circular line?`, a: `Yes. The ${line.name} runs as a ring with trains in both directions: "+" clockwise and "−" anticlockwise.` },
     { q: `Which are the interchange stations on the ${line.name}?`, a: interchanges.length ? `${listNames(interchanges.map(s => `${s.name} (${listNames(otherLines(key)(s))})`))}.` : `There is no in-station interchange on the ${line.name}.` },
     { q: `What are the ${line.name} timings?`, a: `Trains run from about ${formatClock(first)} to about ${formatClock(last)}, every ${PEAK_HEADWAY[key] ?? 5} minutes or so in peak hours.` },
+    ...(line.system === 'NMRC' ? [
+      { q: 'What is the Noida Metro Aqua Line fare?', a: `From ₹${NMRC_SLABS[0].normal} for one station to ₹${NMRC_SLABS.at(-1).normal} for ${NMRC_SLABS.at(-2).upToStations + 1} or more stations (Monday–Saturday). Sundays and national holidays are cheaper (₹${NMRC_SLABS[0].sunday}–₹${NMRC_SLABS.at(-1).sunday}) and a smart card gives 10% off.` },
+      { q: 'Can I use my Delhi Metro card on the Noida Aqua Line?', a: 'The Aqua Line is run by NMRC, so you need a separate ticket. Change from the Blue Line at Noida Sector 52 to Noida Sector 51 by the walkway and buy an Aqua Line ticket there.' },
+    ] : []),
   ];
 
   const title = key === 'aqua' ? `Noida Metro Aqua Line 2026: All ${stations.length} Stations, Route, Timings & Fare`

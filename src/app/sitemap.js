@@ -1,9 +1,10 @@
 import { STATION_LIST, NETWORK_VERSION } from '../lib/metro/network';
 import { SITE_URL, popularPairs, routeSlug } from '../lib/seo';
 import { POSTS } from '../lib/blog/posts';
+import { PLACES } from '../lib/places';
 
 // Bump when page templates change (titles, descriptions, content), so Google re-crawls them sooner.
-const PAGES_UPDATED = '2026-12-19';
+const PAGES_UPDATED = '2026-12-24';
 
 export default function sitemap() {
   const networkDate = new Date(Math.max(new Date(NETWORK_VERSION), new Date(PAGES_UPDATED)));
@@ -18,14 +19,12 @@ export default function sitemap() {
     page('/network', 0.8),
     page('/blogs', 0.8, 'weekly', new Date(Math.max(...POSTS.map(p => new Date(p.updated))))),
     page('/smart-card', 0.6),
-    page('/tourist-info', 0.6),
+    page('/places', 0.8, 'weekly', new Date(PAGES_UPDATED)),
     page('/rajiv-chowk-metro-station', 0.7),
     page('/kashmere-gate-metro-station', 0.7),
     page('/new-delhi-metro-station', 0.7),
     page('/noida-city-centre-metro-station', 0.7),
-    page('/places/india-gate', 0.6),
-    page('/places/qutub-minar', 0.6),
-    page('/places/red-fort-delhi', 0.6),
+    ...PLACES.map(p => page(`/places/${p.slug}`, 0.7, 'monthly', new Date(PAGES_UPDATED))),
     page('/about', 0.4, 'yearly'),
     page('/contact', 0.4, 'yearly'),
     page('/privacy-policy', 0.2, 'yearly'),

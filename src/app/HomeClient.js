@@ -141,7 +141,7 @@ const HomeClient = () => {
       icon: <Globe className="h-6 w-6" />,
       title: 'Explore Delhi',
       description: 'Metro routes to attractions',
-      link: '/tourist-info',
+      link: '/places',
       color: 'from-amber-600 to-orange-500',
     }
   ];

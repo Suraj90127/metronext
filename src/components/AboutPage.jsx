@@ -225,7 +225,7 @@ const AboutComponent = () => {
       },
       {
         label: 'Tourist Places',
-        path: '/tourist-info',
+        path: '/places',
         icon: <Sparkles className="h-5 w-5" />,
         color: 'text-green-600',
       },

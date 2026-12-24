@@ -27,7 +27,8 @@ export function shareLink(origin, result, route) {
 
 export function fareText(fare) {
   if (!fare?.token) return 'Separate ticket';
-  return `₹${fare.token}${fare.complete === false ? ' + separate ticket' : ''}`;
+  if (fare.complete === false) return `₹${fare.token} + separate ticket`;
+  return `₹${fare.token}${fare.tickets > 1 ? ` (${fare.tickets} tickets)` : ''}`;
 }
 
 // Colour marker per line, so each step reads like the metro map. Kept to widely supported emoji.
@@ -82,8 +83,10 @@ export function shareMessage(result, route, link) {
       out.push('', `🚶 *WALK* from ${leg.from} to ${leg.to}`, `     _~${leg.minutes} min${leg.note ? ` · ${leg.note}` : ''}_`);
     }
   });
-  const separate = (route.fare?.parts || []).filter(p => p.token == null).map(p => p.label);
-  if (separate.length) out.push('', `⚠️ Buy a separate ticket for ${separate.join(' and ')}.`);
+  const fareParts = route.fare?.parts || [];
+  const separate = fareParts.filter(p => p.token == null).map(p => p.label);
+  if (fareParts.length > 1) out.push('', `⚠️ *${fareParts.length} tickets:* ${fareParts.map(p => `${p.label} ${p.token != null ? `₹${p.token}` : '(buy at the station)'}`).join(' + ')}`);
+  else if (separate.length) out.push('', `⚠️ Buy a separate ticket for ${separate.join(' and ')}.`);
   out.push('', RULE, '📲 *See every station & platform:*', link, '', '_Shared via MyDelhi Metro_');
   return out.join('\n');
 }

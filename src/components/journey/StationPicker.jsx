@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { searchStations, LINES } from '../../lib/metro/network';
+import { searchPlaces } from '../../lib/places';
 
 function LineDots({ lines }) {
   return (
@@ -26,7 +27,13 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
 
   useEffect(() => { setQuery(value ? value.name : ''); }, [value]);
 
-  const results = useMemo(() => (query && (!value || query !== value.name) ? searchStations(query, 8) : []), [query, value]);
+  // Stations first, then up to three places ("India Gate" -> its nearest station).
+  const results = useMemo(() => {
+    if (!query || (value && query === value.name)) return [];
+    const stations = searchStations(query, 8);
+    const places = searchPlaces(query, 3).map(place => ({ place, station: place.stations[0].station }));
+    return [...stations.slice(0, places.length ? 6 : 8), ...places];
+  }, [query, value]);
 
   useEffect(() => {
     const onDoc = e => { if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false); };
@@ -119,9 +126,9 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
       </div>
       {open && results.length > 0 && (
         <ul id={`${listId}-list`} role="listbox" style={{ maxHeight: maxH }} className="absolute z-30 mt-1 w-full overflow-auto overscroll-contain rounded-xl border border-slate-200 bg-white py-1 shadow-xl">
-          {results.map(({ station, matched }, i) => (
+          {results.map(({ station, matched, place }, i) => (
             <li
-              key={station.id}
+              key={place ? `place-${place.slug}` : station.id}
               role="option"
               aria-selected={i === active}
               className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5 ${i === active ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
@@ -129,11 +136,20 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
               onMouseDown={e => { e.preventDefault(); choose(station); }}
             >
               <span className="min-w-0">
-                <span className="block truncate font-medium text-slate-900">{station.name}</span>
-                <span className="block truncate text-xs text-slate-500">
-                  {station.hindi}
-                  {matched ? ` · formerly / also "${matched}"` : ''}
-                </span>
+                {place ? (
+                  <>
+                    <span className="block truncate font-medium text-slate-900">📍 {place.name}</span>
+                    <span className="block truncate text-xs text-emerald-700">Nearest metro: {station.name}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="block truncate font-medium text-slate-900">{station.name}</span>
+                    <span className="block truncate text-xs text-slate-500">
+                      {station.hindi}
+                      {matched ? ` · formerly / also "${matched}"` : ''}
+                    </span>
+                  </>
+                )}
               </span>
               <LineDots lines={station.lines} />
             </li>
@@ -142,7 +158,7 @@ export default function StationPicker({ label, value, onChange, placeholder, ico
       )}
       {open && query.length >= 2 && results.length === 0 && (!value || query !== value.name) && (
         <div className="absolute z-30 mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-500 shadow-xl">
-          No station matches “{query}”.
+          No station or place matches “{query}”.
         </div>
       )}
     </div>

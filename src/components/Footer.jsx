@@ -31,6 +31,7 @@ const COLUMNS = [
       ['/blogs/delhi-metro-fare-chart-2026', 'Fare chart 2026'],
       ['/blogs/delhi-metro-timings-first-last-train', 'Metro timings'],
       ['/blogs/delhi-metro-interchange-stations-list', 'Interchange stations'],
+      ['/places', 'Places to visit by metro'],
       ['/blogs/tourist-places-in-delhi-by-metro', 'Delhi by metro'],
       ['/blogs', 'All guides'],
     ],

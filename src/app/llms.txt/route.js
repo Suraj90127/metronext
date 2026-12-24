@@ -4,6 +4,7 @@ import { STATIONS, LINES } from '../../lib/metro/network';
 import { POSTS } from '../../lib/blog/posts';
 import { LINE_GUIDE_SLUG } from '../../lib/blog/lineGuides';
 import { NETWORK_UPDATED } from '../../lib/blog/meta';
+import { PLACES } from '../../lib/places';
 
 export const dynamic = 'force-static';
 
@@ -13,7 +14,7 @@ export function GET() {
   const body = [
     `# ${SITE_NAME}`,
     '',
-    `> Free Delhi Metro route finder and travel guide. For any two stations it gives the shortest route, line, platform number, train direction, interchange stations, every stop, travel time and fare (DMRC fares revised 25 Aug 2025). Covers DMRC lines, Airport Express, Noida Metro Aqua Line and Rapid Metro Gurugram (${Object.keys(STATIONS).length} stations in the route finder). Network data updated ${NETWORK_UPDATED}. Independent guide, not affiliated with DMRC.`,
+    `> Free Delhi Metro route finder and travel guide. For any two stations it gives the shortest route, line, platform number, train direction, interchange stations, every stop, travel time and fare (DMRC fares revised 25 Aug 2025). Covers DMRC lines, Airport Express, Noida Metro Aqua Line (with NMRC fares) and Rapid Metro Gurugram, plus the nearest metro station for popular places to visit (${Object.keys(STATIONS).length} stations in the route finder). Network data updated ${NETWORK_UPDATED}. Independent guide, not affiliated with DMRC.`,
     '',
     'Route pages follow the pattern ' + u('/route/{from-station-id}-to-{to-station-id}') + ' and station pages ' + u('/station/{station-id}') + '. Station ids are lowercase names with hyphens, e.g. rajiv-chowk, kashmere-gate, new-delhi.',
     '',
@@ -25,6 +26,10 @@ export function GET() {
     '',
     '## Guides',
     ...guides.map(p => `- [${p.title}](${u(`/blogs/${p.slug}`)}): ${p.description}`),
+    '',
+    '## Places to visit (nearest metro station)',
+    `- [All places](${u('/places')})`,
+    ...PLACES.map(p => `- [${p.name}](${u(`/places/${p.slug}`)}): nearest metro ${p.stations[0].station.name}`),
     '',
     '## Metro lines',
     ...Object.entries(LINE_GUIDE_SLUG).map(([line, slug]) => `- [${LINES[line]?.name || line}](${u(`/blogs/${slug}`)}): stations, interchanges, timings and platforms`),

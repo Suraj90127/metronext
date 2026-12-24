@@ -71,7 +71,7 @@ export default function RoutePage({ params }) {
         '@type': 'FAQPage',
         mainEntity: [
           { '@type': 'Question', name: `How do I go from ${r.from.name} to ${r.to.name} by metro?`, acceptedAnswer: { '@type': 'Answer', text: summary } },
-          { '@type': 'Question', name: `What is the metro fare from ${r.from.name} to ${r.to.name}?`, acceptedAnswer: { '@type': 'Answer', text: route.fare.token ? `About ₹${route.fare.token} by token on weekdays and Saturdays (₹${rupees(route.fare.smartCard)} or less with a smart card). Sunday and national-holiday fares are one slab lower.${route.fare.complete ? '' : ' Part of this journey needs a separate ticket.'}` : 'This journey needs a separate ticket; check the fare at the station.' } },
+          { '@type': 'Question', name: `What is the metro fare from ${r.from.name} to ${r.to.name}?`, acceptedAnswer: { '@type': 'Answer', text: route.fare.token ? `About ₹${route.fare.token} by token on weekdays and Saturdays (₹${rupees(route.fare.smartCard)} or less with a smart card). Sunday and national-holiday fares are one slab lower.${route.fare.complete ? (route.fare.tickets > 1 ? ` You need ${route.fare.tickets} tickets: ${route.fare.parts.map(p => `${p.label} ₹${p.token}`).join(' and ')}.` : '') : ' Part of this journey needs a separate ticket.'}` : 'This journey needs a separate ticket; check the fare at the station.' } },
           { '@type': 'Question', name: `How long does the metro take from ${r.from.name} to ${r.to.name}?`, acceptedAnswer: { '@type': 'Answer', text: `About ${route.totalMinutes} minutes including typical waiting${route.interchanges ? ' and interchange walking' : ''}, over ${route.stationsCount} stations (${route.km} km).` } },
         ],
       },

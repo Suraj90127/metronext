@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { LINES, SERVICES, STATIONS, STATION_LIST, WALKWAY_INDEX, getStation, serviceTerminal } from '../../../lib/metro/network';
 import { SITE_URL, POPULAR_STATION_IDS, planReference, routeSlug } from '../../../lib/seo';
 import { fareText } from '../../../lib/shareRoute';
+import { PLACES, accessText } from '../../../lib/places';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
 import { LINE_GUIDE_SLUG } from '../../../lib/blog/lineGuides';
 
@@ -134,6 +135,7 @@ export default function StationPage({ params }) {
   const trips = hubTrips(st);
   const near = nearbyStations(st);
   const faq = faqs(st, rows, trips, near);
+  const places = PLACES.map(p => ({ place: p, at: p.stations.find(s => s.id === st.id) })).filter(x => x.at);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -245,6 +247,22 @@ export default function StationPage({ params }) {
               ))}
             </ul>
             <p className="mt-2 text-xs text-slate-500">Straight-line distance; walking distance is longer.</p>
+          </section>
+        )}
+
+        {places.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-3 text-xl font-bold text-slate-900">Places to visit near {st.name}</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {places.map(({ place, at }) => (
+                <li key={place.slug}>
+                  <Link href={`/places/${place.slug}`} className="flex flex-col rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm hover:border-emerald-300">
+                    <span className="font-medium text-slate-900">{place.name}</span>
+                    <span className="text-slate-500">{accessText(at.km)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

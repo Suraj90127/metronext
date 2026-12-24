@@ -153,7 +153,8 @@ test('Noida Metro transfer uses the Sector 52 / Sector 51 walkway', () => {
   assert.ok(walk);
   assert.equal(walk.from, 'Noida Sector 52');
   assert.equal(walk.to, 'Noida Sector 51');
-  assert.equal(r.fare.complete, false, 'Aqua Line needs a separate ticket');
+  assert.equal(r.fare.tickets, 2, 'Aqua Line needs a separate ticket');
+  assert.ok(r.fare.parts.some(p => p.system === 'NMRC' && p.token >= 10));
 });
 
 test('directions name the real terminal stations', () => {
@@ -299,4 +300,37 @@ test('seo: route titles and descriptions carry the answer and never leak undefin
     assert.ok(d.includes(`get off at ${r.to.name}`), d);
     assert.ok(!/undefined|null|NaN/.test(t + d), t + d);
   }
+});
+
+test('fare: Noida Aqua Line is priced by stations and counted as its own ticket', async () => {
+  const { planReference } = await import('../src/lib/seo.js');
+  const { nmrcTokenFare } = await import('../src/lib/metro/fare.js');
+  assert.equal(nmrcTokenFare(1), 10);
+  assert.equal(nmrcTokenFare(2), 15);
+  assert.equal(nmrcTokenFare(6), 20);
+  assert.equal(nmrcTokenFare(16), 40);
+  assert.equal(nmrcTokenFare(20), 50);
+  assert.equal(nmrcTokenFare(20, true), 40);
+  const aquaOnly = planReference('noida-sector-51', 'pari-chowk').routes[0];
+  assert.equal(aquaOnly.fare.complete, true);
+  assert.equal(aquaOnly.fare.tickets, 1);
+  assert.equal(aquaOnly.fare.token, nmrcTokenFare(aquaOnly.legs.find(l => l.type === 'ride').stops));
+  const mixed = planReference('rajiv-chowk', 'knowledge-park-ii').routes[0];
+  assert.equal(mixed.fare.tickets, 2);
+  assert.equal(mixed.fare.token, mixed.fare.parts.reduce((a, p) => a + p.token, 0));
+});
+
+test('places: every place points at real stations and is findable by name', async () => {
+  const { PLACES, searchPlaces } = await import('../src/lib/places.js');
+  const slugs = new Set();
+  for (const p of PLACES) {
+    assert.ok(!slugs.has(p.slug), `duplicate place ${p.slug}`);
+    slugs.add(p.slug);
+    assert.ok(p.stations.length > 0, p.slug);
+    for (const s of p.stations) assert.ok(s.station && s.station.lines.length, `${p.slug} -> ${s.id}`);
+    assert.ok(p.stations[0].km == null || p.stations[0].km < 3, `${p.slug} nearest station is ${p.stations[0].km} km away`);
+  }
+  assert.equal(searchPlaces('india gate')[0].slug, 'india-gate');
+  assert.equal(searchPlaces('mall of india')[0].slug, 'dlf-mall-of-india');
+  assert.equal(searchPlaces('lotus')[0].stations[0].id, 'kalkaji-mandir');
 });

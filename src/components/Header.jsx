@@ -83,8 +83,8 @@ const Header = () => {
       icon: <MapPin className="h-4 w-4" />,
     },
     {
-      path: "/tourist-info",
-      label: "Tourist Guide",
+      path: "/places",
+      label: "Places to Visit",
       icon: <MapPin className="h-4 w-4" />,
     },
     {
@@ -119,7 +119,7 @@ const Header = () => {
       items: [
         { path: "/network", label: "Metro Lines" },
         { path: "/stations-map", label: "Interactive Map" },
-        { path: "/tourist-info", label: "Tourist Places" },
+        { path: "/places", label: "Places to Visit" },
       ],
     },
     {

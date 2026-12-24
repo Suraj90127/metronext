@@ -105,7 +105,7 @@ function RouteCard({ from, to, detailed }) {
       <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
         <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden="true" />{r.totalMinutes} min</span>
         <span>{r.interchanges} {r.interchanges === 1 ? 'change' : 'changes'} · {r.stops} stops</span>
-        {r.fare.token ? <span className="inline-flex items-center gap-0.5"><IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />{r.fare.token}{r.fare.complete ? '' : ' + separate ticket'}</span> : <span>Separate ticket</span>}
+        {r.fare.token ? <span className="inline-flex items-center gap-0.5"><IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />{r.fare.token}{r.fare.complete ? (r.fare.tickets > 1 ? ` (${r.fare.tickets} tickets)` : '') : ' + separate ticket'}</span> : <span>Separate ticket</span>}
       </span>
       {detailed && <span className="mt-2 block text-sm leading-relaxed text-slate-700">{describeRoute(result)}</span>}
       <span className="mt-2 block text-sm font-semibold text-blue-700">Platforms and every stop →</span>
