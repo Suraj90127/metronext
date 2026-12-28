@@ -1,5 +1,5 @@
 // Tell Bing, Yandex, Seznam, Naver etc. about every URL in the live sitemap via IndexNow.
-// Usage: node scripts/indexnow.mjs            (all sitemap URLs)
+// Usage: node scripts/indexnow.mjs            (all URLs in sitemap.xml + sitemap-routes.xml)
 //        node scripts/indexnow.mjs /blogs/x /route/a-to-b   (only these paths)
 // The key file public/<KEY>.txt must already be live on the site.
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mydelhimetro.in').replace(/\/$/, '');
@@ -13,8 +13,11 @@ if (!keyCheck.ok || (await keyCheck.text()).trim() !== KEY) {
 
 let urls = process.argv.slice(2).map(p => (p.startsWith('http') ? p : `${SITE}${p.startsWith('/') ? '' : '/'}${p}`));
 if (!urls.length) {
-  const xml = await (await fetch(`${SITE}/sitemap.xml`)).text();
-  urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  for (const sm of ['sitemap.xml', 'sitemap-routes.xml']) {
+    const res = await fetch(`${SITE}/${sm}`);
+    if (!res.ok) { console.log(`${sm}: HTTP ${res.status}, skipped`); continue; }
+    urls.push(...[...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+  }
 }
 
 const host = new URL(SITE).host;

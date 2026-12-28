@@ -147,14 +147,28 @@ const short = u => u.replace(ORIGIN, '') || '/';
 
 if (flag('--inspect')) {
   const paths = args.slice(args.indexOf('--inspect') + 1).filter(a => !a.startsWith('--'));
-  const results = [];
-  for (const p of paths) {
-    const inspectionUrl = p.startsWith('http') ? p : ORIGIN + p;
-    const { inspectionResult: r } = await api('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl, siteUrl: site });
-    const s = r.indexStatusResult || {};
-    results.push({ url: short(inspectionUrl), verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime || '-', googleCanonical: s.googleCanonical ? short(s.googleCanonical) : '-' });
+  // Each call takes ~5 s, so run a few at once (quota: 600/min, 2,000/day per property).
+  const results = new Array(paths.length);
+  let next = 0, done = 0;
+  async function worker() {
+    while (next < paths.length) {
+      const i = next++;
+      const inspectionUrl = paths[i].startsWith('http') ? paths[i] : ORIGIN + paths[i];
+      try {
+        const { inspectionResult: r } = await api('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl, siteUrl: site });
+        const s = r.indexStatusResult || {};
+        results[i] = { url: short(inspectionUrl), verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime || '-', googleCanonical: s.googleCanonical ? short(s.googleCanonical) : '-' };
+      } catch (e) {
+        results[i] = { url: short(inspectionUrl), verdict: 'ERROR', coverage: e.message.slice(0, 80), lastCrawl: '-', googleCanonical: '-' };
+      }
+      if (++done % 25 === 0) process.stderr.write(`  ${done}/${paths.length} checked\n`);
+    }
   }
-  console.table(results);
+  await Promise.all(Array.from({ length: Math.min(6, paths.length) }, worker));
+  const counts = {};
+  for (const r of results) counts[r.coverage] = (counts[r.coverage] || 0) + 1;
+  console.table(results.filter(r => r.coverage !== 'Submitted and indexed'));
+  console.log('Summary:', counts);
   writeFileSync(new URL('inspect.json', outDir), JSON.stringify(results, null, 2));
   process.exit(0);
 }

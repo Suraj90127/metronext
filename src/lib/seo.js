@@ -1,6 +1,6 @@
 // Shared SEO helpers: canonical site URL, route descriptions in plain language, popular stations.
 import { planJourney } from './metro/router.js';
-import { STATIONS, LINES } from './metro/network.js';
+import { STATIONS, STATION_LIST, LINES } from './metro/network.js';
 import { rupees } from './metro/fare.js';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mydelhimetro.in').replace(/\/$/, '');
@@ -79,6 +79,19 @@ export function popularPairs(limit = Infinity) {
   const out = [];
   for (const a of ids) for (const b of ids) if (a !== b) out.push([a, b]);
   return out.slice(0, limit);
+}
+
+/**
+ * Pairs with exactly one busy station at either end ("Nangloi to Anand Vihar").
+ * These long-tail routes already earn more clicks than popular-to-popular pairs,
+ * but Google only finds them through links, so they get their own sitemap.
+ */
+export function longTailPairs() {
+  const pop = new Set(POPULAR_STATION_IDS);
+  const others = STATION_LIST.map(s => s.id).filter(id => !pop.has(id));
+  const out = [];
+  for (const a of POPULAR_STATION_IDS) for (const b of others) out.push([a, b], [b, a]);
+  return out;
 }
 
 export function routeSlug(a, b) {

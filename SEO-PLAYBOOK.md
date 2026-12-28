@@ -129,8 +129,11 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | 20 Dec 2026 (Sun) | 618 | 167K | 0.37% | 7.5 | NYE blog, sitemap dates, Request indexing |
 | 21 Dec 2026 | 646 | 159K | 0.41% | 7.4 | AIIMS blog, station pages (fare table, nearby, FAQ), gsc script |
 | 22 Dec 2026 | 768 | 174K | 0.44% | 7.3 | Sarojini/Lajpat/INA market blog, demo login hataya |
-| 23 Dec 2026 | | | | | Hazrat Nizamuddin blog |
-| 24 Dec 2026 | | | | | Noida Aqua Line fares (NMRC), 36 places pages + /places, place search in route finder |
+| 23 Dec 2026 | 928 | 195K | 0.48% | 7.2 | Hazrat Nizamuddin blog |
+| 24 Dec 2026 | 1,048 | 219K | 0.48% | 7.1 | Noida Aqua Line fares (NMRC), 36 places pages + /places, place search in route finder |
+| 25 Dec 2026 | 1,097 | 228K | 0.48% | 7.1 | (off) |
+| 26 Dec 2026 | 1,131 | 230K | 0.49% | 7.1 | (off) |
+| 28 Dec 2026 | | | | | Station titles me time + fare + nearest place; /sitemap-routes.xml (21,792 long-tail routes, Phase 1); indexing check: 316/354 indexed |
 | | | | | | |
 
 **Lakshya (target):** CTR 0.3% → 2% (2–4 hafte me), clicks 331 → 1,500+/din (2–3 mahine me).

@@ -5,7 +5,7 @@ import { SERVICES, STATIONS, STATION_LIST, LINES, getStation, searchStations } f
 import { planJourney } from '../src/lib/metro/router.js';
 import { dmrcTokenFare, smartCardFare } from '../src/lib/metro/fare.js';
 import { istParts, isSundayFareDay, isPeak, isOffPeakDiscount } from '../src/lib/metro/time.js';
-import { parseRouteSlug, routeSlug, planReference, popularPairs, routeMetaTitle, routeMetaDescription } from '../src/lib/seo.js';
+import { parseRouteSlug, routeSlug, planReference, popularPairs, longTailPairs, routeMetaTitle, routeMetaDescription } from '../src/lib/seo.js';
 import { shareLink, shareMessage, whatsappUrl } from '../src/lib/shareRoute.js';
 
 const WEEKDAY_10AM = new Date('2026-12-02T04:30:00Z'); // Wednesday 10:00 IST
@@ -333,4 +333,17 @@ test('places: every place points at real stations and is findable by name', asyn
   assert.equal(searchPlaces('india gate')[0].slug, 'india-gate');
   assert.equal(searchPlaces('mall of india')[0].slug, 'dlf-mall-of-india');
   assert.equal(searchPlaces('lotus')[0].stations[0].id, 'kalkaji-mandir');
+});
+
+test('long-tail route sitemap: valid, unique, no overlap with the main sitemap', () => {
+  const tail = longTailPairs();
+  const slugs = tail.map(([a, b]) => routeSlug(a, b));
+  assert.equal(new Set(slugs).size, slugs.length, 'no duplicates');
+  assert.ok(slugs.length < 50000, 'one sitemap file holds at most 50,000 URLs');
+  const main = new Set(popularPairs().map(([a, b]) => routeSlug(a, b)));
+  for (const s of slugs) {
+    assert.ok(!main.has(s), `${s} is already in /sitemap.xml`);
+    assert.ok(parseRouteSlug(s), `${s} parses`);
+  }
+  assert.ok(slugs.includes('nangloi-to-anand-vihar'));
 });

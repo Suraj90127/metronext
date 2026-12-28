@@ -114,13 +114,19 @@ export function generateMetadata({ params }) {
   const st = r.station;
   const lines = st.lines.map(l => LINES[l].name).join(', ');
   const shortLines = st.lines.map(l => LINES[l].name.replace(/ \(.*\)$/, '')).join(', ');
-  const title = `${st.name} Metro Station (${shortLines}): Platform, Next Station & Routes`;
-  // Lead with the facts people search for: which platform goes where.
+  const place = PLACES.find(p => p.stations[0]?.station.id === st.id);
+  const title = `${st.name} Metro Station (${shortLines}): Platforms, Fare${place ? ' & Nearby Places' : ' & Routes'}`;
+  // Lead with the facts people search for: which platform goes where, then one real trip.
   const dirs = serviceRows(st).slice(0, 4).map(r => {
     const where = r.circular ? `next stop ${r.next.name}` : `towards ${r.towards.join(' / ') || r.next.name}`;
     return r.platform ? `Platform ${String(r.platform).replace('/', ' or ')} ${where}` : `${LINES[r.line].name.replace(/ \(.*\)$/, '')} ${where}`;
   });
-  const description = `${st.name} (${st.hindi}) is on the ${lines}${st.lines.length > 1 ? ' (interchange)' : ''}. ${dirs.join('; ')}. Next stations, routes and fare from here.`;
+  // One real trip with time and fare: Rajiv Chowk for Delhi, Noida City Centre for Aqua Line stations.
+  const hubId = st.lines.every(l => l === 'aqua') ? 'noida-city-centre' : 'rajiv-chowk';
+  const trip = hubTrips(st, HUBS.length).find(t => t.to.id === hubId) || hubTrips(st, 1)[0];
+  const tripText = trip ? ` To ${trip.to.name}: ${trip.minutes} min, ${trip.fare}.` : '';
+  const placeText = place ? ` Nearest metro for ${place.name}.` : '';
+  const description = `${st.name} (${st.hindi}) is on the ${lines}${st.lines.length > 1 ? ' (interchange)' : ''}.${tripText}${placeText} ${dirs.join('; ')}.`;
   return { title, description, alternates: { canonical: `${SITE_URL}/station/${st.id}` }, openGraph: { title, description, url: `${SITE_URL}/station/${st.id}`, images: ['/og-image.png'] } };
 }
 
