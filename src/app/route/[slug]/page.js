@@ -5,6 +5,7 @@ import JourneyPlanner from '../../../components/journey/JourneyPlanner';
 import { SITE_URL, describeRoute, routeMetaTitle, routeMetaDescription, parseRouteSlug, planReference, popularPairs, routeSlug, POPULAR_STATION_IDS } from '../../../lib/seo';
 import { STATIONS, getStation } from '../../../lib/metro/network';
 import { rupees } from '../../../lib/metro/fare';
+import { fareText } from '../../../lib/shareRoute';
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -93,8 +94,19 @@ export default function RoutePage({ params }) {
             {[r.from, r.to].filter(s => s.aliases?.length).map(s => `${s.name} is also written ${s.aliases.join(' / ')}`).join('. ')}.
           </p>
         )}
-        <p className="mb-6 mt-4 max-w-3xl text-slate-700">{summary}</p>
+        {/* Quick answer first, then the planner, so on a phone "Find route" is on the first screen. The long description follows below. */}
+        <ul className="mb-5 mt-3 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+          <li className="rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200">⏱ ~{route.totalMinutes} min</li>
+          <li className="rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200">{route.interchanges === 0 ? 'No change' : `${route.interchanges} change${route.interchanges > 1 ? 's' : ''}`}</li>
+          <li className="rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200">{route.stationsCount} stations</li>
+          <li className="rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200">🎫 {fareText(route.fare)}</li>
+        </ul>
         <JourneyPlanner heading="Check for your travel time" initialFrom={r.from.id} initialTo={r.to.id} initialResult={result} />
+
+        <section className="mt-10">
+          <h2 className="mb-2 text-xl font-bold text-slate-900">{r.from.name} to {r.to.name} by metro: route in short</h2>
+          <p className="max-w-3xl text-slate-700">{summary}</p>
+        </section>
 
         <section className="mt-10 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
