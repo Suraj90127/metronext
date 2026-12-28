@@ -87,6 +87,12 @@ export default function RoutePage({ params }) {
         </nav>
         <h1 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{r.from.name} to {r.to.name} Metro Route</h1>
         <p className="mt-1 text-slate-500">{r.from.hindi} से {r.to.hindi} मेट्रो रूट</p>
+        {[r.from, r.to].some(s => s.aliases?.length) && (
+          <p className="mt-1 text-sm text-slate-500">
+            {/* Other spellings and old names people search with, e.g. Sikandarpur for Sikanderpur. */}
+            {[r.from, r.to].filter(s => s.aliases?.length).map(s => `${s.name} is also written ${s.aliases.join(' / ')}`).join('. ')}.
+          </p>
+        )}
         <p className="mb-6 mt-4 max-w-3xl text-slate-700">{summary}</p>
         <JourneyPlanner heading="Check for your travel time" initialFrom={r.from.id} initialTo={r.to.id} initialResult={result} />
 
