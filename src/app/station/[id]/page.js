@@ -67,6 +67,18 @@ function hubTrips(st, limit = 8) {
   return out;
 }
 
+/** Every other station, grouped by first letter: [{ letter, ids }]. */
+function allRoutesAZ(fromId) {
+  const groups = new Map();
+  const others = STATION_LIST.filter(s => s.id !== fromId).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  for (const s of others) {
+    const letter = /[a-z]/i.test(s.name[0]) ? s.name[0].toUpperCase() : '#';
+    if (!groups.has(letter)) groups.set(letter, []);
+    groups.get(letter).push(s.id);
+  }
+  return [...groups].map(([letter, ids]) => ({ letter, ids }));
+}
+
 function nearbyStations(st, limit = 4) {
   if (st.lat == null) return [];
   const rad = d => (d * Math.PI) / 180;
@@ -138,6 +150,7 @@ export default function StationPage({ params }) {
   const rows = serviceRows(st);
   const walk = WALKWAY_INDEX[st.id] || [];
   const popular = POPULAR_STATION_IDS.filter(id => id !== st.id).slice(0, 16);
+  const allRoutes = allRoutesAZ(st.id);
   const trips = hubTrips(st);
   const near = nearbyStations(st);
   const faq = faqs(st, rows, trips, near);
@@ -284,6 +297,27 @@ export default function StationPage({ params }) {
               <li key={id}><Link href={`/route/${routeSlug(st.id, id)}`} className="inline-block rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-700 hover:bg-slate-50">{st.name} to {STATIONS[id].name}</Link></li>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="mb-3 text-xl font-bold text-slate-900">Routes from {st.name} to every station</h2>
+          {/* Links to all other stations, A–Z, so every route page can be reached (and crawled) from here. Plain <a> keeps the payload small. */}
+          <details className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+            <summary className="cursor-pointer font-semibold text-blue-700">Show all {allRoutes.reduce((n, g) => n + g.ids.length, 0)} routes from {st.name} (A–Z)</summary>
+            <div className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+              {allRoutes.map(g => (
+                <p key={g.letter}>
+                  <span className="mr-2 font-bold text-slate-900">{g.letter}</span>
+                  {g.ids.map((id, i) => (
+                    <React.Fragment key={id}>
+                      {i > 0 && ' · '}
+                      <a href={`/route/${routeSlug(st.id, id)}`} className="hover:text-blue-700 hover:underline">{STATIONS[id].name}</a>
+                    </React.Fragment>
+                  ))}
+                </p>
+              ))}
+            </div>
+          </details>
         </section>
 
         <section className="mt-10">
