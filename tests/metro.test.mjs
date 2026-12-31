@@ -254,9 +254,11 @@ test('blog: every line has a guide, slugs are unique and internal links resolve'
   const footer = fs.readFileSync(new URL('../src/components/Footer.jsx', import.meta.url), 'utf8');
   const hrefs = [...JSON.stringify(POSTS).matchAll(/\]\((\/[^)]+)\)/g)].map(m => m[1])
     .concat([...footer.matchAll(/\['(\/blogs\/[^']+)'/g)].map(m => m[1]));
+  const { PLACE_BY_SLUG } = await import('../src/lib/places.js');
   for (const h of hrefs) {
     if (h.startsWith('/station/')) assert.ok(STATIONS[h.slice(9)], h);
     else if (h.startsWith('/blogs/')) assert.ok(slugs.has(h.slice(7)), h);
+    else if (h === '/places' || h.startsWith('/places/')) assert.ok(h === '/places' || PLACE_BY_SLUG[h.slice(8)], h);
     else assert.ok(staticPages.has(h), h);
   }
   for (const p of POSTS) {

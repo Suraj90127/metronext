@@ -376,6 +376,7 @@ const newYearEve = {
     { route: ['noida-city-centre', 'barakhamba-road'] },
     { route: ['millennium-city-centre-gurugram', 'patel-chowk'] },
     { h2: 'Other New Year spots by metro' },
+    { p: 'Heading to a party in Gurugram, Delhi or Noida? See [New Year party and club areas with the nearest metro station](/blogs/new-year-party-places-gurugram-delhi-noida-nearest-metro): Cyber Hub, Golf Course Road, Hauz Khas Village, Aerocity, Noida Sector 18 and more.' },
     { ul: [
       `**India Gate:** ${sl('central-secretariat')} or ${sl('khan-market')}, then walk about 20 minutes. Roads around Kartavya Path are usually closed to traffic that night.`,
       `**Hauz Khas Village:** ${sl('hauz-khas')} (${linesOf('hauz-khas')}).`,
@@ -579,7 +580,104 @@ const nizamuddin = {
   ],
 };
 
-const HANDWRITTEN = [nizamuddin, markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+const partyAreas = {
+  slug: 'new-year-party-places-gurugram-delhi-noida-nearest-metro',
+  category: 'tourist-guide',
+  date: '2026-12-31',
+  updated: '2026-12-31',
+  title: 'New Year Party & Club Areas in Gurugram, Delhi, Noida: Nearest Metro Station',
+  shortTitle: 'Party areas & nearest metro',
+  description: 'Cyber Hub, Golf Course Road, Sector 29, Sector 40, Hauz Khas Village, CP, Aerocity and Noida Sector 18: the nearest metro station for each party area, routes, last trains and getting home.',
+  tags: ["New Year's Eve", 'Gurugram', 'Cyber Hub', 'Nightlife', 'Noida', 'Delhi'],
+  body: [
+    { p: `Planning a New Year's Eve party in Gurugram, Delhi or Noida? The big party areas are all close to a metro station, so you can skip the traffic and the parking hunt on the way there. This guide lists each area with its nearest station and a ready route, with **Gurugram first** because Cyber Hub and Golf Course Road draw the biggest crowds.` },
+    { note: '**Quick answer:** Cyber Hub → **Cyber City** (Rapid Metro, about 300 m). Golf Course Road → **Sector 42-43 to Sector 55-56** (Rapid Metro). MG Road malls → **MG Road** (Yellow Line). Sector 29 → **IFFCO Chowk** or **Millennium City Centre Gurugram**. Sector 40 → **Millennium City Centre Gurugram**. Hauz Khas Village → **Green Park** or **Hauz Khas**. Connaught Place → **Barakhamba Road / Janpath / Patel Chowk** (avoid Rajiv Chowk after 9 PM). Noida → **Noida Sector 18**.' },
+    { note: "**Getting home after midnight:** the metro does not usually run all night on 31 December. Last Delhi Metro trains leave the terminal stations at about 11:30 PM, the Rapid Metro runs until about midnight and the Noida Aqua Line stops around 10 PM. Use the metro to get there, and plan a cab or a sober driver for the way back. See the [New Year's Eve metro guide](/blogs/delhi-metro-new-year-eve-31-december-timings) for the Rajiv Chowk exit rule." },
+
+    { h2: 'Gurugram party areas and the nearest metro' },
+    { table: {
+      head: ['Party area', 'Nearest metro station', 'Line'],
+      rows: [
+        ['Cyber Hub (DLF Cyber City)', `${sl('cyber-city')} (about 300 m)`, 'Rapid Metro'],
+        ['Golf Course Road bars & hotels', `${sl('sector-42-43')}, ${sl('sector-53-54')}, ${sl('sector-54-chowk')}, ${sl('sector-55-56')}`, 'Rapid Metro'],
+        ['MG Road malls & restaurants', `${sl('mg-road')}`, 'Yellow Line'],
+        ['Sector 29 & Leisure Valley', `${sl('iffco-chowk')} or ${sl('millennium-city-centre-gurugram')}, then a short auto ride`, 'Yellow Line'],
+        ['Sector 40 clubs & cafes', `${sl('millennium-city-centre-gurugram')}, then a short auto ride`, 'Yellow Line'],
+        ['DLF Phase 2 & 3 offices area', `${sl('dlf-phase-2')}, ${sl('dlf-phase-3')}, ${sl('moulsari-avenue')}`, 'Rapid Metro'],
+      ],
+    } },
+
+    { h2: 'Cyber Hub: Cyber City Rapid Metro station' },
+    { p: `Cyber Hub is Gurugram's busiest party street, with dozens of pubs, bars and restaurants in one walkable lane. The nearest station is ${sl('cyber-city')} on the ${lineLink('rapid')}, about 300 m away; ${sl('dlf-phase-2')} is the next closest at under 1 km. See the [Cyber Hub page](/places/cyber-hub-gurugram) for more.` },
+    { p: `From Delhi, take the Yellow Line to ${sl('sikanderpur')} and change to the Rapid Metro there. The Rapid Metro is priced separately from Delhi Metro, so keep your smart card topped up or buy a separate ticket at Sikanderpur.` },
+    { routes: [['rajiv-chowk', 'cyber-city'], ['hauz-khas', 'cyber-city'], ['noida-sector-18', 'cyber-city'], ['new-delhi', 'cyber-city']] },
+
+    { h2: 'Golf Course Road: Rapid Metro all the way' },
+    { p: `The rooftop bars, hotel parties and restaurants along Golf Course Road sit on the southern loop of the ${lineLink('rapid')}. Get off at ${sl('sector-42-43')}, ${sl('sector-53-54')}, ${sl('sector-54-chowk')} or ${sl('sector-55-56')}, whichever is closest to your venue, then walk or take a short auto ride.` },
+    { routes: [['rajiv-chowk', 'sector-53-54'], ['millennium-city-centre-gurugram', 'sector-54-chowk']] },
+
+    { h2: 'Sector 29 and Sector 40: Yellow Line, then a short auto' },
+    { p: `**Sector 29** is one of Gurugram's oldest party hubs, with clubs, pubs and restaurants around the Leisure Valley area. It sits between ${sl('iffco-chowk')} and ${sl('millennium-city-centre-gurugram')} on the ${lineLink('yellow')}; get off at either and take a short auto or cab ride to your venue.` },
+    { p: `**Sector 40** has a growing number of clubs and cafes. The closest station is ${sl('millennium-city-centre-gurugram')}, the last stop of the Yellow Line, followed by a short auto ride. Autos and cabs wait outside the station, but expect a queue late at night on 31 December.` },
+    { routes: [['rajiv-chowk', 'millennium-city-centre-gurugram'], ['kashmere-gate', 'iffco-chowk'], ['hauz-khas', 'millennium-city-centre-gurugram']] },
+
+    { h2: 'MG Road malls' },
+    { p: `The malls along MG Road have restaurants and party venues and are right next to ${sl('mg-road')} on the ${lineLink('yellow')}, two stops before Millennium City Centre Gurugram.` },
+    { routes: [['rajiv-chowk', 'mg-road']] },
+
+    { h2: 'Delhi party areas and the nearest metro' },
+    { table: {
+      head: ['Party area', 'Nearest metro station', 'Line'],
+      rows: [
+        ['Connaught Place (CP)', `${sl('barakhamba-road')}, ${sl('janpath')}, ${sl('patel-chowk')} (under 1 km)`, 'Blue / Violet / Yellow'],
+        ['Hauz Khas Village', `${sl('green-park')} (about 1.4 km) or ${sl('hauz-khas')} (about 1.6 km)`, 'Yellow / Magenta'],
+        ['Aerocity hotels', `${sl('delhi-aerocity')}`, 'Airport Express'],
+        ['Khan Market', `${sl('khan-market')} (about 300 m)`, 'Violet Line'],
+        ['Saket malls (Select Citywalk area)', `${sl('saket')} or ${sl('malviya-nagar')}, then a short walk or auto`, 'Yellow Line'],
+        ['Rajouri Garden main market', `${sl('rajouri-garden')}`, 'Blue / Pink'],
+        ['Greater Kailash M-Block market', `${sl('greater-kailash')} or ${sl('kailash-colony')}, then a short auto ride`, 'Magenta / Violet'],
+      ],
+    } },
+    { p: `**Connaught Place** has the most crowds on 31 December. In past years ${sl('rajiv-chowk')} stopped allowing exits from about 9 PM, so get off at Barakhamba Road, Janpath or Patel Chowk and walk in. CP roads are also closed to cars from the evening.` },
+    { p: `**Hauz Khas Village** is about 1.4 km from ${sl('green-park')} and 1.6 km from ${sl('hauz-khas')}: a 20-minute walk or a quick auto. See the [Hauz Khas Village page](/places/hauz-khas-village).` },
+    { p: `**Aerocity** hotel parties are next to ${sl('delhi-aerocity')} on the ${lineLink('airport')}, which needs its own ticket and runs fast from New Delhi.` },
+    { routes: [['noida-city-centre', 'barakhamba-road'], ['millennium-city-centre-gurugram', 'green-park'], ['new-delhi', 'delhi-aerocity'], ['dwarka-sector-21', 'rajouri-garden']] },
+
+    { h2: 'Noida party areas and the nearest metro' },
+    { table: {
+      head: ['Party area', 'Nearest metro station', 'Line'],
+      rows: [
+        ['Sector 18 market', `${sl('noida-sector-18')} (about 400 m)`, 'Blue Line'],
+        ['DLF Mall of India', `${sl('noida-sector-18')} (about 600 m)`, 'Blue Line'],
+        ['Sector 38A (Worlds of Wonder area)', `${sl('noida-sector-18')} (about 800 m) or ${sl('botanical-garden')} (about 900 m)`, 'Blue / Magenta'],
+      ],
+    } },
+    { p: `Noida's party crowd heads to Sector 18 and the malls around it, all within walking distance of ${sl('noida-sector-18')} on the ${lineLink('blue')}. From Greater Noida, remember that the ${lineLink('aqua')} stops around 10 PM and needs a separate Noida Metro ticket.` },
+    { routes: [['rajiv-chowk', 'noida-sector-18'], ['millennium-city-centre-gurugram', 'noida-sector-18'], ['pari-chowk', 'noida-sector-18']] },
+
+    { h2: 'Tips for a safe New Year night' },
+    { ul: [
+      '**Go early, come back by cab:** trains get very crowded after 7 PM, and most lines stop before midnight.',
+      '**Top up your smart card before you leave.** Token and QR queues are very long on 31 December, and Rapid Metro, Airport Express and Noida Aqua Line are priced separately.',
+      '**Never drink and drive.** Police run heavy checks across Delhi, Gurugram and Noida on New Year\'s Eve. Book a cab or choose a sober driver.',
+      '**Expect cab surge after midnight.** Walking 10 minutes away from the busiest spot (Cyber Hub, CP) often gets a cab faster.',
+      '**Share your route** with friends on WhatsApp from the [route finder](/route-planner), so everyone knows the line and the station to meet at.',
+    ] },
+    { note: 'Plan your exact trip in the [route finder](/route-planner): type the area name (for example "Cyber Hub" or "Hauz Khas Village") and it picks the nearest station for you. More places are listed on [places to visit by metro](/places).' },
+  ],
+  faq: [
+    { q: 'Which metro station is nearest to Cyber Hub Gurugram?', a: 'Cyber City station on the Rapid Metro, about 300 m from Cyber Hub. From Delhi, take the Yellow Line to Sikanderpur and change to the Rapid Metro.' },
+    { q: 'Which metro station is nearest to Hauz Khas Village?', a: 'Green Park (Yellow Line) is about 1.4 km away and Hauz Khas (Yellow and Magenta Lines) about 1.6 km. Walk about 20 minutes or take an auto.' },
+    { q: 'Which metro station is nearest to Sector 29 Gurugram?', a: 'Sector 29 lies between IFFCO Chowk and Millennium City Centre Gurugram, both on the Yellow Line. Get off at either and take a short auto or cab ride to your venue.' },
+    { q: 'Which metro station is nearest to Sector 40 Gurugram?', a: 'Millennium City Centre Gurugram, the last station of the Yellow Line, followed by a short auto ride.' },
+    { q: 'Which metro station is best for Golf Course Road, Gurugram?', a: 'The Rapid Metro runs along Golf Course Road with stations at Sector 42-43, Sector 53-54, Sector 54 Chowk and Sector 55-56. Pick the one closest to your venue.' },
+    { q: 'Will the metro run after midnight on New Year\'s Eve?', a: 'Not usually. Last Delhi Metro trains leave terminal stations at about 11:30 PM, the Rapid Metro runs until about midnight and the Noida Aqua Line stops around 10 PM. Plan a cab for the way back.' },
+    { q: 'Which metro station is nearest to Sector 18 Noida market?', a: 'Noida Sector 18 on the Blue Line, about 400 m from the market. DLF Mall of India is about 600 m from the same station.' },
+    { q: 'Gurugram me New Year party ke liye kaunsa metro station sabse paas hai?', a: 'Cyber Hub ke liye Cyber City (Rapid Metro), Golf Course Road ke liye Sector 53-54 ya Sector 54 Chowk (Rapid Metro), MG Road malls ke liye MG Road, Sector 29 ke liye IFFCO Chowk ya Millennium City Centre, aur Sector 40 ke liye Millennium City Centre (sab Yellow Line). Delhi se Sikanderpur par Yellow Line se Rapid Metro me change karein. Wapsi ke liye cab plan karein.' },
+  ],
+};
+
+const HANDWRITTEN = [partyAreas, nizamuddin, markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {

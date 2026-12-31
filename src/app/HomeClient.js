@@ -208,6 +208,16 @@ const HomeClient = () => {
             </div>
           </div>
 
+          {/* Seasonal highlight: New Year's Eve guides. Remove after the first week of January. */}
+          <div className="mx-auto mt-4 max-w-3xl rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-sm">
+            <p className="font-bold">🎉 New Year&apos;s Eve by metro</p>
+            <p className="mt-1">
+              <Link href="/blogs/new-year-party-places-gurugram-delhi-noida-nearest-metro" className="font-semibold text-blue-700 underline">Party areas &amp; nearest metro: Cyber Hub, Golf Course Road, HKV, CP, Noida</Link>
+              {' · '}
+              <Link href="/blogs/delhi-metro-new-year-eve-31-december-timings" className="font-semibold text-blue-700 underline">31 Dec last train &amp; Rajiv Chowk exit</Link>
+            </p>
+          </div>
+
           <div ref={statsRef} className="mx-auto mt-4 grid max-w-3xl grid-cols-4 sm:mt-6 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white/80 py-3 text-center shadow-sm lg:mt-10">
             {stats.map((stat, index) => (
               <div key={index} className="px-1">
