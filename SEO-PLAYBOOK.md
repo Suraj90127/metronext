@@ -73,7 +73,7 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | Kab publish | Topic | Main keyword |
 |---|---|---|
 | ✅ Live | New Year's Eve 31 Dec metro guide | delhi metro timing new year |
-| **29–30 Dec** | ↑ usi article me DMRC ka 2026 notice jodna | – |
+| ✅ 31 Dec | ↑ NYE article update (2026 notice nahi mila; 2023/2024 pattern + aaj raat ka plan + FAQ) | – |
 | ✅ Live (21 Dec) | AIIMS / Safdarjung hospital metro station | aiims metro station |
 | ✅ Live (22 Dec) | Sarojini Nagar, Lajpat Nagar, INA market by metro | sarojini nagar metro station |
 | ✅ Live (23 Dec) | Hazrat Nizamuddin station se metro | nizamuddin railway station metro |
@@ -133,7 +133,11 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | 24 Dec 2026 | 1,048 | 219K | 0.48% | 7.1 | Noida Aqua Line fares (NMRC), 36 places pages + /places, place search in route finder |
 | 25 Dec 2026 | 1,097 | 228K | 0.48% | 7.1 | (off) |
 | 26 Dec 2026 | 1,131 | 230K | 0.49% | 7.1 | (off) |
-| 28 Dec 2026 | | | | | Station titles me time + fare + nearest place; /sitemap-routes.xml (21,792 long-tail routes, Phase 1); indexing check: 316/354 indexed; route pages me alias spelling (Sikandarpur); station pages se sabhi 274 routes ke links (competitor delhimetrorail.info jaisa) |
+| 27 Dec 2026 | 1,148 | 226K | 0.51% | 7.1 | (off) |
+| 28 Dec 2026 | 1,225 | 230K | 0.53% | 7.1 | Station titles me time + fare + nearest place; /sitemap-routes.xml (21,792 long-tail routes, Phase 1); indexing check: 316/354 indexed; route pages me alias spelling (Sikandarpur); station pages se sabhi 274 routes ke links (competitor delhimetrorail.info jaisa) |
+| 29 Dec 2026 | 1,298 | 247K | 0.53% | 7.0 | Route page: quick facts + planner upar (mobile); GSC re-login; 11 requested URLs indexed; long-tail sample 8/30 indexed |
+| 30 Dec 2026 | | | | | aaPanel VPS down (502) → site Hostinger managed Node hosting par (1-month trial); full live check OK |
+| 31 Dec 2026 | | | | | NYE blog update (31 Dec); GSC live test pending (CDN 403 to spoofed Googlebot) |
 | | | | | | |
 
 **Lakshya (target):** CTR 0.3% → 2% (2–4 hafte me), clicks 331 → 1,500+/din (2–3 mahine me).

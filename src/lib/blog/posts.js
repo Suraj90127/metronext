@@ -333,23 +333,30 @@ const newYearEve = {
   slug: 'delhi-metro-new-year-eve-31-december-timings',
   category: 'travel-tips',
   date: '2026-12-18',
-  updated: '2026-12-18',
+  updated: '2026-12-31',
   title: "Delhi Metro on New Year's Eve 2026: 31 December Timings, Last Train & Rajiv Chowk Exit",
   shortTitle: "New Year's Eve metro guide",
   description: "Will Delhi Metro run late on 31 December 2026? Last train times, the Rajiv Chowk exit restriction seen every New Year's Eve, stations to use for Connaught Place and India Gate, and tips.",
   tags: ["New Year's Eve", 'Timings', 'Rajiv Chowk', 'Connaught Place'],
   body: [
     { p: `On 31 December huge crowds head to Connaught Place, India Gate, Hauz Khas and Gurugram's Cyber Hub, and the metro is the easiest way to get there and back. The one place that changes every year is ${sl('rajiv-chowk')}, the station under Connaught Place.` },
-    { note: "**2026 update:** DMRC usually announces its New Year's Eve arrangements a day or two before 31 December. We will update this page as soon as the 2026 advisory is out. Until then, plan with the pattern of past years below." },
+    { note: "**Update, 31 December 2026 (morning):** we could not find a DMRC New Year's Eve notice for 2026 yet, in the news or on DMRC's channels. In past years the notice came out on 30 or 31 December, so check DMRC's official X account (@OfficialDMRC) before you leave. Until then, plan for the same rules as past years: **Rajiv Chowk exits may close from about 9 PM**, and QR tickets to Rajiv Chowk on the DMRC app may stop from about 8 PM." },
+    { h2: "Tonight's quick plan" },
+    { ul: [
+      'Going to Connaught Place after 8 PM? Get off at Barakhamba Road, Patel Chowk or Janpath instead of Rajiv Chowk.',
+      'Buy your return ticket or recharge your smart card **before** you leave home.',
+      'Want to see in the New Year at CP or India Gate? Plan to get home by road, because trains do not usually run all night.',
+      'Taking the metro home? Leave by about 11 PM; last trains leave the terminal stations at about 11:30 PM.',
+    ] },
     { h2: "What happened on past New Year's Eves" },
     { table: {
       head: ['Year', 'Rajiv Chowk on 31 December'],
       rows: [
         ['2023', 'No exit from 9 PM; entry allowed until the last train'],
-        ['2024', 'First announced: no exit from 9 PM. Revised a day later: station open, only gates 5 and 6 closed'],
+        ['2024', 'No exit from 9 PM (entry allowed until the last train); QR tickets to Rajiv Chowk not issued on the DMRC app after 8 PM. A revision a day later kept the station open with only gates 5 and 6 closed'],
       ],
     } },
-    { p: 'Every other station ran on the normal timetable both years.' },
+    { p: 'Every other station ran on the normal timetable both years. In 2024 Delhi Traffic Police also closed Connaught Place to vehicles without a pass from 8 PM until the celebrations ended after midnight.' },
     { p: 'In short: you can usually still **board** at Rajiv Chowk late in the evening, but getting **out** there after about 9 PM may be blocked or limited to some gates. Connaught Place roads are also closed to vehicles from the evening, so do not plan on a cab drop at CP.' },
     { h2: 'Metro timings on 31 December' },
     { ul: [
@@ -389,6 +396,8 @@ const newYearEve = {
     { q: 'Is Rajiv Chowk metro station closed on New Year\'s Eve?', a: 'In recent years DMRC has not closed it for boarding, but has restricted exits from about 9 PM to control crowds at Connaught Place. In 2024 the rule was revised so only gates 5 and 6 were closed.' },
     { q: 'Which metro station is best for Connaught Place on New Year\'s Eve?', a: 'Barakhamba Road (Blue Line), Patel Chowk (Yellow Line) and Janpath (Violet Line) are all a short walk from CP and much less crowded than Rajiv Chowk.' },
     { q: '31 December ko Delhi Metro kitne baje tak chalegi?', a: 'Aam taur par normal timetable chalta hai: aakhri train terminal stations se lagbhag 11:30 PM par nikalti hai. Rajiv Chowk par raat 9 baje ke baad exit band ho sakta hai, isliye Barakhamba Road ya Patel Chowk use karein.' },
+    { q: 'Has DMRC announced the 2026 New Year\'s Eve arrangements?', a: 'As of the morning of 31 December 2026 we could not find a 2026 notice. Check DMRC\'s official X account (@OfficialDMRC) before you travel. In 2023 and 2024 DMRC closed the Rajiv Chowk exits from 9 PM while keeping entry open until the last train.' },
+    { q: 'Can I buy a QR ticket to Rajiv Chowk on New Year\'s Eve?', a: 'In 2024 the DMRC app stopped issuing QR tickets to Rajiv Chowk after 8 PM. Buy a ticket to Barakhamba Road, Patel Chowk or Janpath instead, or use a smart card.' },
   ],
 };
 
