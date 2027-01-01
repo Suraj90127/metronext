@@ -354,7 +354,7 @@ const Header = () => {
                   <Mail className="h-5 w-5 mr-3" />
                   <div>
                     <div className="font-semibold">feedback@dmrc.org</div>
-                    <div className="text-sm">Email Support</div>
+                    <div className="text-sm">DMRC official feedback</div>
                   </div>
                 </a>
               </div>

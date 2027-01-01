@@ -30,9 +30,9 @@ import {
 } from 'lucide-react';
 
 const PrivacyPolicyComponent = () => {
-  const lastUpdated = 'January 10, 2024';
+  const lastUpdated = 'January 1, 2027';
   const domain = 'mydelhimetro.in';
-  const email = 'privacy@mydelhimetro.in';
+  const email = 'contact@mydelhimetro.in';
 
   // Required sections for AdSense compliance
   const essentialSections = [

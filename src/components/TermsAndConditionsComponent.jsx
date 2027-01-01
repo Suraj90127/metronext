@@ -6,11 +6,7 @@ import { Shield, AlertCircle, FileText, Lock, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const TermsAndConditionsComponent = () => {
-  const lastUpdated = new Date().toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const lastUpdated = '1 January 2027';
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
@@ -194,7 +190,7 @@ const TermsAndConditionsComponent = () => {
                 For questions about these Terms and Conditions, please contact us at:
               </p>
               <p className="text-blue-600 font-medium mt-2">
-                Email: legal@delhimetrogui.de
+                Email: <a href="mailto:contact@mydelhimetro.in" className="hover:underline">contact@mydelhimetro.in</a>
               </p>
             </div>
 

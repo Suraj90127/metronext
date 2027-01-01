@@ -48,7 +48,7 @@ export default function ContactComponent() {
     setStatus({ state: 'loading', message: 'Sending your message…' });
     try {
       const res = await emailjs.send('service_it8sv78', 'template_8ripg6c', {
-        to_email: 'surajsingh26574@gmail.com',
+        to_email: 'contact@mydelhimetro.in',
         from_name: form.name,
         from_email: form.email,
         subject: form.subject,
@@ -128,7 +128,8 @@ export default function ContactComponent() {
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <h2 className="flex items-center gap-2 font-bold text-slate-900"><Mail className="h-5 w-5 text-blue-600" aria-hidden="true" /> About this website</h2>
               <p className="mt-2 text-sm text-slate-600">
-                Route, platform, fare or station corrections, suggestions and advertising enquiries: use the form.
+                Route, platform, fare or station corrections, suggestions and advertising enquiries: use the form, or email{' '}
+                <a href="mailto:contact@mydelhimetro.in" className="font-semibold text-blue-700 hover:underline">contact@mydelhimetro.in</a>.
                 Read more <Link href="/about" className="font-medium text-blue-700 hover:underline">about us</Link>.
               </p>
             </div>

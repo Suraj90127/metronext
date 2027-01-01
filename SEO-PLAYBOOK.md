@@ -137,8 +137,8 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | 27 Dec 2026 | 1,148 | 226K | 0.51% | 7.1 | (off) |
 | 28 Dec 2026 | 1,225 | 230K | 0.53% | 7.1 | Station titles me time + fare + nearest place; /sitemap-routes.xml (21,792 long-tail routes, Phase 1); indexing check: 316/354 indexed; route pages me alias spelling (Sikandarpur); station pages se sabhi 274 routes ke links (competitor delhimetrorail.info jaisa) |
 | 29 Dec 2026 | 1,298 | 247K | 0.53% | 7.0 | Route page: quick facts + planner upar (mobile); GSC re-login; 11 requested URLs indexed; long-tail sample 8/30 indexed |
-| 30 Dec 2026 | | | | | aaPanel VPS down (502) → site Hostinger managed Node hosting par (1-month trial); full live check OK |
-| 31 Dec 2026 | | | | | NYE blog update (31 Dec); GSC live test OK (URL available to Google); Hostinger auto-deploy on git push; Cloud billing closed; AdSense profile fixed (name/PAN) |
+| 30 Dec 2026 | 1,730 | 310K | 0.56% | 7.0 | **Record** (+33%); NYE blog 24–30 Dec: 102 clicks, pos 4.9. aaPanel VPS down (502) → site Hostinger managed Node hosting par (1-month trial); full live check OK |
+| 31 Dec 2026 | | | | | NYE blog update (31 Dec) + evening advisory (CP 7 PM, Gurugram 4 PM–2 AM, Noida 2 PM); New Year notice on all route/station pages (auto-hides 2 Jan 00:00 IST); party blog indexed; GSC live test OK (URL available to Google); Hostinger auto-deploy on git push; Cloud billing closed; AdSense profile fixed (name/PAN) |
 | | | | | | |
 
 **Lakshya (target):** CTR 0.3% → 2% (2–4 hafte me), clicks 331 → 1,500+/din (2–3 mahine me).

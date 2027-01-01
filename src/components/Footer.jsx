@@ -74,6 +74,7 @@ export default function Footer() {
             <Link href="/terms-and-conditions" className="hover:text-white">Terms</Link>
             <Link href="/disclaimer" className="hover:text-white">Disclaimer</Link>
             <a href="/sitemap.xml" className="hover:text-white">Sitemap</a>
+            <a href="mailto:contact@mydelhimetro.in" className="hover:text-white">contact@mydelhimetro.in</a>
           </nav>
         </div>
       </div>
