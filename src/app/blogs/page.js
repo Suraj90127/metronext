@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 const ICONS = { 'route-guides': Route, 'metro-lines': TrainFront, 'fares-tickets': Ticket, 'travel-tips': Clock3, 'tourist-guide': Landmark };
-const FEATURED = ['new-year-party-places-gurugram-delhi-noida-nearest-metro', 'delhi-metro-new-year-eve-31-december-timings', 'sarojini-nagar-lajpat-nagar-ina-market-by-metro', 'aiims-safdarjung-hospital-metro-station-guide', 'delhi-metro-fare-chart-2026'];
+const FEATURED = ['hazrat-nizamuddin-railway-station-metro-guide', 'sarojini-nagar-lajpat-nagar-ina-market-by-metro', 'aiims-safdarjung-hospital-metro-station-guide', 'delhi-metro-fare-chart-2026'];
 
 function PostCard({ post, large = false }) {
   const Icon = ICONS[post.category] || Map;

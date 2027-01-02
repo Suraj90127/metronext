@@ -6,7 +6,6 @@ import { SITE_URL, POPULAR_STATION_IDS, planReference, routeSlug } from '../../.
 import { fareText } from '../../../lib/shareRoute';
 import { PLACES, accessText } from '../../../lib/places';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
-import NewYearNotice from '../../../components/NewYearNotice';
 import { LINE_GUIDE_SLUG } from '../../../lib/blog/lineGuides';
 
 export const revalidate = 86400;
@@ -199,7 +198,6 @@ export default function StationPage({ params }) {
           ))}
           {st.lines.length > 1 && <span className="rounded-full bg-slate-900 px-3 py-1 text-sm font-bold text-white">Interchange station</span>}
         </div>
-        <div className="mt-4"><NewYearNotice stationIds={[st.id]} /></div>
         <p className="mt-5 text-base leading-relaxed text-slate-700">{summary(st, rows)}</p>
 
         <section className="mt-8">

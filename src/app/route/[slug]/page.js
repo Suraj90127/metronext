@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import JourneyPlanner from '../../../components/journey/JourneyPlanner';
-import NewYearNotice from '../../../components/NewYearNotice';
 import { SITE_URL, describeRoute, routeMetaTitle, routeMetaDescription, parseRouteSlug, planReference, popularPairs, routeSlug, POPULAR_STATION_IDS } from '../../../lib/seo';
 import { STATIONS, getStation } from '../../../lib/metro/network';
 import { rupees } from '../../../lib/metro/fare';
@@ -95,7 +94,6 @@ export default function RoutePage({ params }) {
             {[r.from, r.to].filter(s => s.aliases?.length).map(s => `${s.name} is also written ${s.aliases.join(' / ')}`).join('. ')}.
           </p>
         )}
-        <NewYearNotice stationIds={[r.from.id, r.to.id]} />
         {/* Quick answer first, then the planner, so on a phone "Find route" is on the first screen. The long description follows below. */}
         <ul className="mb-5 mt-3 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
           <li className="rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200">⏱ ~{route.totalMinutes} min</li>

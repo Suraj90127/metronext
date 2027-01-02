@@ -3,7 +3,7 @@
 import RedFortClient from './RedFortClient';
 
 export const metadata = {
-  title: 'Red Fort (Lal Qila): Nearest Metro & Timings',
+  title: 'Red Fort (Lal Qila) Nearest Metro Station: Lal Qila (Violet Line)',
   description: 'Complete travel guide to Red Fort (Lal Qila) Delhi including nearest metro station, ticket price, timings, history, and nearby attractions. Easily reachable via Lal Qila metro station on Violet Line.',
   keywords: 'Red Fort Delhi, Lal Qila Delhi, Red Fort nearest metro station, Lal Qila metro station, Red Fort Delhi timings, Red Fort entry fee, Red Fort Delhi history, Red Fort Delhi ticket price, Red Fort UNESCO World Heritage Site, Red Fort India Independence Day speech, Red Fort location Delhi, Red Fort Delhi how to reach, Red Fort nearest metro station violet line, places to visit near Red Fort Delhi, tourist places near Red Fort Delhi, Delhi tourist places by metro, Delhi heritage monuments, Delhi Mughal architecture, Lal Qila Old Delhi, Red Fort Chandni Chowk, Red Fort Delhi travel guide',
   openGraph: {

@@ -406,8 +406,8 @@ const aiims = {
   slug: 'aiims-safdarjung-hospital-metro-station-guide',
   category: 'route-guides',
   date: '2026-12-21',
-  updated: '2026-12-21',
-  title: 'AIIMS & Safdarjung Hospital by Metro: Nearest Station, Platform & Routes (2026)',
+  updated: '2027-01-02',
+  title: 'Safdarjung Hospital & AIIMS Nearest Metro Station: AIIMS (Yellow Line)',
   shortTitle: 'AIIMS & Safdarjung by metro',
   description: 'AIIMS metro station (Yellow Line) serves both AIIMS and Safdarjung Hospital. Platform, time and fare from New Delhi station (under 20 min, ₹32), Nizamuddin, Anand Vihar, Noida and Gurugram.',
   tags: ['AIIMS', 'Safdarjung Hospital', 'Yellow Line', 'Hospital'],
@@ -474,8 +474,8 @@ const markets = {
   slug: 'sarojini-nagar-lajpat-nagar-ina-market-by-metro',
   category: 'tourist-guide',
   date: '2026-12-22',
-  updated: '2026-12-22',
-  title: 'Sarojini Nagar, Lajpat Nagar & INA Market by Metro: Nearest Station & Route',
+  updated: '2027-01-02',
+  title: 'Sarojini Nagar Market Nearest Metro Station (+ Lajpat Nagar, INA Market)',
   shortTitle: 'Sarojini, Lajpat & INA by metro',
   description: 'Nearest metro station for Sarojini Nagar, Lajpat Nagar, South Extension and INA markets (all on the Pink Line), with routes, platforms, fares and shopping-day tips.',
   tags: ['Sarojini Nagar', 'Lajpat Nagar', 'INA', 'Shopping', 'Pink Line'],
@@ -678,7 +678,7 @@ const partyAreas = {
   ],
 };
 
-const HANDWRITTEN = [partyAreas, nizamuddin, markets, aiims, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
+const HANDWRITTEN = [nizamuddin, markets, aiims, partyAreas, newYearEve, fareChart, tickets, timings, pinkRing, interchangeGuide, airport, tourist, renamed, noidaGurugram, anandVihar];
 
 /** Rough reading time from the text in the body. */
 function readMinutes(post) {

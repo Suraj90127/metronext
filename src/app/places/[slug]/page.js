@@ -70,7 +70,10 @@ export function generateMetadata({ params }) {
   const place = PLACE_BY_SLUG[params.slug];
   if (!place) return {};
   const best = place.stations[0];
-  const title = `${short(place)} Nearest Metro Station & How to Reach by Metro`;
+  // Put the answer in the title: the searches are "<place> nearest metro (station)".
+  const dist = best.km == null ? '' : best.km < 1 ? ` (${Math.round(best.km * 20) * 50} m)` : ` (${best.km.toFixed(1)} km)`;
+  const head = `${short(place)} Nearest Metro Station: ${best.station.name}`;
+  const title = head.length + dist.length <= 72 ? head + dist : head;
   const description = `Nearest metro to ${short(place)} is ${best.station.name} (${linesLabel(best.station).replace(/ \(.*?\)/g, '')}), ${accessText(best.km)}. Routes, time and fare from New Delhi station, the airport, Noida and Gurugram.`;
   const url = `${SITE_URL}/places/${place.slug}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [`/og-image.png?title=${encodeURIComponent(`${short(place)} by metro`)}&tag=${encodeURIComponent(`Nearest: ${best.station.name}`)}`] } };

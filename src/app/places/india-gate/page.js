@@ -3,7 +3,7 @@
 import IndiaGateClient from './IndiaGateClient';
 
 export const metadata = {
-  title: 'India Gate: Nearest Metro Station & Timings',
+  title: 'India Gate Nearest Metro Station: Central Secretariat & Khan Market',
   description: 'Complete travel guide to India Gate Delhi including nearest metro station, timings, entry fee, history, nearby attractions and travel tips. Easily reachable via Central Secretariat metro station.',
   keywords: 'India Gate Delhi, India Gate New Delhi, India Gate nearest metro station, Central Secretariat metro station India Gate, India Gate timings, India Gate entry fee, India Gate Delhi history, India Gate location Delhi, India Gate night view, India Gate Delhi tourism, places to visit near India Gate, India Gate Rajpath Delhi, India Gate Delhi travel guide, Delhi tourist places near metro, Delhi war memorial India Gate, India Gate Amar Jawan Jyoti, India Gate New Delhi coordinates, how to reach India Gate by metro, India Gate Delhi night photography, best time to visit India Gate Delhi',
   openGraph: {
