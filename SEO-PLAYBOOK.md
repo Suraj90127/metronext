@@ -78,10 +78,7 @@ Claude ko bolo: *"SEO-PLAYBOOK.md padho aur aaj ka kaam karo"*.
 | ✅ Live (21 Dec) | AIIMS / Safdarjung hospital metro station | aiims metro station |
 | ✅ Live (22 Dec) | Sarojini Nagar, Lajpat Nagar, INA market by metro | sarojini nagar metro station |
 | ✅ Live (23 Dec) | Hazrat Nizamuddin station se metro | nizamuddin railway station metro |
-| 5 Jan | World Book Fair, Bharat Mandapam – nearest metro (tareekh NBT site se confirm) | book fair pragati maidan metro |
-| 8 Jan | DU North/South campus, IIT Delhi, JNU by metro | du north campus metro station |
-| **12 Jan** | Republic Day 26 Jan – metro timing, band stations, parade | delhi metro 26 january |
-| 15 Jan | Delhi Metro kaise use kare – Hindi guide | delhi metro kaise use kare |
+| **Jan 2027** | **Roz 1 Delhi blog (3–31 Jan): poori list [PLAN-JAN-2027.md](PLAN-JAN-2027.md) me** (Book Fair 5 Jan, Republic Day 10 Jan, Hindi 15 Jan, Auto Expo 25 Jan, Amrit Udyan 28 Jan, Valentine 31 Jan) | – |
 | Feb | CBSE / exam centre ke paas metro, Valentine spots | – |
 | Mar | Holi par metro timing (har saal Holi ko dopahar tak band rehti hai – DMRC notice dekho) | delhi metro holi timing |
 | Har mahine | 2 "X to Y" route article jinki GSC me impressions zyada hain (jaise Burari ↔ Anand Vihar) | x to y metro route |
